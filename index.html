@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liminar</title>
+<meta name="claude:search" content="Liminar es una web-herramienta para estudiantes de la Facultad de Ciencias Sociales de la UNC: horarios del ingreso, próximas fechas del calendario académico 2027, turnos de examen, bibliografía por carrera, guías de trámites como el RET y el boleto educativo, beneficios de la UNC, contactos de la facultad, derechos estudiantiles y un mapa ilustrado para llegar con las paradas de colectivo. Tiene estética argentina en violeta y verde, con estampillas y una ilustración de línea de la facultad. Es como una guía o kit de supervivencia universitario hecho por Franja Morada Sociales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--vio:#47145e;--vio2:light-dark(#5c2178,#2b0c3a);--verde:#008476;--verdeT:light-dark(#00695e,#3cc7b5);--sol:#ee8f45;--bg:light-dark(#ffffff,#140a1a);--bg2:light-dark(#f6f0f8,#1d1025);--ink:light-dark(#1d1024,#f2eaf5);--mute:light-dark(#5e4c66,#bfaec8);--line:light-dark(#e3d6e8,#3a2745);--card:light-dark(#ffffff,#22132b);--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--disp:"League Spartan","Helvetica Neue",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,50px);font-weight:800;color:var(--vio);letter-spacing:-.01em}
+:root:not([data-theme=light]) h2{color:light-dark(var(--vio),#e6c9f2)}
+h2 em,h1 em{font-family:var(--serif);font-weight:600;font-style:italic;letter-spacing:0}
+h3{font-size:21px;font-weight:700}
+a{color:var(--verdeT)}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--verde);color:#fff;font:700 16px/1.1 var(--disp);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.tag{display:inline-block;font:700 13px/1 var(--disp);padding:6px 10px 5px;border-radius:999px;background:var(--bg2);color:var(--mute)}
+.tag.on{background:var(--verde);color:#fff}.tag.warn{background:#fde7d6;color:#8a3d0b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.soon{border:2px dashed var(--line);border-radius:18px;padding:22px;color:var(--mute)}
+.soon b{color:var(--ink)}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--vio);color:#fff;border-bottom:1px solid #ffffff22}
+.top .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{font:italic 700 28px/1 var(--serif);color:#fff;text-decoration:none;flex:none}
+.top img{height:26px;width:auto;flex:none}
+.gtop{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--verde);color:#fff;text-decoration:none;font:700 14px var(--disp)}
+.gtop::after{content:"↗";margin-left:6px;opacity:.8}
+.atop{margin-left:0;background:transparent;box-shadow:inset 0 0 0 2px #ffffffaa}
+@media(max-width:420px){.top .in{gap:8px}.gtop{padding:6px 11px;font-size:13px}.gtop::after{margin-left:4px}.brand{font-size:24px}}
+@media(max-width:820px){.top .nav{display:none}.top img{display:none}html{scroll-padding-top:70px}body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+.bnav{display:none}
+@media(max-width:820px){.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--vio);border-top:1px solid #ffffff22;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;color:#e9d8f1;text-decoration:none;font:600 11.5px var(--disp);background:none;border:0;cursor:pointer;border-radius:12px}
+.bnav a.on,.bnav button[aria-expanded=true]{color:#fff;background:#ffffff1a}
+.bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mas{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:31;background:#fff;color:#1d1024;border-radius:20px;padding:10px;box-shadow:0 10px 40px #0006;display:none}
+.mas.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+.mas a{display:flex;align-items:center;min-height:46px;padding:8px 12px;border-radius:12px;color:#47145e;text-decoration:none;font:700 15px var(--disp)}
+.mas a:hover{background:#f3e9f7}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;max-width:1340px;margin:0 auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#f1e4f7;text-decoration:none;font:600 15px/1 var(--disp);padding:10px 12px;border-radius:999px}
+.nav a:hover{background:#ffffff1f;color:#fff}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#inicio">Liminar</a>
+    <a class="gtop" id="gTop" href="#">SIU Guaraní</a>
+    <a class="gtop atop" id="aTop" href="#">Aula virtual</a>
+    <img src="img/fm-blanco.png" alt="Franja Morada Sociales">
+  </div>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#ingreso">Ingreso 2027</a><a href="#llegar">Cómo llegar</a><a href="#horarios">Horarios</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a>
+  </nav>
+</header>
+
+<style>
+.hero{background:var(--vio);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
+.hero h1{font:italic 700 clamp(64px,11vw,132px)/.92 var(--serif);letter-spacing:-.02em}
+.hero .sub{font:800 clamp(22px,3vw,32px)/1.08 var(--disp);margin:14px 0 6px;max-width:18ch}
+.hero .facu{color:#e5cfee;margin:0 0 22px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.quick .ghost{color:#fff}
+.next{background:#ffffff;color:#1d1024;border-radius:20px;padding:18px 20px;max-width:520px}
+.next h3{font-size:18px;color:var(--vio);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.next h3 a{font:600 14px var(--sans);color:#00695e}
+.next ol{list-style:none;margin:10px 0 0;padding:0}
+.firma{display:inline-block;margin-top:6px;font:700 15px var(--disp);color:#fff;opacity:.9}
+.avisos{margin-top:12px;padding-top:12px;border-top:1px solid #eee2f2;font-size:14px;color:#5e4c66}
+.avisos div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.avisos a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--verde);color:#fff;text-decoration:none;font:700 14px var(--disp)}
+.avisos a.ig{background:var(--vio)}
+.next li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #eee2f2;align-items:center}
+.next .dt{font:800 15px/1 var(--disp);color:var(--vio);text-align:center;background:#f3e9f7;border-radius:12px;padding:8px 4px}
+.next .dt small{display:block;font:600 12px var(--sans);color:#6b5373;margin-top:3px}
+.next .tx{font-size:15px;line-height:1.3}.next .tx small{display:block;color:#00695e;font-weight:700;font-size:13px;margin-top:3px}
+.art{position:relative;aspect-ratio:640/470}
+.art svg{width:100%;height:100%;display:block}
+.stamp{position:absolute;filter:drop-shadow(0 8px 14px #0005)}
+.s1{width:25%;right:1%;top:0;transform:rotate(8deg)}
+.s2{width:36%;left:0;bottom:2%;transform:rotate(-6deg)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:560px;width:100%;margin:0 auto}}
+</style>
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Liminar</h1>
+      <p class="sub">Todo lo que necesitás para tu paso por Sociales</p>
+      <p class="facu">Facultad de Ciencias Sociales · Universidad Nacional de Córdoba<br><span class="firma">Una herramienta de Franja Morada Sociales</span></p>
+      <div class="quick">
+        <a class="btn" href="#horarios">Horarios del ingreso</a>
+        <a class="btn" href="#ret">Inscribite al RET</a>
+        <a class="btn ghost" id="qApuntes" href="#">Encargá tus apuntes</a>
+        <a class="btn ghost" id="qGuarani" href="#">SIU Guaraní</a>
+      </div>
+      <div class="next" aria-live="polite">
+        <h3>Próximas fechas <a href="#examenes">Ver calendario</a></h3>
+        <ol id="proximas"></ol>
+        <div class="avisos" id="avisos" hidden><span>¿Querés que te avisemos cuando abre una inscripción o salen las mesas?</span><div id="avisosBtns"></div></div>
+      </div>
+    </div>
+    <div class="art" aria-label="Ilustración de la entrada de la Facultad de Ciencias Sociales">
+      <svg viewBox="0 0 640 470" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true">
+        <g opacity=".45" stroke-width="1.6">
+          <rect x="150" y="30" width="470" height="44"/>
+          <path d="M160 36v32M170 36v32M180 36v32M190 36v32M200 36v32M210 36v32M220 36v32M230 36v32M240 36v32M250 36v32M260 36v32M270 36v32M280 36v32M290 36v32M300 36v32M310 36v32M320 36v32M330 36v32M340 36v32M350 36v32M360 36v32M370 36v32M380 36v32M390 36v32M400 36v32M410 36v32M420 36v32M430 36v32M440 36v32M450 36v32M460 36v32M470 36v32M480 36v32M490 36v32M500 36v32M510 36v32M520 36v32M530 36v32M540 36v32M550 36v32M560 36v32M570 36v32M580 36v32M590 36v32M600 36v32M610 36v32"/>
+        </g>
+        <rect x="430" y="74" width="190" height="346"/>
+        <g stroke-width="1.6">
+          <rect x="452" y="100" width="146" height="92"/><rect x="452" y="232" width="146" height="92"/>
+          <path d="M461 104v84M470 104v84M479 104v84M488 104v84M497 104v84M506 104v84M515 104v84M524 104v84M533 104v84M542 104v84M551 104v84M560 104v84M569 104v84M578 104v84M587 104v84M461 236v84M470 236v84M479 236v84M488 236v84M497 236v84M506 236v84M515 236v84M524 236v84M533 236v84M542 236v84M551 236v84M560 236v84M569 236v84M578 236v84M587 236v84"/>
+          <rect x="560" y="362" width="38" height="30"/><path d="M579 362v30"/>
+        </g>
+        <path d="M30 76h420v22H30zM30 98v176M450 98v176"/>
+        <g>
+          <rect x="56" y="98" width="22" height="164"/><rect x="134" y="98" width="22" height="164"/><rect x="212" y="98" width="22" height="164"/><rect x="290" y="98" width="22" height="164"/><rect x="368" y="98" width="22" height="164"/>
+        </g>
+        <g stroke-width="1.5" opacity=".85">
+          <path d="M84 106h44v150H84zM162 106h44v150h-44zM240 106h44v150h-44zM318 106h44v150h-44zM396 106h46v150h-46z"/>
+          <path d="M84 168h44M162 168h44M240 168h44M318 168h44M396 168h46"/>
+        </g>
+        <path d="M24 262h432v24H24z"/>
+        <text x="62" y="279" fill="#fff" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="11.5" letter-spacing=".3">facultad de ciencias sociales</text>
+        <path d="M36 286v134M444 286v134"/>
+        <g stroke-width="1.6">
+          <path d="M90 286v134M144 286v134M198 286v134M252 286v134M306 286v134M360 286v134M414 286v134"/>
+          <path d="M198 316h54M210 352v12M240 352v12"/>
+        </g>
+        <path d="M0 420h640"/>
+        <path d="M120 420l26 30M330 420l-20 30" stroke-width="1.4" opacity=".5"/>
+        <g fill="#ee8f45" stroke="none">
+          <path d="M560 444c2-14 6-18 20-20-14-2-18-6-20-20-2 14-6 18-20 20 14 2 18 6 20 20z"/>
+          <path d="M300 22c1.5-10 4-13 14-14-10-1.5-12.5-4-14-14-1.5 10-4 12.5-14 14 10 1.5 12.5 4 14 14z"/>
+        </g>
+      </svg>
+      <img class="stamp s1" src="img/st-sol.webp" alt="" width="524" height="560">
+      <img class="stamp s2" src="img/st-reforma.webp" alt="Estampilla: Córdoba 1918, la Reforma Universitaria" width="560" height="309">
+    </div>
+  </div>
+</section>
+
+<style>
+.kit{background:var(--bg2)}
+.kit .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:end;margin-bottom:28px}
+.steps{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.steps li{position:relative;padding:18px 16px 16px 0;border-top:4px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg2);border:4px solid var(--line)}
+.steps li.done{border-color:var(--vio)}.steps li.done::before{background:var(--vio);border-color:var(--vio)}
+.steps li.now{border-color:var(--verde)}.steps li.now::before{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 6px #00847633}
+.steps b{display:block;font:800 17px/1.1 var(--disp)}.steps span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.steps em{font-style:normal;font:700 13px var(--disp);color:var(--verdeT)}
+.kitgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.kitgrid{grid-template-columns:minmax(0,1fr)}}
+.apuntes{background:var(--verde);color:#fff;border:0}
+.apuntes h3{font-size:28px}.apuntes p{color:#e2fbf7}
+.apuntes .btn{background:#fff;color:#00594f}
+.wa a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}
+.wa a span{color:var(--verdeT);font-size:14px}
+.cond dt{font:700 16px var(--disp);color:var(--vio);margin-top:12px}
+:root:not([data-theme=light]) .cond dt{color:light-dark(var(--vio),#e6c9f2)}
+.cond dd{margin:2px 0 0;font-size:15px}
+</style>
+<section class="kit band" id="ingreso">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Kit de <em>supervivencia</em></h2>
+        <p class="lead">Ingreso 2027. Del acto de apertura a los recuperatorios: dónde estás parado y qué viene.</p>
+      </div>
+      <span class="tag on">Ciclo introductorio: 1 de febrero al 19 de marzo</span>
+    </div>
+    <ol class="steps" id="pasosIngreso"></ol>
+    <div class="kitgrid">
+      <div class="card apuntes">
+        <h3>Encargá los apuntes del ingreso</h3>
+        <p>Pedí el material impreso de las materias del ciclo introductorio con el formulario y te avisamos cuándo retirarlo.</p>
+        <a class="btn" id="kApuntes" href="#">Ir al formulario</a>
+      </div>
+      <div class="card wa">
+        <h3>Grupos de WhatsApp y material</h3>
+        <p class="note">Los links a los grupos del ingreso, la bibliografía y las correlativas están en la carpeta de tu carrera.</p>
+        <div id="driveIngreso"></div>
+      </div>
+      <div class="card cond">
+        <h3>¿Cómo se aprueba?</h3>
+        <dl>
+          <dt>Promoción directa</dt><dd>Sacar 8 o más en una instancia evaluativa.</dd>
+          <dt>Promoción indirecta</dt><dd>Sacar 7 y rendir un coloquio en alguna de las dos mesas siguientes. Si no aprobás el coloquio, quedás regular.</dd>
+          <dt>Regular</dt><dd>Aprobar con 4 o más una de las dos evaluaciones (la segunda es el recuperatorio) y después rendir el final.</dd>
+          <dt>Libre</dt><dd>Si no llegás a regular, podés rendir el final como libre.</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">Las clases tienen una parte presencial y otra virtual, y hay que hacer las dos. El aula virtual de cada materia ya está habilitada: <a id="kAula" href="#">entrá acá</a> o mirá el <a id="kTuto" href="#">tutorial</a>.</p>
+  </div>
+</section>
+
+<style>
+.llegar{background:var(--vio);color:#fff}
+.llegar h2{color:#fff!important}.llegar .lead{color:#e5cfee}
+.llegar .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.mapw{margin-top:26px;overflow-x:auto;border-radius:22px;background:#3c1050}
+.mapw svg{display:block;width:100%;min-width:680px;height:auto}
+.mapw .st{font:700 12px var(--disp);fill:#e9d8f1;letter-spacing:.02em}
+.mapw .lb{font:800 17px var(--disp);fill:#fff;paint-order:stroke;stroke:#3c1050;stroke-width:6px;stroke-linejoin:round}
+.mapw .rf{font:600 12.5px var(--sans);fill:#cdb3d9;paint-order:stroke;stroke:#3c1050;stroke-width:5px;stroke-linejoin:round}
+.mapw .pk{font:italic 600 14px var(--serif);fill:#9fe0d6}
+.mapw .bus{font:700 12.5px var(--disp);fill:#47145e}
+.mapw .bt{font:800 12px var(--disp);fill:#00695e}
+.mapw .bs{font:600 11.5px var(--sans);fill:#6b5373}
+.swipe{display:none;font-size:13px;color:#e5cfee;margin:8px 0 0}
+@media(max-width:700px){.swipe{display:block}}
+.paradas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:22px}
+.parada{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:16px}
+.parada b{font:800 18px var(--disp);display:flex;align-items:center;gap:8px}
+.parada b i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--verde);display:inline-grid;place-items:center;font-size:14px;border:2px solid #fff}
+.parada .s{font:700 14px var(--disp);color:#7fe3d5;margin:6px 0 2px}
+.parada .d{font-size:14px;color:#e5cfee;margin:0 0 8px}
+.parada .l{display:flex;flex-wrap:wrap;gap:5px}
+.parada .l span{background:#fff;color:#47145e;font:700 14px var(--disp);border-radius:7px;padding:4px 7px 2px;min-width:30px;text-align:center}
+.parada .l span.c{background:var(--sol);color:#3a1a05}
+.circ{margin-top:14px;font-size:15px;color:#f3e7f8}
+.circ b{color:var(--sol)}
+.llegar .credit{font-size:13px;color:#cdb3d9;margin-top:10px}
+.lugares{margin-top:18px}
+.lugares h3{font-size:18px;margin-bottom:10px}
+.lugares div{display:flex;flex-wrap:wrap;gap:8px}
+.lugares a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#ffffff14;border:1.5px solid #ffffff55;color:#fff;text-decoration:none;font:700 14px var(--disp)}
+.lugares a:hover{background:#ffffff2a}
+.lugares a::after{content:"↗";color:#7fe3d5}
+</style>
+<section class="llegar band" id="llegar">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Cómo <em>llegar</em></h2>
+        <p class="lead">Dónde te dejan los colectivos, dónde está la facu y dónde se cursa en la Ciudad Universitaria.</p>
+      </div>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin:0"><a class="btn" id="lMaps" href="#">Abrir en Google Maps</a><a class="btn ghost" id="lBondi" href="#" style="color:#fff">¿Dónde viene tu colectivo?</a></p>
+    </div>
+    <div class="mapw">
+      <svg viewBox="0 0 800 760" role="img" aria-label="Plano de la Ciudad Universitaria con la Facultad de Ciencias Sociales, la Casa del Estudiante, las paradas de colectivo, los senderos y los edificios donde se cursa">
+        <!-- parques -->
+        <g fill="#008476" opacity=".32">
+          <path d="M330 70c30-30 110-34 140-6 18 18 12 70-16 92-40 20-100 22-128 0-22-22-22-62 4-86z"/>
+          <path d="M170 200c20-34 120-44 160-18 26 18 22 70-6 90-40 26-128 22-150-6-12-18-14-46-4-66z"/>
+        </g>
+        <g fill="#008476" opacity=".55">
+          <circle cx="350" cy="88" r="7"/><circle cx="372" cy="128" r="6"/><circle cx="452" cy="92" r="7"/><circle cx="440" cy="132" r="5"/><circle cx="412" cy="66" r="5"/>
+          <circle cx="196" cy="206" r="6"/><circle cx="228" cy="276" r="7"/><circle cx="300" cy="230" r="6"/><circle cx="312" cy="268" r="5"/><circle cx="180" cy="254" r="5"/>
+        </g>
+        <text class="pk" x="268" y="62">Parque Las Tejas</text>
+        <text class="pk" x="196" y="268">Parque Las Brujas</text>
+
+        <!-- avenidas y bulevares -->
+        <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+          <path d="M396 30C380 160 342 330 306 470"/>
+          <path d="M150 165Q260 192 367 178"/>
+          <path d="M403 172L489 152"/>
+          <path d="M508 170C496 260 478 380 458 520L436 760"/>
+          <path d="M542 130L800 212"/>
+          <path d="M504 112L476 0"/>
+          <path d="M546 126C612 160 668 262 688 380L700 760"/>
+          <path d="M40 392L300 466L456 512L692 566"/>
+          <path d="M60 704L300 716L446 724"/>
+        </g>
+        <g stroke="#3c1050" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M396 30C380 160 342 330 306 470"/>
+          <path d="M508 170C496 260 478 380 458 520L436 760"/>
+          <path d="M546 126C612 160 668 262 688 380L700 760"/>
+        </g>
+        <circle cx="515" cy="140" r="28" fill="#3c1050" stroke="#fff" stroke-width="10" opacity=".9"/>
+        <circle cx="515" cy="140" r="14" fill="#008476" opacity=".5"/>
+        <circle cx="385" cy="175" r="18" fill="#3c1050" stroke="#fff" stroke-width="9" opacity=".9"/>
+        <circle cx="385" cy="175" r="8" fill="#008476" opacity=".5"/>
+        <text class="st" x="368" y="320" transform="rotate(-77 368 320)">Bv. de la Reforma</text>
+        <text class="st" x="486" y="560" transform="rotate(-82 486 560)">Bv. Enrique Barros</text>
+        <text class="st" x="628" y="146" transform="rotate(17 628 146)">Av. Concepción Arenal</text>
+        <text class="st" x="96" y="392" transform="rotate(16 96 392)">Av. Haya de la Torre</text>
+        <text class="st" x="560" y="554" transform="rotate(13 560 554)">Av. Haya de la Torre</text>
+        <text class="st" x="708" y="620" transform="rotate(87 708 620)">Av. Nores Martínez</text>
+        <text class="st" x="120" y="700" transform="rotate(3 120 700)">Av. Juan Filloy</text>
+        <text class="st" x="200" y="196" transform="rotate(8 200 196)">Venezuela</text>
+        <text class="st" x="398" y="164" transform="rotate(-13 398 164)">Los Nogales</text>
+
+        <!-- senderos -->
+        <g stroke="#f6c79c" stroke-width="2.2" fill="none" stroke-dasharray="4 4" stroke-linecap="round">
+          <path d="M474 384L618 384L640 432"/>
+          <path d="M468 372L388 380"/>
+          <path d="M462 420L442 436"/>
+          <path d="M334 362L210 364"/>
+          <path d="M340 332L320 332"/>
+        </g>
+
+        <!-- edificios de referencia -->
+        <g fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".45" stroke-width="1.4">
+          <path d="M440 168h52v26h-52z"/>
+          <path d="M400 312h58v34h-58z"/>
+          <path d="M512 312h58v34h-58z"/>
+          <path d="M534 418h66v30h-66z"/>
+        </g>
+        <text class="rf" x="496" y="182">Cs. de la Comunicación</text>
+        <text class="rf" x="398" y="304">Cs. Económicas</text>
+        <text class="rf" x="512" y="364">Dir. de Deportes</text>
+        <text class="rf" x="567" y="466" text-anchor="middle">Lenguas</text>
+
+        <!-- facultad -->
+        <path d="M446 206h22v-10h22v30h-8v24h-30v-14h-6z" fill="#ee8f45" stroke="#fff" stroke-width="2.5"/>
+        <text class="lb" x="502" y="218">Facultad de</text><text class="lb" x="502" y="238">Ciencias Sociales</text>
+
+        <!-- casa del estudiante -->
+        <path d="M320 192h32v24h-32z" fill="#008476" fill-opacity=".35" stroke="#fff" stroke-width="2"/>
+        <circle cx="352" cy="192" r="13" fill="#008476" stroke="#fff" stroke-width="3"/>
+        <text x="352" y="196.5" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="10.5" fill="#fff">24h</text>
+        <text class="lb" x="312" y="204" text-anchor="end">Casa del Estudiante</text>
+        <text class="rf" x="312" y="221" text-anchor="end">Para estudiar 24/7</text>
+
+        <!-- donde se cursa: esquemas de edificios -->
+        <g fill="#fff" fill-opacity=".9" stroke="#3c1050" stroke-width="2">
+          <path d="M282 314h36v38h-36z"/>
+          <path d="M176 350h34v30h-34z"/>
+          <path d="M346 368h18v26h-18zM366 368h18v26h-18z"/>
+          <path d="M402 428h18v26h-18zM422 428h18v26h-18z"/>
+          <path d="M624 436h40v28h-40z"/>
+        </g>
+        <g stroke="#47145e" stroke-width="1.2" opacity=".6">
+          <path d="M292 318v30M300 318v30M308 318v30M180 365h26M628 450h32"/>
+        </g>
+        <text class="lb" x="274" y="330" text-anchor="end">Pabellón de</text><text class="lb" x="274" y="349" text-anchor="end">los Reformistas</text>
+        <text class="lb" x="168" y="368" text-anchor="end">Baterías B</text>
+        <text class="rf" x="168" y="385" text-anchor="end">Aulas B</text>
+        <text class="lb" x="346" y="412">Baterías A</text>
+        <text class="rf" x="346" y="428">Aulas A</text>
+        <text class="lb" x="396" y="449" text-anchor="end">Baterías D</text>
+        <text class="rf" x="396" y="466" text-anchor="end">Aulas D</text>
+        <text class="lb" x="644" y="486" text-anchor="middle">Baterías C</text>
+        <text class="rf" x="644" y="503" text-anchor="middle">Aulas C</text>
+
+        <!-- otros lugares -->
+        <g fill="#ee8f45" fill-opacity=".85" stroke="#fff" stroke-width="2">
+          <path d="M251 482h110v24h-110z" transform="rotate(16 306 494)"/>
+          <path d="M166 568h52v26h-52z"/>
+          <path d="M146 628h62v28h-62z"/>
+        </g>
+        <g stroke="#fff" stroke-width="1.2" opacity=".7">
+          <path d="M265 486v16M279 486v16M293 486v16M307 486v16M321 486v16M335 486v16M349 486v16" transform="rotate(16 306 494)"/>
+        </g>
+        <text class="lb" x="300" y="540" text-anchor="middle">Pabellón Argentina</text>
+        <text class="lb" x="226" y="587">Comedor universitario</text>
+        <text class="lb" x="216" y="642">Sec. de Bienestar (BiMo)</text>
+        <text class="rf" x="216" y="659">Universitario y Modernización</text>
+
+        <!-- paradas -->
+        <g>
+          <path d="M487 143L480 120" stroke="#fff" stroke-width="2"/>
+          <rect x="404" y="20" width="200" height="100" rx="12" fill="#fff"/>
+          <text class="bt" x="416" y="38">PARADA 1</text>
+          <text class="bs" x="416" y="53">Frente a Cs. de la Comunicación</text>
+          <text class="bs" x="416" y="68">Llegás desde el centro</text>
+          <text class="bus" x="416" y="89">16 · 20 · 21 · 22 · 26 · 41 · 45</text>
+          <text class="bus" x="416" y="107">52 · 66 · 71 · 73 · 76 · 81</text>
+          <circle cx="487" cy="143" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
+          <text x="487" y="148" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">1</text>
+        </g>
+        <g>
+          <path d="M424 182L324 146" stroke="#fff" stroke-width="2"/>
+          <rect x="110" y="68" width="214" height="94" rx="12" fill="#fff"/>
+          <text class="bt" x="122" y="86">PARADA 2</text>
+          <text class="bs" x="122" y="101">Delante del Campus Virtual</text>
+          <text class="bs" x="122" y="115">Volvés al centro</text>
+          <text class="bus" x="122" y="133">20 · 22 · 26 · 32 · 41 · 43</text>
+          <text class="bus" x="122" y="150">45 · 71 · 73 · 76 · 81 · 600 · 601</text>
+          <circle cx="424" cy="182" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
+          <text x="424" y="187" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">2</text>
+        </g>
+        <g>
+          <path d="M499 330L590 300" stroke="#fff" stroke-width="2"/>
+          <rect x="590" y="262" width="196" height="96" rx="12" fill="#fff"/>
+          <text class="bt" x="602" y="280">PARADAS 3 Y 4</text>
+          <text class="bs" x="602" y="295">3: llegás · 4: volvés al centro</text>
+          <text class="bus" x="602" y="314">13 · 18 · 19 · 24 · 29</text>
+          <text class="bus" x="602" y="331">67 · 83 · 84 · 600 · 601</text>
+          <text class="bs" x="602" y="348">En los dos lados de Barros</text>
+          <circle cx="470" cy="330" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
+          <text x="470" y="335" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">3</text>
+          <circle cx="499" cy="330" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
+          <text x="499" y="335" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">4</text>
+        </g>
+
+        <g transform="translate(46 186)"><path d="M0 18L10-12L20 18L10 10Z" fill="#fff"/></g>
+        <text x="56" y="224" text-anchor="middle" class="st">N</text>
+        <path d="M752 720c1.5-10 4-13 14-14-10-1.5-12.5-4-14-14-1.5 10-4 12.5-14 14 10 1.5 12.5 4 14 14z" fill="#ee8f45"/>
+      </svg>
+    </div>
+    <p class="swipe">Deslizá el mapa para verlo completo.</p>
+    <p class="credit"><span style="color:#f6c79c">Las líneas punteadas son senderos peatonales.</span> Plano orientativo, sin escala · Base: © colaboradores de OpenStreetMap y mapa de la Ciudad Universitaria de la UNC.</p>
+    <div class="lugares"><h3>Abrí cada lugar en Google Maps</h3><div id="lugaresLista"></div></div>
+    <div class="paradas" id="paradas"></div>
+    <p class="circ"><b>¿Cuál llega primero?</b> Con <a id="lBondi2" href="#" style="color:#7fe3d5">Tu Bondi</a> ves en tiempo real dónde viene tu colectivo y qué líneas te llevan a destino. También tiene los puntos de recarga de la SUBE.</p>
+    <p class="circ"><b>600 y 601 son circulares:</b> el 600 recorre en sentido horario y el 601 en sentido antihorario. Fijate cuál te sirve según para dónde vas.</p>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--vio);background:transparent;color:inherit;font:700 16px var(--disp);cursor:pointer}
+:root:not([data-theme=light]) .tabs button{border-color:light-dark(var(--vio),#a77bbb)}
+.tabs button[aria-selected=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.mis{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:-8px 0 20px}
+.mis button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--verde);background:transparent;color:var(--verdeT);font:700 15px var(--disp);cursor:pointer}
+.mis button[aria-pressed=true]{background:var(--verde);color:#fff}
+.mis .note{flex:1 1 260px}
+.star{margin-left:auto;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:700 13px var(--disp);cursor:pointer}
+.star[aria-pressed=true]{background:#fff3e6;border-color:var(--sol);color:#8a3d0b}
+.mat .card.fav{border-color:var(--sol);box-shadow:inset 0 0 0 1px var(--sol)}
+.mat{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.mat .card{display:flex;flex-direction:column;gap:10px}
+.mat .k{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mat h3{font-size:19px}
+.mat .sig{font:800 14px var(--disp);color:#fff;background:var(--vio);padding:6px 9px 4px;border-radius:8px}
+.cls{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.cls li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.cls b{font-family:var(--disp)}.cls .h{font-weight:700;color:var(--verdeT);text-align:right}
+.com{display:flex;flex-wrap:wrap;gap:6px}
+.com span{font-size:13.5px;background:var(--bg2);border-radius:8px;padding:5px 9px}
+.com b{font-family:var(--disp);color:var(--vio);margin-right:4px}
+:root:not([data-theme=light]) .com b{color:light-dark(var(--vio),#e6c9f2)}
+</style>
+<section class="band" id="horarios">
+  <div class="wrap">
+    <h2>Horarios <em>de cursado</em></h2>
+    <p class="lead">Elegí tu carrera. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota">Tocá "Guardar" en las materias que cursás y después filtrá con este botón. Se guarda en tu celular, sin cuenta.</span></div>
+    <div class="mat" id="listaHorarios"></div>
+    <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
+    <p class="note">Las aulas aún no están asignadas. Fuente: cronograma del ingreso 2027 de la FCS.</p>
+  </div>
+</section>
+
+<style>
+.cal{background:var(--bg2)}
+.year{margin:28px 0 8px;overflow-x:auto}
+.yin{min-width:640px}
+.months{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));font:700 13px var(--disp);color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-left:110px}
+.lane{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;min-height:46px;border-bottom:1px solid var(--line)}
+.lane>b{font:700 14px var(--disp)}
+.track{position:relative;height:30px}
+.track i{position:absolute;top:0;height:30px;border-radius:8px;font:700 12px/30px var(--disp);color:#fff;padding:0 6px;white-space:nowrap;overflow:hidden;font-style:normal}
+.c-clases{background:var(--vio)}.c-ingreso{background:#8a4aa8}.c-receso{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);color:var(--mute)!important}
+.c-examen{background:var(--verde)}.c-esp{background:#4fb3a6}.c-insc{background:var(--sol)}
+.today{position:absolute;top:-6px;bottom:-6px;width:2px;background:#e0115f}
+.turnos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:28px}
+.turno{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.turno b{font:800 20px var(--disp);display:block}
+.turno .r{font-size:15px;margin-top:6px}.turno .i{font-size:14px;color:var(--verdeT);font-weight:700}
+.turno.past{opacity:.55}
+.calgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+</style>
+<section class="cal band" id="examenes">
+  <div class="wrap">
+    <h2>Calendario <em>y finales</em> 2027</h2>
+    <p class="lead" id="yearLead">El año entero de un vistazo. Abajo, cada turno de finales con su inscripción.</p>
+    <div class="year"><div class="yin">
+      <div class="months"><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+      <div id="lanes"></div>
+    </div></div>
+    <div class="turnos" id="turnos"></div>
+    <div class="calgrid">
+      <div class="card"><h3>Para tener en cuenta</h3>
+        <ul>
+          <li>La inscripción a cada examen <b>vence 48 horas hábiles antes</b> de la mesa. Se hace por Guaraní.</li>
+          <li>En los períodos de exámenes <b>se suspenden las clases</b>.</li>
+          <li>En la <b>semana de coloquios no hace falta inscribirse</b>: 1° cuatrimestre del 5 al 8 de julio; 2° cuatrimestre del 15 al 19 de noviembre; anuales del 8 al 19 de noviembre. Si no rendiste el coloquio en esa semana y lo rendís en el turno de finales siguiente (por ejemplo, el de fines de noviembre), <b>ahí sí tenés que inscribirte a la mesa por Guaraní y avisarle a tu profe</b>.</li>
+          <li><b>Receso invernal:</b> del 12 al 23 de julio.</li>
+        </ul>
+      </div>
+      <div class="soon" id="mesas"><b>Mesas por materia:</b> fecha, hora y aula de cada final. Las publicamos acá cuando la facultad arme cada turno.</div>
+    </div>
+    <p class="note">Fuente: calendario académico 2027 de la FCS-UNC.</p>
+  </div>
+</section>
+
+<style>
+.carr{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
+.carr a{display:flex;flex-direction:column;justify-content:space-between;min-height:170px;padding:22px;border-radius:20px;background:var(--vio);color:#fff;text-decoration:none;position:relative;overflow:hidden}
+.carr a:nth-child(2){background:var(--verde)}.carr a:nth-child(3){background:#6b2a8a}
+.carr b{font:800 clamp(26px,3vw,32px)/1 var(--disp)}
+.carr span{font-weight:700}
+.carr a::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;border:2px solid #ffffff44}
+</style>
+<section class="band" id="materias">
+  <div class="wrap">
+    <h2>Bibliografía <em>y correlativas</em></h2>
+    <p class="lead">Una carpeta por carrera con la bibliografía y las correlatividades de cada materia.</p>
+    <div class="carr" id="carreras"></div>
+    <div class="soon" id="carrSoon" style="margin-top:18px"><b>Materias de 1° a 5° año:</b> estamos armando las carpetas con la bibliografía de todas las materias. Por ahora están las del ingreso 2027.</div>
+    <p class="note" style="margin-top:16px">Según la Res. FCS 401/19, las cátedras tienen que presentar su programa y bibliografía hasta el 15 de marzo (1° cuatrimestre y anuales) y el 26 de julio (2° cuatrimestre). Tenés derecho a conocerlos antes de cursar: <span class="quien401">desde Franja Morada Sociales</span> te los vamos a acercar.</p>
+  </div>
+</section>
+
+<style>
+.tram{background:var(--bg2)}
+.ret{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px)}
+@media(max-width:900px){.ret{grid-template-columns:minmax(0,1fr)}}
+.ret h3{font-size:clamp(26px,3vw,34px)}
+.ret ul{padding-left:20px;margin:10px 0}.ret li{margin:4px 0}
+.sit{display:grid;gap:12px;align-content:start}
+.sit details{border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--bg)}
+.sit summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 17px var(--disp)}
+.sit details[open]{padding-bottom:14px}
+.sit p,.sit ul{font-size:15px;margin:6px 0}
+.pasos{counter-reset:p;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:15px}
+.pasos li::before{content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--vio);color:#fff;font:800 15px/31px var(--disp);text-align:center}
+.small3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:22px}
+.small3 .card{display:flex;flex-direction:column;gap:8px}
+.small3 .card .btn{align-self:flex-start;margin-top:auto}
+</style>
+<section class="tram band" id="tramites">
+  <div class="wrap">
+    <h2>Trámites <em>sin vueltas</em></h2>
+    <p class="lead">Lo que más se pregunta, explicado paso a paso y con el link oficial.</p>
+
+    <div class="ret" id="ret">
+      <div>
+        <span class="tag" id="retEstado">RET</span>
+        <h3 style="margin-top:12px">RET: Régimen de Estudiantes Trabajadores y con personas a cargo</h3>
+        <p>Si trabajás (con o sin recibo), sos mamá o papá, estás embarazada o tenés personas a cargo, podés cursar con estas condiciones:</p>
+        <ul>
+          <li>Cambiar la fecha de un parcial.</li>
+          <li>Hacer los trabajos prácticos de forma individual.</li>
+          <li>Tener prioridad para elegir turno.</li>
+          <li>Asistencia obligatoria del 60% en las comisiones de prácticos.</li>
+          <li>Llegar hasta 30 minutos tarde a prácticos sin que cuente.</li>
+        </ul>
+        <p class="note">No incluye seminarios optativos, actividades de extensión, cursos libres ni Computación.</p>
+        <ol class="pasos">
+          <li><span>Entrá a la plataforma y registrate con tu mail institucional (@mi.unc.edu.ar o @unc.edu.ar).</span></li>
+          <li><span>Completá tus datos, tu carrera, las materias y el tipo de régimen que pedís.</span></li>
+          <li><span>Subí la documentación según tu situación (mirá la lista al lado).</span></li>
+          <li><span>Revisá tu espacio personal: que estén tus materias, que tu documentación figure como recibida y descargá tu comprobante.</span></li>
+        </ol>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+          <a class="btn" id="rPlat" href="#">Ir a la plataforma del RET</a>
+          <a class="btn ghost" id="rInst" href="#">Instructivo oficial</a>
+        </p>
+        <p class="note">El RET depende de la Secretaría de Asuntos Estudiantiles (SAE) de la facultad, que es la oficina responsable de responderte: sae@fcs.unc.edu.ar. Si no tenés respuesta, escribinos y te ayudamos con el trámite.</p>
+      </div>
+      <div class="sit">
+        <h3 style="font-size:22px">¿Qué tener a mano?</h3>
+        <details open>
+          <summary>Trabajo registrado</summary>
+          <p>Un comprobante en PDF, JPG o PNG (hasta 5 MB). Puede ser cualquiera de estos:</p>
+          <ul><li>Último recibo de sueldo</li><li>Certificación laboral del empleador</li><li>Constancia de alta temprana de ARCA (ex AFIP)</li><li>Contrato de trabajo vigente</li><li>Otro documento oficial que acredite la relación laboral</li></ul>
+          <p>Además te piden: dónde trabajás, si se relaciona con tu carrera, desde cuándo, qué tareas hacés y tus días y horarios de trabajo.</p>
+        </details>
+        <details>
+          <summary>Trabajo no registrado</summary>
+          <p>No hace falta comprobante: firmás una <b>declaración jurada</b>. Elegís entre dos tipos:</p>
+          <ul><li><b>Trabajo informal:</b> trabajo pago sin registración. Te piden dónde trabajás, desde cuándo, qué tareas hacés y tus días y horarios.</li>
+          <li><b>Economía popular:</b> emprendimientos, cooperativas, ferias, trabajo comunitario, reciclado, cuidados, entre otros. Te piden qué actividad hacés, si es individual o colectiva, desde cuándo y tus días y horarios.</li></ul>
+        </details>
+        <details>
+          <summary>Madre, padre o persona a cargo</summary>
+          <p>Elegís esta situación y el tipo que corresponda (por ejemplo, madre o padre) y completás lo que te pida el formulario.</p>
+        </details>
+        <p class="note">Armado a partir del formulario oficial. Si algo cambia, vale lo que diga la plataforma.</p>
+      </div>
+    </div>
+
+    <div class="small3">
+      <div class="card">
+        <span class="tag">Transporte</span>
+        <h3>Boleto Educativo Cordobés (BEC)</h3>
+        <p style="font-size:15px;margin:0">Viajás gratis en colectivo. Necesitás CiDi nivel 2 y estar inscripto a materias.</p>
+        <ol class="pasos">
+          <li><span>Inscribite a tus materias en Guaraní.</span></li>
+          <li><span>En Guaraní, pestaña Trámites: "Tramitar Boleto Educativo Gratuito". Cargá tu CUIL y autorizá la consulta.</span></li>
+          <li><span>Entrá a Ciudadano Digital y completá el Formulario Único de Postulantes.</span></li>
+          <li><span>Finalizá la inscripción y esperá el mail con los pasos para retirar la tarjeta.</span></li>
+        </ol>
+        <a class="btn" id="bInst" href="#">Instructivo de la facultad</a>
+      </div>
+      <div class="card">
+        <span class="tag">Inscripciones y notas</span>
+        <h3>SIU Guaraní</h3>
+        <p style="font-size:15px;margin:0">Inscripción a materias y exámenes, notas, certificados y el trámite del boleto.</p>
+        <a class="btn" id="gLink" href="#">Entrar a Guaraní</a>
+      </div>
+      <div class="card">
+        <span class="tag">UNC</span>
+        <h3>mi.unc y aula virtual</h3>
+        <p style="font-size:15px;margin:0">En mi.unc están los trámites de la universidad y la reserva del comedor. En el aula virtual, el material y las clases virtuales.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0"><a class="btn" id="mLink" href="#">mi.unc</a><a class="btn ghost" id="aLink" href="#">Aula virtual</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctc .wrap>p.tip{background:var(--bg2);border-radius:14px;padding:14px 18px;margin:22px 0 0;font-size:15px}
+.clist{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:22px}
+.clist .card{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
+.clist h3{font-size:19px}
+.clist p{margin:0;font-size:15px;color:var(--mute)}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:8px}
+.mrow a{font-weight:700;overflow-wrap:anywhere;font-size:15px}
+.mrow button{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:600 13px var(--disp);cursor:pointer}
+.mrow .int{font-size:13px;color:var(--mute)}
+</style>
+<section class="ctc band" id="contactos">
+  <div class="wrap">
+    <h2>¿A quién <em>le escribo?</em></h2>
+    <p class="lead">Los correos de la facultad según lo que necesites. Teléfono general: 5353900 o 4473900, más el interno. Av. Enrique Barros s/n, Ciudad Universitaria.</p>
+    <p class="tip"><b>Escribí siempre desde tu mail @mi.unc.</b> Despacho y Mesa de Entradas no reciben pedidos desde otras cuentas. Poné en el asunto qué necesitás, y en el mensaje tu nombre completo, DNI y carrera.</p>
+    <div class="clist" id="contactosLista"></div>
+    <p class="note" style="margin-top:16px">Fuente: página de contactos y de Despacho de Estudiantes de la FCS.</p>
+  </div>
+</section>
+
+<style>
+.unc .grid .card{position:relative;padding-top:26px}
+.unc h3{font-size:24px;margin:8px 0}
+.unc .card p{margin:0 0 14px;font-size:15px}
+.unc .card>.tag{margin-right:70px}
+.unc .deco{position:absolute;right:14px;top:-30px;width:66px;transform:rotate(7deg);filter:drop-shadow(0 4px 8px #0003)}
+.casa{margin-top:30px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--verde);color:#fff;border-radius:24px;padding:clamp(20px,3vw,34px)}
+@media(max-width:900px){.casa{grid-template-columns:minmax(0,1fr)}}
+.casa h3{font-size:clamp(26px,3vw,34px)}.casa p{color:#e2fbf7;margin:10px 0}
+.casa .tag{background:#fff;color:#00594f}
+.casa .turnos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.casa .turnos3 div{background:#ffffff22;border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.casa .turnos3 b{display:block;font:800 16px var(--disp)}
+.casa .pasos li::before{background:#fff;color:#00594f}
+.casa .btn{background:#fff;color:#00594f}
+.unc .wrap>.top2{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
+</style>
+<section class="unc band" id="unc">
+  <div class="wrap">
+    <div class="top2">
+      <div><h2>Lo que la UNC <em>te da</em></h2>
+      <p class="lead">Beneficios de la UNC que te corresponden, aunque no siempre lleguen a la facu. Son tuyos: usalos.</p></div>
+    </div>
+    <div class="casa" id="casa">
+      <div>
+        <span class="tag">Abierta las 24 horas</span>
+        <h3 style="margin-top:12px">Casa del Estudiante</h3>
+        <p>Un espacio climatizado y tranquilo para estudiar solo o en grupo, con WiFi y computadoras. También te informan sobre el ingreso y los trámites de la facu y la UNC. Está sobre Bv. de la Reforma (mirá el <a href="#llegar" style="color:#fff">mapa</a>).</p>
+        <div class="turnos3"><div><b>Madrugada</b>0 a 7:59 h</div><div><b>Diurno</b>8 a 17:59 h</div><div><b>Nocturno</b>18 a 23:59 h</div></div>
+        <a class="btn" id="cTurno" href="#">Reservar turno</a>
+      </div>
+      <div>
+        <h3 style="font-size:22px">Cómo reservar</h3>
+        <ol class="pasos">
+          <li><span>Entrá a casadelestudiante.turnos.unc.edu.ar o escaneá el QR que está en la Casa.</span></li>
+          <li><span>Iniciá sesión con tu mail @mi.unc.edu.ar.</span></li>
+          <li><span>Elegí día y turno. Fijate que la zona horaria sea Córdoba (-3:00).</span></li>
+          <li><span>Confirmá y guardá el PIN de 5 dígitos. También te llega por mail (si no lo ves, revisá spam) y podés sumarlo a tu Google Calendar.</span></li>
+          <li><span>Al llegar, marcá el PIN y apretá #. Solo funciona durante tu turno.</span></li>
+          <li><span>Si no vas a ir, cancelá desde "Gestionar reserva" en el mail, así otra persona puede usar el lugar.</span></li>
+        </ol>
+        <p class="note" style="color:#d4f5ef;margin-top:14px">Fuente: <a id="cNota" href="#" style="color:#fff">nota oficial de la UNC</a>.</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:44px">
+      <div class="card"><img class="deco" src="img/st-escudo.webp" alt="" width="396" height="560">
+        <span class="tag">Comida</span><h3>Comedor universitario</h3>
+        <p>Comida a precio accesible para estudiantes de la UNC. Reservás tu turno desde mi.unc.</p>
+        <a class="btn" id="uCom" href="#">Reservar en mi.unc</a></div>
+      <div class="card"><img class="deco" src="img/st-bandera.webp" alt="" width="560" height="409" style="width:86px">
+        <span class="tag">Salud</span><h3>PASOS</h3>
+        <p>Cobertura médica gratuita para estudiantes: unas 50 especialidades, cirugías de mediana complejidad, internación y más de 250 estudios. Te inscribís con certificado de alumno regular, foto 4x4, DNI y el examen de salud obligatorio.</p>
+        <a class="btn" id="uPas" href="#">Inscribirme en PASOS</a></div>
+      <div class="card"><img class="deco" src="img/st-malvinas.webp" alt="" width="560" height="406" style="width:86px">
+        <span class="tag warn">Inscripción cerrada</span><h3>Residencia universitaria</h3>
+        <p>Beca de alojamiento para ingresantes a quienes se les complica pagar dónde vivir, en habitaciones compartidas en el centro. La convocatoria ya cerró: seguinos en Instagram y te avisamos cuando abra la próxima.</p>
+        <a class="btn ghost" id="uRes" href="#">Ver becas de la UNC</a></div>
+      <div class="card"><img class="deco" src="img/st-sanmartin.webp" alt="" width="453" height="560">
+        <span class="tag warn">Inscripción 2027 cerrada</span><h3>Becas de la UNC</h3>
+        <p>La convocatoria 2027 ya cerró. Seguinos en Instagram y te avisamos cuando abra la próxima.</p>
+        <a class="btn ghost" id="uBec" href="#">Ver becas</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.der{background:var(--vio);color:#fff}
+.der h2{color:#fff!important}.der .lead{color:#e5cfee}
+.dl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.dl div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:18px;padding:20px}
+.dl b{display:block;font:800 19px/1.15 var(--disp);margin-bottom:6px}
+.dl p{margin:0;font-size:15px;color:#f3e7f8}
+.der a{color:#7fe3d5}
+</style>
+<section class="der band" id="derechos">
+  <div class="wrap">
+    <h2>Tus <em>derechos</em></h2>
+    <p class="lead">Lo que te corresponde como estudiante de Sociales, explicado en simple. Si algo de esto no se cumple, escribinos y lo vemos juntos.</p>
+    <div class="dl">
+      <div><b>Conocer el programa a tiempo</b><p>Cada cátedra tiene que presentar su programa y bibliografía antes de empezar a cursar (Res. FCS 401/19). <span class="quien401c">Desde Franja Morada Sociales</span> te los vamos a acercar.</p></div>
+      <div><b>Rendir sin clases encima</b><p>Durante los turnos de examen las clases se suspenden, así podés rendir sin perder cursado.</p></div>
+      <div><b>Coloquios sin trámite</b><p>En la semana de coloquios rendís sin inscribirte. Si lo dejás para el turno de finales siguiente, inscribite a la mesa por Guaraní y avisale a tu profe.</p></div>
+      <div><b>Cursar si trabajás o cuidás</b><p>Con el RET podés cambiar la fecha de un parcial, hacer prácticos individuales, elegir turno primero y cumplir 60% de asistencia.</p></div>
+      <div><b>Rendir como libre</b><p>Si no llegaste a regularizar, igual podés presentarte al final en condición de libre.</p></div>
+      <div><b>Salud gratuita</b><p>Como estudiante de la UNC tenés acceso a PASOS, una cobertura médica sin costo.</p></div>
+    </div>
+    <p class="note" style="color:#e5cfee;margin-top:18px">Fuentes: calendario académico 2027, cronograma del ingreso y <a id="dFac" href="#">página de derechos estudiantiles de la FCS</a>.</p>
+  </div>
+</section>
+
+<style>
+.act .wrap{display:grid;gap:clamp(22px,4vw,48px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+@media(max-width:900px){.act .wrap{grid-template-columns:minmax(0,1fr)}}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ph img{border-radius:18px;width:100%;object-fit:cover;aspect-ratio:4/3}
+.ph img:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.alist{display:grid;gap:12px;margin-top:20px}
+.alist .card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;padding:16px}
+.alist .dt{background:var(--vio);color:#fff;border-radius:14px;text-align:center;padding:10px 4px;font:800 22px/1 var(--disp)}
+.alist .dt small{display:block;font:600 12px var(--sans);margin-top:4px}
+</style>
+<section class="act band" id="actividades">
+  <div class="wrap">
+    <div>
+      <h2>Actividades <em>de la Franja</em></h2>
+      <p class="lead">Clases de apoyo para el ingreso, mesas de ayuda en las inscripciones, charlas y más. Las organiza Franja Morada Sociales y son <b>abiertas a cualquier estudiante</b>: no hace falta ser de la Franja para venir.</p>
+      <div class="alist" id="actividadesLista"></div>
+    </div>
+    <div class="ph">
+      <img src="img/foto-mate.jpg" alt="Militantes de Franja Morada Sociales con mate en una mesa en la Ciudad Universitaria" width="1200" height="900">
+      <img src="img/foto-feria.jpg" alt="Stand de Franja Morada en una feria estudiantil" width="1200" height="679">
+      <img src="img/foto-edpub.jpg" alt="Militantes de Franja Morada Sociales frente a un cartel de Educación Pública" width="1179" height="655">
+    </div>
+  </div>
+</section>
+
+<style>
+.nos{background:var(--bg2)}
+.nos .wrap{display:grid;gap:clamp(22px,4vw,48px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media(max-width:900px){.nos .wrap{grid-template-columns:minmax(0,1fr)}}
+.nos figure{margin:0;position:relative}
+.nos figure img.f{border-radius:22px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.nos .st{position:absolute;width:30%;right:-10px;bottom:-26px;transform:rotate(6deg);filter:drop-shadow(0 6px 12px #0004)}
+.quote{font:italic 600 clamp(24px,3vw,32px)/1.2 var(--serif);margin:16px 0}
+.sil{width:min(100%,340px);margin:22px 0 -4px}
+.sil-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sil-l{display:none}:root:not([data-theme=light]) .sil-d{display:block}}
+:root[data-theme=dark] .sil-l{display:none}:root[data-theme=dark] .sil-d{display:block}
+.amo{max-width:320px;margin:20px 0 6px}
+.amo-dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .amo-light{display:none}:root:not([data-theme=light]) .amo-dark{display:block}}
+:root[data-theme=dark] .amo-light{display:none}:root[data-theme=dark] .amo-dark{display:block}
+.amo-k{font:700 16px var(--disp);color:var(--mute);margin:0 0 20px}
+.amo-k b{color:var(--verdeT)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.fuc{display:inline-block;margin:14px 0 0;padding:6px 12px 4px;border-radius:999px;background:var(--verde);color:#fff;font:700 14px var(--disp)}
+.sumate{margin-top:24px;padding:20px;border-radius:18px;background:var(--card);border:2px dashed var(--sol)}
+.sumate h3{font-size:22px;color:var(--vio)}
+:root:not([data-theme=light]) .sumate h3{color:light-dark(var(--vio),#e6c9f2)}
+.sumate p{margin:6px 0 14px;font-size:15px}
+</style>
+<section class="nos band" id="nosotros">
+  <div class="wrap">
+    <figure>
+      <img class="f" src="img/foto-grupo.jpg" alt="Militantes de Franja Morada Sociales en la Ciudad Universitaria" width="1200" height="799">
+      <img class="st" src="img/st-sol.webp" alt="" width="524" height="560">
+    </figure>
+    <div>
+      <h2>Somos <em>Franja Morada</em> Sociales</h2>
+      <img class="sil sil-l" src="img/reforma-silueta-violeta.png" alt="Silueta de los estudiantes de la Reforma de 1918 sobre la Universidad" width="900" height="740">
+      <img class="sil sil-d" src="img/reforma-silueta-clara.png" alt="" width="900" height="740">
+      <p class="quote">Reformistas, como la Reforma que nació en esta universidad. Nos ocupamos de que la facu y la UNC te funcionen.</p>
+      <p class="fuc" id="fucBadge" hidden>Conducción de la Federación Universitaria de Córdoba</p>
+      <p>Liminar viene del Manifiesto Liminar de 1918, y "liminar" quiere decir umbral: la entrada. Esta web es eso, la puerta de entrada a Sociales, para todos los estudiantes. La hacemos desde Franja Morada Sociales, y es parte de AMO Sociales, nuestra forma de pensar la facultad:</p>
+      <img class="amo amo-light" src="img/amo.png" alt="AMO Sociales" width="700" height="143">
+      <img class="amo amo-dark" src="img/amo-blanco.png" alt="AMO Sociales" width="700" height="142">
+      <p class="amo-k"><b>A</b>cadémica · <b>M</b>oderna · <b>O</b>rganizada</p>
+      <div class="links">
+        <a class="btn" id="nIg" href="#">Instagram @fmsocialesunc</a>
+        <a class="btn ghost" id="nBe" href="#">Todos nuestros links</a>
+      </div>
+      <div class="sumate">
+        <h3>Sumate</h3>
+        <p>Cargar datos, diseñar, hacer redes, dar clases de apoyo: hay lugar para lo que te guste hacer, con el tiempo que tengas.</p>
+        <a class="btn" id="nSumate" href="#">Quiero sumarme</a>
+      </div>
+      <p class="note" style="margin-top:12px">Escribinos a fmsocialesunc@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--vio);color:#e9d8f1;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot img{height:44px;width:auto}
+.foot p{margin:4px 0;max-width:60ch}
+.foot b{font:italic 700 24px var(--serif);color:#fff}
+</style>
+<nav class="bnav" aria-label="Accesos rápidos">
+  <a href="#inicio" data-s="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+  <a href="#horarios" data-s="horarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios</a>
+  <a href="#llegar" data-s="llegar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Llegar</a>
+  <a href="#tramites" data-s="tramites"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Trámites</a>
+  <button type="button" id="masBtn" aria-expanded="false" aria-controls="masPanel"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
+</nav>
+<div class="mas" id="masPanel">
+  <a href="#ingreso">Ingreso 2027</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
+</div>
+
+<footer class="foot band" style="padding-block:36px">
+  <div class="wrap">
+    <div>
+      <b>Liminar</b>
+      <p>Una herramienta de Franja Morada Sociales · AMO Sociales: Académica, Moderna, Organizada</p>
+      <p id="avisosFoot" hidden></p>
+      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 20 de diciembre de 2026.</p>
+    </div>
+    <img src="img/fm-blanco.png" alt="Franja Morada Sociales" width="800" height="198">
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script>
+{
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIA=["dom","lun","mar","mié","jue","vie","sáb"];
+const P=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const t0=new Date();const HOY=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const dias=(a,b)=>Math.round((b-a)/864e5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f1=d=>d.getDate()+" "+MES[d.getMonth()];
+const fL=d=>d.getDate()+" de "+MESL[d.getMonth()];
+const rango=(a,b)=>b?(a.getMonth()===b.getMonth()?a.getDate()+" al "+fL(b):fL(a)+" al "+fL(b)):fL(a);
+const ext={target:"_blank",rel:"noopener"};
+const setL=(id,url)=>{const e=document.getElementById(id);if(e){e.href=url;e.target="_blank";e.rel="noopener"}};
+
+/* links */
+[["qApuntes","apuntes"],["qGuarani","guarani"],["kApuntes","apuntes"],["kAula","aula"],["kTuto","aulaTutorial"],["rPlat","ret"],["rInst","retInstructivo"],["bInst","bec"],["gLink","guarani"],["mLink","miunc"],["aLink","aula"],["uCom","comedor"],["uPas","pasos"],["uRes","becasUnc"],["uBec","becasUnc"],["dFac","facuDerechos"],["nIg","instagram"],["nBe","beacons"]].forEach(([i,k])=>setL(i,LINKS[k]));
+
+/* próximas fechas */
+const prox=FECHAS.map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).sort((x,y)=>x.a-y.a).slice(0,4);
+document.getElementById("proximas").innerHTML=prox.map(f=>{
+  const enCurso=f.a<=HOY;const fin=f.b||f.a;
+  let estado=enCurso?(f.b?"Abierto: faltan "+dias(HOY,fin)+" días para el cierre ("+f1(fin)+")":"Hoy"):(dias(HOY,f.a)===1?"Mañana":"Faltan "+dias(HOY,f.a)+" días");
+  if(f.aConfirmar)estado+=" · fecha a confirmar";
+  const d=enCurso&&f.b?fin:f.a;
+  return `<li><div class="dt">${d.getDate()} ${MES[d.getMonth()]}<small>${enCurso&&f.b?"cierra":DIA[d.getDay()]}</small></div><div class="tx">${esc(f.t)}<small>${esc(estado)}</small></div></li>`}).join("");
+
+/* pasos del ingreso */
+const PI=[
+  {t:"Inscripción a la carrera",d:"2026-11-02",h:"2026-12-11",x:"Del 2 de noviembre al 11 de diciembre"},
+  {t:"Inscripción a materias",d:"2026-12-14",h:"2026-12-18",x:"Teórico y comisión, por Guaraní"},
+  {t:"RET para ingresantes",d:"2026-12-14",h:"2027-02-08",x:"Si trabajás o tenés personas a cargo",l:"#ret"},
+  {t:"Acto de apertura",d:"2027-02-01",x:"1 de febrero, 17:30 h, Pabellón Argentina"},
+  {t:"Evaluaciones",d:"2027-03-08",h:"2027-03-12",x:"Del 8 al 12 de marzo"},
+  {t:"Recuperatorios",d:"2027-03-15",h:"2027-03-19",x:"Del 15 al 19 de marzo"}
+];
+document.getElementById("pasosIngreso").innerHTML=PI.map(p=>{const a=P(p.d),b=P(p.h||p.d);const c=b<HOY?"done":(a<=HOY?"now":"");
+  const lab=c==="done"?"Listo":(c==="now"?"Ahora":"");
+  return `<li class="${c}"><b>${esc(p.t)}</b><span>${esc(p.x)}</span>${lab?`<em>${lab}</em>`:""}${p.l&&c==="now"?` <a href="${p.l}">Ver cómo</a>`:""}</li>`}).join("");
+
+/* drives */
+const drv=c=>`<a href="${esc(c.drive)}" target="_blank" rel="noopener">${esc(c.nombre)}<span>Abrir carpeta</span></a>`;
+document.getElementById("driveIngreso").innerHTML=CARRERAS.map(drv).join("");
+document.getElementById("carreras").innerHTML=CARRERAS.map(c=>c.driveCarrera?`<a href="${esc(c.driveCarrera)}" target="_blank" rel="noopener"><b>${esc(c.nombre)}</b><span>Bibliografía y correlativas de la carrera →</span></a>`:`<a href="${esc(c.drive)}" target="_blank" rel="noopener"><b>${esc(c.nombre)}</b><span>Ingreso 2027: bibliografía, correlativas y grupos →</span></a>`).join("");
+if(CARRERAS.every(c=>c.driveCarrera))document.getElementById("carrSoon").remove();
+
+/* horarios */
+const tabs=document.getElementById("tabs");const lista=document.getElementById("listaHorarios");
+let car=(()=>{try{return localStorage.getItem("liminar-carrera")||"cp"}catch(e){return "cp"}})();
+const drawTabs=()=>{tabs.innerHTML=CARRERAS.map(c=>`<button role="tab" id="tab-${c.id}" aria-selected="${c.id===car}" data-c="${c.id}">${esc(c.nombre)}</button>`).join("")};
+let mis=(()=>{try{return JSON.parse(localStorage.getItem("liminar-mis")||"[]")}catch(e){return []}})();
+let solo=false;
+const saveMis=()=>{try{localStorage.setItem("liminar-mis",JSON.stringify(mis))}catch(e){}};
+const drawH=()=>{
+  let hs=HORARIOS.filter(h=>h.carrera===car||h.carrera==="todas");
+  const total=hs.length;
+  if(solo)hs=hs.filter(h=>mis.includes(h.materia));
+  const sb=document.getElementById("soloMis");sb.setAttribute("aria-pressed",solo);sb.textContent=solo?"Viendo solo mis materias":"Solo mis materias"+(mis.length?` (${mis.length})`:"");
+  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no guardaste materias de esta carrera.</b> Desactivá el filtro y tocá "Guardar" en las que cursás.</div>`;return}
+  lista.innerHTML=hs.map(h=>{const f=mis.includes(h.materia);return `<article class="card ${f?"fav":""}"><div class="k"><span class="sig">${esc(h.sigla)}</span><span class="tag ${h.tipo==="Teórico"?"on":""}">${esc(h.tipo)}</span><span class="tag">Turno ${esc(h.turno.toLowerCase())}</span><span class="tag">Desde el ${f1(P(h.inicia))}</span><button type="button" class="star" data-m="${esc(h.materia)}" aria-pressed="${f}">${f?"★ Guardada":"☆ Guardar"}</button></div>
+  <h3>${esc(h.materia)}</h3>
+  <ul class="cls">${h.clases.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="h">${esc(c[2])}</span></li>`).join("")}</ul>
+  ${h.docentes?`<p class="note" style="margin:0">Docentes: ${esc(h.docentes)}</p>`:""}
+  ${h.comisiones?`<div class="com">${h.comisiones.map(c=>`<span><b>${esc(c[0])}</b>${esc(c[1])}</span>`).join("")}</div>`:""}
+  </article>`}).join("");
+};
+lista.addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const m=b.dataset.m;mis=mis.includes(m)?mis.filter(x=>x!==m):[...mis,m];saveMis();drawH()});
+document.getElementById("soloMis").addEventListener("click",()=>{solo=!solo;drawH()});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;car=b.dataset.c;try{localStorage.setItem("liminar-carrera",car)}catch(x){}drawTabs();drawH()});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=CARRERAS.findIndex(c=>c.id===car);const n=(i+(e.key==="ArrowRight"?1:CARRERAS.length-1))%CARRERAS.length;car=CARRERAS[n].id;drawTabs();drawH();document.getElementById("tab-"+car).focus()});
+drawTabs();drawH();
+
+/* año: línea de tiempo */
+const Y0=P("2027-02-01"),Y1=P("2027-12-31"),TOT=dias(Y0,Y1)+1;
+const pos=(a,b)=>{const l=Math.max(0,dias(Y0,a))/TOT*100;const w=Math.max(.9,(dias(a,b)+1)/TOT*100);return `left:${l}%;width:${w}%`};
+const bar=(a,b,c,t)=>{const w=(dias(P(a),P(b))+1)/TOT*100;return `<i class="${c}" style="${pos(P(a),P(b))}" title="${esc(t)}">${w>7?esc(t):""}</i>`};
+const lanes=[
+  ["Clases",[["2027-02-01","2027-03-19","c-ingreso","Ingreso"],["2027-03-29","2027-07-09","c-clases","1° cuatrimestre"],["2027-07-12","2027-07-23","c-receso","Receso"],["2027-08-09","2027-11-19","c-clases","2° cuatrimestre"]]],
+  ["Finales",TURNOS.map(t=>[t.d,t.h,t.especial?"c-esp":"c-examen",t.n])],
+  ["Inscripción",[["2027-03-15","2027-03-26","c-insc","Materias"],["2027-08-09","2027-08-13","c-insc","Materias"],["2027-11-01","2027-12-10","c-insc","Ingreso 2028"]]]
+];
+if(HOY>=Y0&&HOY<=Y1)document.getElementById("yearLead").textContent+=" La línea roja marca hoy.";
+const hoyPos=HOY>=Y0&&HOY<=Y1?`<span class="today" style="left:${dias(Y0,HOY)/TOT*100}%"></span>`:"";
+document.getElementById("lanes").innerHTML=lanes.map(([n,bs])=>`<div class="lane"><b>${n}</b><div class="track">${bs.map(x=>bar(...x)).join("")}${hoyPos}</div></div>`).join("");
+document.getElementById("turnos").innerHTML=TURNOS.map(t=>{const past=P(t.h)<HOY;return `<div class="turno ${past?"past":""}"><b>${esc(t.n)}</b>${t.especial?'<span class="tag">Turno especial</span>':""}<div class="r">Mesas: ${rango(P(t.d),P(t.h))}</div><div class="i">Inscripción desde el ${fL(P(t.insc))}</div></div>`}).join("");
+if(MESAS.length){const ms=[...MESAS].sort((x,y)=>(mis.includes(y.materia)-mis.includes(x.materia))||(P(x.fecha)-P(y.fecha)));document.getElementById("mesas").outerHTML=`<div class="card"><h3>Mesas por materia</h3><p class="note">Las de tus materias guardadas aparecen primero.</p><ul>${ms.map(m=>`<li><b>${esc(m.materia)}</b>: ${fL(P(m.fecha))}, ${esc(m.hora)} · ${esc(m.aula)}</li>`).join("")}</ul></div>`}
+
+/* estado RET */
+const retF=FECHAS.filter(f=>f.link==="ret").map(f=>({...f,a:P(f.d),b:P(f.h)}));
+const ab=retF.find(f=>f.a<=HOY&&f.b>=HOY);const sig=retF.find(f=>f.a>HOY);
+const re=document.getElementById("retEstado");
+if(ab){re.className="tag on";re.textContent=(ab.t.includes("ingresantes")?"Abierto para ingresantes":"Inscripción abierta")+" hasta el "+fL(ab.b)}
+else if(sig){re.textContent="Próxima inscripción: "+rango(sig.a,sig.b)+(sig.aConfirmar?" (a confirmar)":"")}
+
+
+/* contactos */
+const cl=document.getElementById("contactosLista");
+cl.innerHTML=CONTACTOS.map((c,i)=>`<div class="card"><h3>${esc(c.area)}</h3><p>${esc(c.para)}</p><div class="mrow"><a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a><button type="button" data-m="${esc(c.mail)}" id="cp${i}">Copiar</button>${c.int?`<span class="int">Int. ${esc(c.int)}</span>`:""}</div></div>`).join("");
+cl.addEventListener("click",async e=>{const b=e.target.closest("button[data-m]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.m);b.textContent="Copiado"}catch(x){b.textContent="Seleccioná el mail"}setTimeout(()=>b.textContent="Copiar",1800)});
+
+/* paradas */
+document.getElementById("paradas").innerHTML=PARADAS.map(p=>`<div class="parada"><b><i>${esc(p.n)}</i>${esc(p.donde)}</b><p class="s">${esc(p.sentido)}</p><div class="l">${p.lineas.map(l=>`<span class="${l==="600"||l==="601"?"c":""}">${esc(l)}</span>`).join("")}</div></div>`).join("");
+setL("lMaps",LINKS.maps);
+setL("lBondi",LINKS.tuBondi);setL("lBondi2",LINKS.tuBondi);setL("cTurno",LINKS.casa);setL("cNota",LINKS.casaNota);
+const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+document.getElementById("lugaresLista").innerHTML=LUGARES.map(l=>`<a href="${esc(l.link||gm(l.q))}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("");
+{const mw=document.querySelector(".mapw");if(mw&&mw.scrollWidth>mw.clientWidth)mw.scrollLeft=(mw.scrollWidth-mw.clientWidth)*.6;}
+
+/* marcas, canales, sumate, FUC */
+{const ab=document.getElementById("avisosBtns"),bt=[];
+if(LINKS.canalWhatsApp)bt.push(`<a href="${esc(LINKS.canalWhatsApp)}" target="_blank" rel="noopener">Canal de WhatsApp</a>`);
+if(LINKS.canalInstagram)bt.push(`<a class="ig" href="${esc(LINKS.canalInstagram)}" target="_blank" rel="noopener">Canal de Instagram</a>`);
+if(bt.length){ab.innerHTML=bt.join("");document.getElementById("avisos").hidden=false;const f=document.getElementById("avisosFoot");f.innerHTML="Enterate primero: "+bt.join(" · ");f.hidden=false}
+const su=document.getElementById("nSumate");
+if(LINKS.sumate)setL("nSumate",LINKS.sumate);else{setL("nSumate",LINKS.instagram);su.textContent="Escribinos por Instagram"}
+if(AJUSTES.conduccionFUC){document.getElementById("fucBadge").hidden=false;
+document.querySelectorAll(".quien401").forEach(e=>e.textContent="desde la Federación Universitaria de Córdoba, conducción Franja Morada,");
+document.querySelectorAll(".quien401c").forEach(e=>e.textContent="Desde la FUC, conducción Franja Morada,");}}
+
+/* barra inferior */
+setL("gTop",LINKS.guarani);setL("gMas",LINKS.guarani);setL("aTop",LINKS.aula);setL("aMas",LINKS.aula);
+{const mb=document.getElementById("masBtn"),mp=document.getElementById("masPanel");
+const close=()=>{mp.classList.remove("open");mb.setAttribute("aria-expanded","false")};
+mb.addEventListener("click",()=>{const o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+mp.addEventListener("click",e=>{if(e.target.closest("a"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const links=[...document.querySelectorAll(".bnav a[data-s]")];
+const secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.dataset.s===en.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(x=>spy.observe(x));}
+
+/* actividades */
+const al=document.getElementById("actividadesLista");
+const acts=ACTIVIDADES.map(a=>({...a,f:P(a.fecha)})).filter(a=>a.f>=HOY).sort((x,y)=>x.f-y.f);
+al.innerHTML=acts.length?acts.map(a=>`<div class="card"><div class="dt">${a.f.getDate()}<small>${MES[a.f.getMonth()]}</small></div><div><b>${esc(a.titulo)}</b><div class="note">${esc(a.hora)} · ${esc(a.lugar)}</div>${a.texto?`<div style="font-size:15px">${esc(a.texto)}</div>`:""}</div></div>`).join("")
+:`<div class="soon"><b>Muy pronto:</b> las fechas de las clases de apoyo para el ingreso y las próximas actividades. Seguinos en <a href="${esc(LINKS.instagram)}" target="_blank" rel="noopener">Instagram</a> para enterarte primero.</div>`;
+}
+</script>
+</body>
+</html>
