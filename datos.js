@@ -149,6 +149,23 @@ const HORARIOS = [
     comisiones: [["A", "Susana Andrada", ""], ["B", "Natalia González", ""], ["C", "Javier Sueldo", ""], ["D", "Silvia Drovetta", ""], ["E", "Eliana López", ""]], inicia: "2027-02-02" }
 ];
 
+/* Empresas de colectivo y su color (los mismos que usa Tu Bondi). */
+const EMPRESAS = {
+  "CONIFERAL": "#ff9500",
+  "TAMSE": "#0099CB",
+  "SiBus": "#fe27ff",
+  "SolBus": "#D93062"
+};
+
+/* Qué empresa tiene cada línea (según Tu Bondi). Si se agrega una línea a PARADAS, sumala acá. */
+const LINEAS = {
+  "13": "CONIFERAL", "16": "CONIFERAL", "18": "CONIFERAL", "19": "CONIFERAL", "21": "CONIFERAL",
+  "41": "CONIFERAL", "43": "CONIFERAL", "45": "CONIFERAL", "66": "CONIFERAL", "67": "CONIFERAL",
+  "20": "TAMSE", "22": "TAMSE", "24": "TAMSE", "26": "TAMSE", "29": "TAMSE", "600": "TAMSE", "601": "TAMSE",
+  "32": "SiBus", "52": "SiBus", "81": "SiBus", "83": "SiBus", "84": "SiBus",
+  "71": "SolBus", "73": "SolBus", "76": "SolBus"
+};
+
 /* Paradas de colectivo (las del mapa se dibujan en index.html; acá está la lista de abajo).
    600 y 601 son circulares: 600 horario, 601 antihorario. */
 const PARADAS = [

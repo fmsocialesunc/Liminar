@@ -56,6 +56,7 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 | Planes, correlativas, salidas laborales y requisitos ("Tu carrera") | `PLANES` (y `CICLO_COMUN` para lo común de Ciencia Política y Sociología) | `["est2", "Estadística II", ["est1"]]` = Estadística II tiene de correlativa a Estadística I |
 | Actividades de la Franja | `ACTIVIDADES` | `{ fecha: "2027-02-03", hora: "18 h", lugar: "Baterías A", titulo: "Clase de apoyo: IEUCS", texto: "Abierta a cualquier estudiante." },` |
 | Drives de 1° a 5° año | `CARRERAS` > `driveCarrera` | pegar el link entre las comillas |
+| Color de cada línea (por empresa, igual que Tu Bondi) | `LINEAS` y `EMPRESAS` | `"85": "SiBus",` |
 | Paradas y líneas | `PARADAS` | (el cartel del mapa está en `index.html`; si cambian líneas, avisar para actualizar el dibujo) |
 | Lugares en Google Maps | `LUGARES` | si un link no cae bien, agregar `link: "https://maps.app.goo.gl/..."` |
 | Contactos de la facultad | `CONTACTOS` | |

@@ -729,7 +729,9 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .parada .d{font-size:14px;color:#e5cfee;margin:0 0 8px}
 .parada .l{display:flex;flex-wrap:wrap;gap:5px}
 .parada .l span{background:#fff;color:#47145e;font:700 14px var(--disp);border-radius:7px;padding:4px 7px 2px;min-width:30px;text-align:center}
-.parada .l span.c{background:var(--sol);color:#3a1a05}
+.paradas .emp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font:700 14px var(--disp);color:#e5cfee}
+.paradas .emp span{display:inline-flex;align-items:center;gap:6px}
+.paradas .emp i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .circ{margin-top:14px;font-size:15px;color:#f3e7f8}
 .circ b{color:var(--sol)}
 .llegar .credit{font-size:13px;color:#cdb3d9;margin-top:10px}
@@ -1282,7 +1284,13 @@ cl.innerHTML=CONTACTOS.map((c,i)=>`<div class="card"><h3>${esc(c.area)}</h3><p>$
 cl.addEventListener("click",async e=>{const b=e.target.closest("button[data-m]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.m);b.textContent="Copiado"}catch(x){b.textContent="Seleccioná el mail"}setTimeout(()=>b.textContent="Copiar",1800)});
 
 /* paradas */
-document.getElementById("paradas").innerHTML=PARADAS.map(p=>`<div class="parada"><b><i>${esc(p.n)}</i>${esc(p.donde)}</b><p class="s">${esc(p.sentido)}</p><div class="l">${p.lineas.map(l=>`<span class="${l==="600"||l==="601"?"c":""}">${esc(l)}</span>`).join("")}</div></div>`).join("");
+const EMPN={CONIFERAL:"Coniferal",TAMSE:"TAMSE",SiBus:"Si Bus",SolBus:"Sol Bus"};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const chip=l=>{const e=(typeof LINEAS!=="undefined"&&LINEAS[l])||"";const col=e&&typeof EMPRESAS!=="undefined"?EMPRESAS[e]:"";
+  if(!col)return `<span>${esc(l)}</span>`;const L=lum(col);const tx=(1.05/(L+.05))>=((L+.05)/.05)?"#fff":"#1c0f22";
+  return `<span style="background:${col};color:${tx}" title="${esc(l)} · ${esc(EMPN[e]||e)}">${esc(l)}</span>`};
+document.getElementById("paradas").innerHTML=PARADAS.map(p=>`<div class="parada"><b><i>${esc(p.n)}</i>${esc(p.donde)}</b><p class="s">${esc(p.sentido)}</p><div class="l">${p.lineas.map(chip).join("")}</div></div>`).join("")+
+  (typeof EMPRESAS!=="undefined"?`<p class="emp">${Object.keys(EMPRESAS).map(e=>`<span><i style="background:${EMPRESAS[e]}"></i>${esc(EMPN[e]||e)}</span>`).join("")}</p>`:"");
 setL("lMaps",LINKS.maps);
 setL("lBondi",LINKS.tuBondi);setL("lBondi2",LINKS.tuBondi);setL("cTurno",LINKS.casa);setL("cNota",LINKS.casaNota);
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
