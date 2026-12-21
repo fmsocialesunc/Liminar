@@ -81,7 +81,7 @@ img{max-width:100%;height:auto;display:block}
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales">
   </div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
+    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#estudiar">Cómo estudiar</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
   </nav>
 </header>
 
@@ -604,6 +604,30 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 </section>
 
 <style>
+.est{background:var(--bg2)}
+.est-g{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;margin-top:26px}
+@media(max-width:900px){.est-g{grid-template-columns:minmax(0,1fr)}}
+.est-m{display:grid;gap:10px}
+.est-m details{border:1px solid var(--line);border-radius:14px;padding:0 18px;background:var(--card)}
+.est-m summary{cursor:pointer;min-height:54px;display:flex;align-items:center;gap:10px;font:700 17.5px/1.2 var(--disp);list-style:none}
+.est-m summary::-webkit-details-marker{display:none}
+.est-m summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mute)}
+.est-m details[open] summary::after{content:"–"}
+.est-m .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--vio);color:#fff;display:inline-grid;place-items:center;font-size:13px}
+.est-m details[open]{padding-bottom:14px}
+.est-m p,.est-m li{font-size:15.5px}
+.est-m ul{margin:6px 0;padding-left:20px}.est-m li{margin:4px 0}
+.est-ap{margin:8px 0 0;font-size:15.5px}
+.pomo{position:sticky;top:120px;text-align:center}
+@media(max-width:900px){.pomo{position:static}}
+.pomo-modo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 4px}
+.pomo-modo button{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:700 13px var(--disp);cursor:pointer}
+.pomo-modo button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+.pomo-t{font:800 clamp(56px,9vw,76px)/1 var(--disp);margin:14px 0;color:var(--vio);font-variant-numeric:tabular-nums}
+:root:not([data-theme=light]) .pomo-t{color:light-dark(var(--vio),#e6c9f2)}
+.pomo.descanso .pomo-t{color:var(--verdeT)}
+.pomo-b{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pomo-c{font:700 14px var(--disp);color:var(--mute);margin:14px 0 6px}
 .der{background:var(--vio);color:#fff}
 .der h2{color:#fff!important}.der .lead{color:#e5cfee}
 .dl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
@@ -639,6 +663,81 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .alist .dt{background:var(--vio);color:#fff;border-radius:14px;text-align:center;padding:10px 4px;font:800 22px/1 var(--disp)}
 .alist .dt small{display:block;font:600 12px var(--sans);margin-top:4px}
 </style>
+<section class="est band" id="estudiar">
+  <div class="wrap">
+    <h2>Cómo <em>estudiar</em> en Sociales</h2>
+    <p class="lead">En Sociales se lee mucho y se discute con autores. Esto es lo que nos sirvió para no quedarnos atrás. Tocá cada punto para abrirlo.</p>
+    <div class="est-g">
+      <div class="est-m">
+        <details open>
+          <summary><span class="n">1</span>Llegá a cada clase con el texto leído</summary>
+          <p>Es el consejo más importante. Si leíste antes, entendés lo que explica el profe, podés preguntar y no se te junta todo para el parcial.</p>
+          <ul>
+            <li>Fijate qué texto toca cada semana. Muchas cátedras publican un <b>cronograma de lecturas</b> en el aula virtual; si la tuya no lo tiene, preguntalo en la primera clase.</li>
+            <li>Leé antes del teórico, aunque sea una primera vez rápida. Después de la clase, una segunda lectura con más calma.</li>
+            <li>Anotá tus dudas en el margen y llevalas a la clase o al práctico.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">2</span>Cómo leer un texto teórico</summary>
+          <p>Antes de subrayar, buscá cinco cosas:</p>
+          <ul>
+            <li><b>Quién escribe y cuándo:</b> el autor y el contexto (país, época, con quién discute).</li>
+            <li><b>Qué pregunta</b> intenta responder el texto.</li>
+            <li><b>Conceptos clave:</b> las palabras que el autor define a su manera.</li>
+            <li><b>El argumento:</b> qué sostiene y cómo lo justifica.</li>
+            <li><b>Ejemplos</b> que usa para mostrarlo.</li>
+          </ul>
+          <p>Subrayá poco: si todo está marcado, nada se destaca. Mejor escribí al margen con tus palabras de qué habla cada parte.</p>
+        </details>
+        <details>
+          <summary><span class="n">3</span>Fichas y cuadros comparativos</summary>
+          <ul>
+            <li><b>Ficha de lectura:</b> una por texto, con autor, pregunta, conceptos, argumento y una frase tuya que lo resuma. Te ahorra releer todo antes del parcial.</li>
+            <li><b>Cuadro comparativo:</b> cuando una materia trabaja varios autores (por ejemplo, en las teorías sociológicas o políticas), poné los autores en columnas y en filas los temas: cómo ve cada uno la sociedad, el poder, el Estado o el cambio. Así ves en qué coinciden y en qué se pelean, que es lo que suelen preguntar.</li>
+            <li>Armalas a medida que cursás, no la semana del parcial.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">4</span>Organizá tu semana</summary>
+          <ul>
+            <li>Armá tu horario en <a href="#horarios">Mi semana</a> y sumale los ratos fijos de lectura: por ejemplo, el día antes de cada teórico.</li>
+            <li>Estudiá en bloques cortos y seguidos (ahí sirve el Pomodoro de al lado) en vez de una maratón el fin de semana.</li>
+            <li>Si trabajás o cuidás a alguien, mirá el <a href="#ret">RET</a>: te da más margen para cursar.</li>
+            <li>Si querés un lugar tranquilo, la <a href="#casa">Casa del Estudiante</a> está abierta para estudiar.</li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="n">5</span>Antes de un parcial, un oral o un coloquio</summary>
+          <ul>
+            <li><b>Parcial escrito:</b> repasá con tus fichas y cuadros, y practicá respondiendo preguntas con tus palabras, citando al autor. Leé bien la consigna: qué te pide (definir, comparar, analizar).</li>
+            <li><b>Parcial domiciliario o a libro abierto:</b> tener el material no alcanza; si no lo leíste antes, no te va a dar el tiempo.</li>
+            <li><b>Oral o coloquio:</b> prepará un tema para arrancar, ensayá en voz alta (con alguien o grabándote) y armá un esquema de cómo se conectan los autores de la materia.</li>
+            <li>Estudiar con compañeros sirve para explicarse los temas entre ustedes: si lo podés explicar, lo entendiste.</li>
+          </ul>
+        </details>
+        <p class="est-ap">¿Te trabaste con una materia? Mirá las <a href="#actividades">clases de apoyo de la agrupación</a>.</p>
+      </div>
+      <div class="pomo card" id="pomo">
+        <h3>Pomodoro</h3>
+        <p class="note" style="margin:4px 0 0">Estudiás 25 minutos sin celular y descansás 5. Cada 4 rondas, un descanso largo de 15.</p>
+        <div class="pomo-modo" role="group" aria-label="Modo">
+          <button type="button" data-modo="estudio" aria-pressed="true">Estudio</button>
+          <button type="button" data-modo="corto" aria-pressed="false">Descanso</button>
+          <button type="button" data-modo="largo" aria-pressed="false">Descanso largo</button>
+        </div>
+        <p class="pomo-t" id="pomoT" aria-live="polite">25:00</p>
+        <div class="pomo-b">
+          <button type="button" class="btn" id="pomoGo">Empezar</button>
+          <button type="button" class="btn ghost" id="pomoRe">Reiniciar</button>
+        </div>
+        <p class="pomo-c" id="pomoC">Rondas de estudio hoy: 0</p>
+        <p class="note" style="margin:0">Suena al terminar cada tramo. Dejá esta pestaña abierta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="act band" id="actividades">
   <div class="wrap">
     <div>
@@ -936,7 +1035,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
   <button type="button" id="masBtn" aria-expanded="false" aria-controls="masPanel"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
 </nav>
 <div class="mas" id="masPanel">
-  <a href="#ingreso">Ingreso 2027</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="mMas" href="#">mi.unc ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
+  <a href="#ingreso">Ingreso 2027</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#estudiar">Cómo estudiar</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="mMas" href="#">mi.unc ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
 </div>
 
 <footer class="foot band" style="padding-block:36px">
@@ -982,6 +1081,26 @@ document.getElementById("proximas").innerHTML=prox.map(f=>{
   if(f.aConfirmar)estado+=" · fecha a confirmar";
   const d=enCurso&&f.b?fin:f.a;
   return `<li><div class="dt">${d.getDate()} ${MES[d.getMonth()]}<small>${enCurso&&f.b?"cierra":DIA[d.getDay()]}</small></div><div class="tx">${esc(f.t)}<small>${esc(estado)}</small></div></li>`}).join("");
+
+/* pomodoro */
+(()=>{const P0={estudio:25,corto:5,largo:15};const el=document.getElementById("pomo");if(!el)return;
+  const T=document.getElementById("pomoT"),go=document.getElementById("pomoGo"),re=document.getElementById("pomoRe"),C=document.getElementById("pomoC");
+  const tit0=document.title;let modo="estudio",rest=P0.estudio*60,fin=0,tick=null,hechas=0;
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  const pinta=()=>{T.textContent=fmt(rest);el.classList.toggle("descanso",modo!=="estudio");
+    el.querySelectorAll("[data-modo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.modo===modo));
+    go.textContent=tick?"Pausar":(rest<P0[modo]*60?"Seguir":"Empezar");
+    document.title=tick?`${fmt(rest)} · ${modo==="estudio"?"Estudio":"Descanso"} · Liminar`:tit0;
+    C.textContent="Rondas de estudio hoy: "+hechas};
+  const sonar=()=>{try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=modo==="estudio"?660:880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+t+.3);o.start(A.currentTime+t);o.stop(A.currentTime+t+.32)});setTimeout(()=>A.close(),1500)}catch(e){}};
+  const parar=()=>{clearInterval(tick);tick=null};
+  const poner=m=>{parar();modo=m;rest=P0[m]*60;pinta()};
+  const paso=()=>{rest=Math.max(0,Math.round((fin-Date.now())/1000));if(rest>0){pinta();return}
+    parar();sonar();if(modo==="estudio"){hechas++;poner(hechas%4===0?"largo":"corto")}else poner("estudio")};
+  go.addEventListener("click",()=>{if(tick){parar();pinta();return}fin=Date.now()+rest*1000;tick=setInterval(paso,250);pinta()});
+  re.addEventListener("click",()=>poner(modo));
+  el.querySelector(".pomo-modo").addEventListener("click",e=>{const b=e.target.closest("[data-modo]");if(b)poner(b.dataset.modo)});
+  pinta()})();
 
 /* pasos del ingreso */
 const PI=[
