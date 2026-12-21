@@ -62,6 +62,7 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 | Contactos de la facultad | `CONTACTOS` | |
 | Links (Guaraní, RET, comedor, Casa del Estudiante, Tu Bondi, etc.) | `LINKS` | |
 | Canales de difusión (WhatsApp e Instagram) | `LINKS` > `canalWhatsApp`, `canalInstagram` | pegar el link; el botón "¿Querés que te avisemos?" aparece solo |
+| Formulario "¿Algo está mal? Avisanos" | `LINKS` > `reportar` | pegar el link del Google Form; si está vacío, el botón no aparece |
 | Formulario "Sumate" | `LINKS` > `sumate` | pegar el link del formulario; si está vacío, el botón lleva a Instagram |
 | Conducción de la FUC | `AJUSTES` > `conduccionFUC` | poner `true` **solo cuando esté confirmado** |
 

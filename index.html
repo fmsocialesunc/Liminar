@@ -92,6 +92,7 @@ img{max-width:100%;height:auto;display:block}
 .hero h1 .hmark{display:block;height:clamp(56px,7.5vw,88px);width:auto;margin:0 0 12px 4px}
 .hero .sub{font:800 clamp(22px,3vw,32px)/1.08 var(--disp);margin:14px 0 6px;max-width:18ch}
 .hero .facu{color:#e5cfee;margin:0 0 22px}
+.hero .apodo{font:italic 600 clamp(20px,2.6vw,28px)/1.1 var(--serif);color:#f6c79c;margin:10px 0 0}
 .quick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .quick .ghost{color:#fff}
 .next{background:#ffffff;color:#1d1024;border-radius:20px;padding:18px 20px;max-width:520px}
@@ -118,6 +119,7 @@ img{max-width:100%;height:auto;display:block}
   <div class="wrap">
     <div>
       <h1><img class="hmark" src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</h1>
+      <p class="apodo">la web reformista de Sociales</p>
       <p class="sub">Todo lo que necesitás para tu paso por Sociales</p>
       <p class="facu">Facultad de Ciencias Sociales · Universidad Nacional de Córdoba<br><span class="firma">Una herramienta de Franja Morada Sociales</span></p>
       <div class="quick">
@@ -311,6 +313,7 @@ img{max-width:100%;height:auto;display:block}
     <div class="mat" id="listaHorarios"></div>
     <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
     <p class="note">Las aulas aún no están asignadas. Fuente: cronograma del ingreso 2027 de la FCS.</p>
+    <p class="note rep" hidden>¿Ves un horario o un aula mal? <a class="repL" href="#">Avisanos</a>.</p>
   </div>
 </section>
 
@@ -1017,6 +1020,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
     <p class="credit"><span style="color:#f6c79c">Las líneas punteadas son senderos peatonales.</span> Plano orientativo, sin escala · Base: © colaboradores de OpenStreetMap y mapa de la Ciudad Universitaria de la UNC.</p>
     <div class="lugares"><h3>Abrí cada lugar en Google Maps</h3><div id="lugaresLista"></div></div>
     <div class="paradas" id="paradas"></div>
+    <p class="rep" hidden style="color:#e5cfee;margin-top:14px">¿Cambió alguna línea o parada? <a class="repL" href="#" style="color:#7fe3d5">Avisanos</a>.</p>
     <p class="circ"><b>¿Cuál llega primero?</b> Con <a id="lBondi2" href="#" style="color:#7fe3d5">Tu Bondi</a> ves en tiempo real dónde viene tu colectivo y qué líneas te llevan a destino. También tiene los puntos de recarga de la SUBE.</p>
     <p class="circ"><b>600 y 601 son circulares:</b> el 600 recorre en sentido horario y el 601 en sentido antihorario. Fijate cuál te sirve según para dónde vas.</p>
   </div>
@@ -1027,6 +1031,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 .foot img{height:44px;width:auto}
 .foot p{margin:4px 0;max-width:60ch}
+.foot .frep{margin-top:12px;background:#fff;color:var(--vio)}
 .foot b{font:italic 700 24px var(--serif);color:#fff}
 .foot .fbrand{display:inline-flex;align-items:flex-end;gap:6px}.foot .fbrand img{height:26px;width:auto;margin-bottom:2px}
 .foot .fbase{margin-top:24px;padding-top:16px;border-top:1px solid #ffffff26;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:#cdb3d9}
@@ -1050,7 +1055,8 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       <b class="fbrand"><img src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</b>
       <p>Una herramienta de Franja Morada Sociales · AMO Sociales: Académica, Moderna, Organizada</p>
       <p id="avisosFoot" hidden></p>
-      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 20 de diciembre de 2026.</p>
+      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 21 de diciembre de 2026.</p>
+      <div class="rep" hidden><a class="btn frep repL" href="#">¿Algo está mal? Avisanos</a></div>
     </div>
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales" width="800" height="198">
   </div>
@@ -1430,6 +1436,8 @@ const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponen
 document.getElementById("lugaresLista").innerHTML=LUGARES.map(l=>`<a href="${esc(l.link||gm(l.q))}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("");
 {const mw=document.querySelector(".mapw");if(mw&&mw.scrollWidth>mw.clientWidth)mw.scrollLeft=(mw.scrollWidth-mw.clientWidth)*.6;}
 
+/* "¿Algo está mal?": aparece solo si hay link en LINKS.reportar */
+if(LINKS.reportar){document.querySelectorAll(".repL").forEach(a=>{a.href=LINKS.reportar;a.target="_blank";a.rel="noopener"});document.querySelectorAll(".rep").forEach(e=>e.hidden=false)}
 /* marcas, canales, sumate, FUC */
 {const ab=document.getElementById("avisosBtns"),bt=[];
 if(LINKS.canalWhatsApp)bt.push(`<a href="${esc(LINKS.canalWhatsApp)}" target="_blank" rel="noopener">Canal de WhatsApp</a>`);

@@ -38,6 +38,8 @@ const LINKS = {
   canalWhatsApp: "",
   canalInstagram: "",
   sumate: "",
+  // Formulario "¿Algo está mal? Avisanos" (Google Forms de fmsocialesunc@gmail.com). Vacío = el botón no se muestra.
+  reportar: "",
   maps: "https://www.google.com/maps/search/?api=1&query=Facultad+de+Ciencias+Sociales+UNC+Av.+Enrique+Barros+Ciudad+Universitaria+C%C3%B3rdoba"
 };
 
