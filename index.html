@@ -229,7 +229,7 @@ img{max-width:100%;height:auto;display:block}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
 .tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--vio);background:transparent;color:inherit;font:700 16px var(--disp);cursor:pointer}
 :root:not([data-theme=light]) .tabs button{border-color:light-dark(var(--vio),#a77bbb)}
-.tabs button[aria-selected=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.tabs button[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
 .mis{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:-8px 0 20px}
 .mis button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--verde);background:transparent;color:var(--verdeT);font:700 15px var(--disp);cursor:pointer}
 .mis button[aria-pressed=true]{background:var(--verde);color:#fff}
@@ -293,8 +293,8 @@ img{max-width:100%;height:auto;display:block}
 <section class="band" id="horarios">
   <div class="wrap">
     <h2>Horarios <em>de cursado</em></h2>
-    <p class="lead">Elegí tu carrera. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="lead">Elegí tu carrera; si cursás más de una, marcalas todas. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
+    <div class="tabs" role="group" aria-label="Tus carreras (podés elegir más de una)" id="tabs"></div>
     <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota">En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
     <div class="card sem" id="semana" hidden></div>
     <div class="mat" id="listaHorarios"></div>
@@ -948,8 +948,12 @@ if(CARRERAS.every(c=>c.driveCarrera))document.getElementById("carrSoon").remove(
 
 /* horarios */
 const tabs=document.getElementById("tabs");const lista=document.getElementById("listaHorarios");const semEl=document.getElementById("semana");
-let car=(()=>{try{return localStorage.getItem("liminar-carrera")||"cp"}catch(e){return "cp"}})();
-const drawTabs=()=>{tabs.innerHTML=CARRERAS.map(c=>`<button role="tab" id="tab-${c.id}" aria-selected="${c.id===car}" data-c="${c.id}">${esc(c.nombre)}</button>`).join("")};
+let cars=(()=>{try{const v=JSON.parse(localStorage.getItem("liminar-carreras")||"null");if(Array.isArray(v)&&v.length)return v.filter(id=>CARRERAS.some(c=>c.id===id))}catch(e){}try{const c=localStorage.getItem("liminar-carrera");if(c)return [c]}catch(e){}return ["cp"]})();
+if(!cars.length)cars=["cp"];
+const saveCars=()=>{try{localStorage.setItem("liminar-carreras",JSON.stringify(cars))}catch(e){}};
+const enCars=h=>h.carrera==="todas"||cars.includes(h.carrera);
+const carNom=id=>(CARRERAS.find(c=>c.id===id)||{}).nombre||"";
+const drawTabs=()=>{tabs.innerHTML=CARRERAS.map(c=>`<button type="button" id="tab-${c.id}" aria-pressed="${cars.includes(c.id)}" data-c="${c.id}">${cars.includes(c.id)?"✓ ":""}${esc(c.nombre)}</button>`).join("")};
 /* lo elegido: { "Materia": { t: turno del teórico, p: turno del práctico, c: letra de comisión } } */
 const opts=(m,tipo)=>HORARIOS.filter(h=>h.materia===m&&h.tipo===tipo);
 let cur=(()=>{
@@ -976,7 +980,7 @@ const drawCard=h=>{
   if(teo)aula=`<p class="aula"><b>Aula:</b> ${aulaTxt(h.aula)}</p>`;
   else if(f&&h.comisiones&&h.comisiones.length)aula=com?`<p class="aula"><b>Tu comisión ${esc(com[0])}</b> · ${esc(com[1])} · Aula: ${aulaTxt(com[2])}</p>`:`<p class="aula falta">Elegí tu comisión tocando una de abajo.</p>`;
   else if(f)aula=`<p class="aula"><b>Aula:</b> ${aulaTxt("")}</p>`;
-  return `<article class="card ${f?"fav":""}" data-m="${esc(h.materia)}" data-u="${esc(h.turno)}"><div class="k"><span class="sig">${esc(h.sigla)}</span><span class="tag ${teo?"on":""}">${esc(h.tipo)}</span><span class="tag">Turno ${esc(h.turno.toLowerCase())}</span><span class="tag">Desde el ${f1(P(h.inicia))}</span><button type="button" class="star" data-act="${act}" data-k="${esc(k)}" aria-pressed="${f}">${f?(teo?"★ Tu teórico":"★ Tu práctico"):(teo?"☆ Elegir este teórico":"☆ Elegir este práctico")}</button></div>
+  return `<article class="card ${f?"fav":""}" data-m="${esc(h.materia)}" data-u="${esc(h.turno)}"><div class="k"><span class="sig">${esc(h.sigla)}</span><span class="tag ${teo?"on":""}">${esc(h.tipo)}</span>${cars.length>1&&h.carrera!=="todas"?`<span class="tag">${esc(carNom(h.carrera))}</span>`:""}<span class="tag">Turno ${esc(h.turno.toLowerCase())}</span><span class="tag">Desde el ${f1(P(h.inicia))}</span><button type="button" class="star" data-act="${act}" data-k="${esc(k)}" aria-pressed="${f}">${f?(teo?"★ Tu teórico":"★ Tu práctico"):(teo?"☆ Elegir este teórico":"☆ Elegir este práctico")}</button></div>
   <h3>${esc(h.materia)}</h3>
   <ul class="cls">${clases.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="h">${esc(c[2])}</span></li>`).join("")}</ul>
   ${h.docentes?`<p class="note" style="margin:0">Docentes: ${esc(h.docentes)}</p>`:""}
@@ -984,12 +988,12 @@ const drawCard=h=>{
   ${h.comisiones?`<div class="com" role="group" aria-label="Comisiones del práctico, turno ${esc(h.turno.toLowerCase())}">${h.comisiones.map(c=>{const on=f&&s.c===c[0];return `<button type="button" data-act="c" data-l="${esc(c[0])}" data-k="${esc(k+"|"+c[0])}" aria-pressed="${on}"><b>${esc(c[0])}</b>${esc(c[1])}${c[2]?` <small>· ${esc(c[2])}</small>`:""}${c[3]?` <small>· ${esc(c[3].map(x=>x[0]+" "+x[2]).join(", "))}</small>`:""}</button>`}).join("")}</div>`:""}
   </article>`};
 const drawH=()=>{
-  let hs=HORARIOS.filter(h=>h.carrera===car||h.carrera==="todas");
+  let hs=HORARIOS.filter(enCars);
   const mats=[...new Set(hs.map(h=>h.materia))].filter(isMia);
   if(solo)hs=hs.filter(h=>elegida(h)||(isMia(h.materia)&&!(h.tipo==="Teórico"?cur[h.materia].t:cur[h.materia].p)));
   const sb=document.getElementById("soloMis");sb.setAttribute("aria-pressed",solo);sb.textContent=solo?"Viendo solo mis materias":"Solo mis materias"+(mats.length?` (${mats.length})`:"");
   drawSem(mats);
-  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no elegiste materias de esta carrera.</b> Desactivá el filtro y tocá "Elegir" en el teórico y en tu comisión de práctico.</div>`;return}
+  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no elegiste materias de ${cars.length>1?"estas carreras":"esta carrera"}.</b> Desactivá el filtro y tocá "Elegir" en el teórico y en tu comisión de práctico.</div>`;return}
   lista.innerHTML=hs.map(drawCard).join("");
 };
 lista.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.closest("article");const m=a.dataset.m,u=a.dataset.u;
@@ -1000,8 +1004,7 @@ lista.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)
   if(!s.t&&!s.p)delete cur[m];else cur[m]=s;
   saveCur();const k=b.dataset.k;drawH();const n=[...lista.querySelectorAll("[data-k]")].find(x=>x.dataset.k===k);if(n)n.focus()});
 document.getElementById("soloMis").addEventListener("click",()=>{solo=!solo;drawH()});
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;car=b.dataset.c;per=null;try{localStorage.setItem("liminar-carrera",car)}catch(x){}drawTabs();drawH()});
-tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=CARRERAS.findIndex(c=>c.id===car);const n=(i+(e.key==="ArrowRight"?1:CARRERAS.length-1))%CARRERAS.length;car=CARRERAS[n].id;per=null;drawTabs();drawH();document.getElementById("tab-"+car).focus()});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.c;if(cars.includes(id)){if(cars.length===1)return;cars=cars.filter(x=>x!==id)}else cars=CARRERAS.map(c=>c.id).filter(x=>x===id||cars.includes(x));per=null;saveCars();drawTabs();drawH();document.getElementById("tab-"+id).focus()});
 
 /* mi semana: grilla y PNG */
 const DSEM=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];const DCOR=["Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -1045,7 +1048,7 @@ const drawSem=mats=>{
   const todos=armar(mats,"ingreso").pers.sort((a,b)=>orden.indexOf(a)-orden.indexOf(b));
   const vis=todos.includes("anual")&&todos.length>1?todos.filter(p=>p!=="anual"):todos;
   if(!vis.includes(per))per=vis[0]||"ingreso";
-  const S=armar(mats,per);const carN=(CARRERAS.find(c=>c.id===car)||{}).nombre||"";
+  const S=armar(mats,per);const ns=cars.map(carNom);const carN=ns.length>1?ns.slice(0,-1).join(", ")+" y "+ns[ns.length-1]:ns[0];
   ult={S,sub:`${PER[per]||per} · ${carN}`};
   const pend=mats.map(m=>[m,falta(m)]).filter(x=>x[1].length);
   const hrs=S.h1-S.h0;
@@ -1088,7 +1091,13 @@ const pngSemana=async(S,sub)=>{
   x.fillStyle=V;x.fillRect(0,0,W,420);x.fillStyle=G;x.fillRect(0,420,W,30);
   x.fillStyle="#fff";x.textBaseline="alphabetic";x.font=`800 200px ${SP}`;x.fillText("Mi",66,286);const mw=x.measureText("Mi").width;
   x.font=`italic 500 178px ${PF}`;x.fillText("semana",66+mw+18,286);
-  x.font=`700 36px ${SP}`;esp("4px");let st=sub.toUpperCase();while(x.measureText(st).width>W-132&&st.length>8)st=st.slice(0,-2)+"…";x.fillText(st,70,370);esp("0px");
+  x.font=`700 36px ${SP}`;esp("4px");const stu=sub.toUpperCase();
+  if(x.measureText(stu).width<=W-140)x.fillText(stu,70,370);
+  else{const [p1,...r]=stu.split(" · ");let p2=r.join(" · ");let fs=32;x.font=`700 ${fs}px ${SP}`;esp("3px");
+    while(x.measureText(p2).width>W-140&&fs>22){fs--;x.font=`700 ${fs}px ${SP}`}
+    while(x.measureText(p2).width>W-140&&p2.length>8)p2=p2.slice(0,-2)+"…";
+    x.fillText(p1,70,342);x.fillText(p2,70,390)}
+  esp("0px");
   /* zona inferior */
   const sinH=S.sin.length?92+S.sin.length*50:0;
   const pie=1920-70,leyY=pie-150,gB=leyY-50-(sinH?sinH+40:0);
