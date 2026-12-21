@@ -225,6 +225,11 @@ img{max-width:100%;height:auto;display:block}
       </div>
     </div>
     <p class="note" style="margin-top:18px">Las clases tienen una parte presencial y otra virtual, y hay que hacer las dos. El aula virtual de cada materia ya está habilitada: <a id="kAula" href="#">entrá acá</a> o mirá el <a id="kTuto" href="#">tutorial</a>.</p>
+    <div class="pal" id="palabras">
+      <h3>Palabras de la facu</h3>
+      <p class="note" style="margin:4px 0 14px">Las vas a escuchar todo el tiempo. Acá está qué significa cada una.</p>
+      <dl><div><dt>Teórico</dt><dd>La clase donde el o la docente explica los temas y los autores. Suele ser con mucha gente.</dd></div><div><dt>Práctico</dt><dd>Una clase más chica donde trabajás los textos con actividades. Vas siempre a la misma comisión.</dd></div><div><dt>Comisión</dt><dd>Tu grupo de prácticos: un horario, un aula y un docente fijo. Tiene una letra (A, B, C…).</dd></div><div><dt>Cátedra</dt><dd>El equipo docente de una materia. Cada cátedra pone sus reglas: qué se lee, cómo son los parciales y cómo se aprueba.</dd></div><div><dt>Correlativa</dt><dd>Una materia que tenés que tener antes de cursar o rendir otra.</dd></div><div><dt>Parcial</dt><dd>Un examen durante la cursada.</dd></div><div><dt>Recuperatorio</dt><dd>La segunda oportunidad si te fue mal en un parcial.</dd></div><div><dt>Promoción</dt><dd>Aprobás la materia sin rendir final, si llegás a la nota que pide la cátedra.</dd></div><div><dt>Coloquio</dt><dd>Una instancia corta que algunas cátedras piden para terminar de promocionar.</dd></div><div><dt>Regular</dt><dd>Aprobaste los parciales pero no promocionaste: tenés que rendir el final. La regularidad no dura para siempre.</dd></div><div><dt>Libre</dt><dd>No llegaste a regular. Igual podés rendir el final, sobre todo el programa.</dd></div><div><dt>Final y mesa</dt><dd>El final es el examen para aprobar la materia. La mesa es el día en que se toma. Te inscribís por Guaraní.</dd></div><div><dt>Guaraní</dt><dd>La página para inscribirte a materias y finales, y ver tus notas.</dd></div><div><dt>mi.unc</dt><dd>Tu cuenta de la UNC: el mail @mi.unc, trámites y el comedor.</dd></div><div><dt>Aula virtual</dt><dd>Donde está el material, los avisos y las clases virtuales de cada materia.</dd></div></dl>
+    </div>
   </div>
 </section>
 
@@ -299,6 +304,7 @@ img{max-width:100%;height:auto;display:block}
   <div class="wrap">
     <h2>Horarios <em>de cursado</em></h2>
     <p class="lead">Elegí tu carrera; si cursás más de una, marcalas todas. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
+    <p class="note" style="margin:8px 0 0">¿No sabés qué es un teórico o una comisión? Mirá <a href="#palabras">Palabras de la facu</a>.</p>
     <div class="tabs" role="group" aria-label="Tus carreras (podés elegir más de una)" id="tabs"></div>
     <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota"><b>Ojo: esto no te inscribe.</b> La inscripción se hace en Guaraní; acá solo armás tu horario. En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
     <div class="card sem" id="semana" hidden></div>
@@ -604,6 +610,11 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 </section>
 
 <style>
+.pal{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pal dl{display:grid;gap:0 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:0}
+.pal dl div{padding:10px 0;border-top:1px solid var(--line)}
+.pal dt{font:800 17px var(--disp);color:light-dark(var(--vio),#e6c9f2)}
+.pal dd{margin:3px 0 0;font-size:15px}
 .est{background:var(--bg2)}
 .est-g{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;margin-top:26px}
 @media(max-width:900px){.est-g{grid-template-columns:minmax(0,1fr)}}
@@ -620,14 +631,15 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .est-ap{margin:8px 0 0;font-size:15.5px}
 .pomo{position:sticky;top:120px;text-align:center}
 @media(max-width:900px){.pomo{position:static}}
-.pomo-modo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 4px}
-.pomo-modo button{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:700 13px var(--disp);cursor:pointer}
-.pomo-modo button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
 .pomo-t{font:800 clamp(56px,9vw,76px)/1 var(--disp);margin:14px 0;color:var(--vio);font-variant-numeric:tabular-nums}
 :root:not([data-theme=light]) .pomo-t{color:light-dark(var(--vio),#e6c9f2)}
 .pomo.descanso .pomo-t{color:var(--verdeT)}
-.pomo-b{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.pomo-c{font:700 14px var(--disp);color:var(--mute);margin:14px 0 6px}
+.pomo-c{font:700 14px var(--disp);color:var(--mute);margin:12px 0 0;min-height:1em}
+.pomo-e{font:800 16px var(--disp);margin:16px 0 0;color:var(--mute)}
+.pomo.estudio .pomo-e{color:light-dark(var(--vio),#e6c9f2)}.pomo.descanso .pomo-e{color:var(--verdeT)}
+.pomo-go{font-size:18px;min-height:52px;padding:12px 26px}
+.pomo.descanso .pomo-go{background:var(--sol);color:#3a1a05}
+.pomo-re{display:block;margin:10px auto 0;background:none;border:0;color:var(--verdeT);text-decoration:underline;font:600 14px var(--sans);cursor:pointer;min-height:36px}
 .der{background:var(--vio);color:#fff}
 .der h2{color:#fff!important}.der .lead{color:#e5cfee}
 .dl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
@@ -720,19 +732,13 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       </div>
       <div class="pomo card" id="pomo">
         <h3>Pomodoro</h3>
-        <p class="note" style="margin:4px 0 0">Estudiás 25 minutos sin celular y descansás 5. Cada 4 rondas, un descanso largo de 15.</p>
-        <div class="pomo-modo" role="group" aria-label="Modo">
-          <button type="button" data-modo="estudio" aria-pressed="true">Estudio</button>
-          <button type="button" data-modo="corto" aria-pressed="false">Descanso</button>
-          <button type="button" data-modo="largo" aria-pressed="false">Descanso largo</button>
-        </div>
+        <p class="note" style="margin:4px 0 0">25 minutos de estudio sin celular, después 5 de descanso. Suena cuando termina cada parte.</p>
+        <p class="pomo-e" id="pomoE">Listo para estudiar</p>
         <p class="pomo-t" id="pomoT" aria-live="polite">25:00</p>
-        <div class="pomo-b">
-          <button type="button" class="btn" id="pomoGo">Empezar</button>
-          <button type="button" class="btn ghost" id="pomoRe">Reiniciar</button>
-        </div>
-        <p class="pomo-c" id="pomoC">Rondas de estudio hoy: 0</p>
-        <p class="note" style="margin:0">Suena al terminar cada tramo. Dejá esta pestaña abierta.</p>
+        <button type="button" class="btn pomo-go" id="pomoGo">Empezar a estudiar</button>
+        <p class="pomo-c" id="pomoC"></p>
+        <button type="button" class="pomo-re" id="pomoRe" hidden>Volver a empezar</button>
+        <p class="note" style="margin:6px 0 0">Dejá esta pestaña abierta.</p>
       </div>
     </div>
   </div>
@@ -1035,7 +1041,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
   <button type="button" id="masBtn" aria-expanded="false" aria-controls="masPanel"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
 </nav>
 <div class="mas" id="masPanel">
-  <a href="#ingreso">Ingreso 2027</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#estudiar">Cómo estudiar</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="mMas" href="#">mi.unc ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
+  <a href="#ingreso">Ingreso 2027</a><a href="#palabras">Palabras de la facu</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#estudiar">Cómo estudiar</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="mMas" href="#">mi.unc ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
 </div>
 
 <footer class="foot band" style="padding-block:36px">
@@ -1082,24 +1088,28 @@ document.getElementById("proximas").innerHTML=prox.map(f=>{
   const d=enCurso&&f.b?fin:f.a;
   return `<li><div class="dt">${d.getDate()} ${MES[d.getMonth()]}<small>${enCurso&&f.b?"cierra":DIA[d.getDay()]}</small></div><div class="tx">${esc(f.t)}<small>${esc(estado)}</small></div></li>`}).join("");
 
-/* pomodoro */
-(()=>{const P0={estudio:25,corto:5,largo:15};const el=document.getElementById("pomo");if(!el)return;
-  const T=document.getElementById("pomoT"),go=document.getElementById("pomoGo"),re=document.getElementById("pomoRe"),C=document.getElementById("pomoC");
-  const tit0=document.title;let modo="estudio",rest=P0.estudio*60,fin=0,tick=null,hechas=0;
+/* pomodoro: un solo botón; estudio 25, descanso 5 (cada 4 rondas, 15) */
+(()=>{const el=document.getElementById("pomo");if(!el)return;
+  const T=document.getElementById("pomoT"),E=document.getElementById("pomoE"),go=document.getElementById("pomoGo"),re=document.getElementById("pomoRe"),C=document.getElementById("pomoC");
+  const tit0=document.title;let fase="estudio",rest=1500,fin=0,tick=null,hechas=0,arr=false;
+  const dur=()=>fase==="estudio"?1500:(hechas%4===0?900:300);
   const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-  const pinta=()=>{T.textContent=fmt(rest);el.classList.toggle("descanso",modo!=="estudio");
-    el.querySelectorAll("[data-modo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.modo===modo));
-    go.textContent=tick?"Pausar":(rest<P0[modo]*60?"Seguir":"Empezar");
-    document.title=tick?`${fmt(rest)} · ${modo==="estudio"?"Estudio":"Descanso"} · Liminar`:tit0;
-    C.textContent="Rondas de estudio hoy: "+hechas};
-  const sonar=()=>{try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=modo==="estudio"?660:880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+t+.3);o.start(A.currentTime+t);o.stop(A.currentTime+t+.32)});setTimeout(()=>A.close(),1500)}catch(e){}};
+  const pinta=()=>{T.textContent=fmt(rest);
+    el.classList.toggle("estudio",fase==="estudio"&&!!tick);el.classList.toggle("descanso",fase!=="estudio");
+    E.textContent=fase!=="estudio"?(tick?"Descansando":"Descanso en pausa"):(tick?"Estudiando":(arr?"En pausa":"Listo para estudiar"));
+    go.textContent=tick?"Pausar":(fase!=="estudio"?"Seguir el descanso":(arr?"Seguir estudiando":"Empezar a estudiar"));
+    re.hidden=!arr&&fase==="estudio";
+    C.textContent=hechas?`Llevás ${hechas} ${hechas===1?"ronda":"rondas"} de estudio`:"";
+    document.title=tick?`${fmt(rest)} · ${fase==="estudio"?"Estudiando":"Descanso"} · Liminar`:tit0};
+  const sonar=()=>{try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=fase==="estudio"?660:880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+t+.3);o.start(A.currentTime+t);o.stop(A.currentTime+t+.32)});setTimeout(()=>A.close(),1500)}catch(e){}};
   const parar=()=>{clearInterval(tick);tick=null};
-  const poner=m=>{parar();modo=m;rest=P0[m]*60;pinta()};
+  const arrancar=()=>{fin=Date.now()+rest*1000;tick=setInterval(paso,250);arr=true;pinta()};
   const paso=()=>{rest=Math.max(0,Math.round((fin-Date.now())/1000));if(rest>0){pinta();return}
-    parar();sonar();if(modo==="estudio"){hechas++;poner(hechas%4===0?"largo":"corto")}else poner("estudio")};
-  go.addEventListener("click",()=>{if(tick){parar();pinta();return}fin=Date.now()+rest*1000;tick=setInterval(paso,250);pinta()});
-  re.addEventListener("click",()=>poner(modo));
-  el.querySelector(".pomo-modo").addEventListener("click",e=>{const b=e.target.closest("[data-modo]");if(b)poner(b.dataset.modo)});
+    parar();
+    if(fase==="estudio"){hechas++;fase="descanso";rest=dur();sonar();arrancar()}
+    else{fase="estudio";rest=dur();arr=false;sonar();pinta()}};
+  go.addEventListener("click",()=>{if(tick){parar();pinta()}else arrancar()});
+  re.addEventListener("click",()=>{parar();fase="estudio";rest=1500;arr=false;pinta()});
   pinta()})();
 
 /* pasos del ingreso */
