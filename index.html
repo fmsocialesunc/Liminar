@@ -64,9 +64,11 @@ img{max-width:100%;height:auto;display:block}
 .mas.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
 .mas a{display:flex;align-items:center;min-height:46px;padding:8px 12px;border-radius:12px;color:#47145e;text-decoration:none;font:700 15px var(--disp)}
 .mas a:hover{background:#f3e9f7}
-.nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;max-width:1340px;margin:0 auto;scrollbar-width:none}
+.nav{display:flex;justify-content:center;gap:2px;padding:0 24px 8px;max-width:1340px;margin:0 auto}
+@media(min-width:821px) and (max-width:1239px){.nav{display:grid;grid-template-columns:repeat(6,auto);justify-content:center}.nav a{text-align:center}}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;color:#f1e4f7;text-decoration:none;font:600 15px/1 var(--disp);padding:10px 12px;border-radius:999px}
+.nav a{flex:none;color:#f1e4f7;text-decoration:none;font:600 14px/1 var(--disp);padding:9px 7px;border-radius:999px;white-space:nowrap}
+@media(min-width:821px) and (max-width:1239px){html{scroll-padding-top:150px}}
 .nav a:hover{background:#ffffff1f;color:#fff}
 </style>
 <header class="top">
