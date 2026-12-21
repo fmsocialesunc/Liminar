@@ -869,7 +869,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .llegar h2{color:#fff!important}.llegar .lead{color:#e5cfee}
 .llegar .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
 .mapw{margin-top:26px;overflow-x:auto;border-radius:22px;background:#3c1050}
-.mapw svg{display:block;width:100%;min-width:680px;height:auto}
+.mapw svg{display:block;width:100%;min-width:800px;height:auto}
 .mapw .st{font:700 12px var(--disp);fill:#e9d8f1;letter-spacing:.02em}
 .mapw .lb{font:800 17px var(--disp);fill:#fff;paint-order:stroke;stroke:#3c1050;stroke-width:6px;stroke-linejoin:round}
 .mapw .rf{font:600 12.5px var(--sans);fill:#cdb3d9;paint-order:stroke;stroke:#3c1050;stroke-width:5px;stroke-linejoin:round}
@@ -910,157 +910,139 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin:0"><a class="btn" id="lMaps" href="#">Abrir en Google Maps</a><a class="btn ghost" id="lBondi" href="#" style="color:#fff">¿Dónde viene tu colectivo?</a></p>
     </div>
     <div class="mapw">
-      <svg viewBox="0 0 800 760" role="img" aria-label="Plano de la Ciudad Universitaria con la Facultad de Ciencias Sociales, la Casa del Estudiante, las paradas de colectivo, los senderos y los edificios donde se cursa">
+      <svg viewBox="0 0 930 950" role="img" aria-label="Croquis de la Ciudad Universitaria con la Facultad de Ciencias Sociales, la Casa del Estudiante, el Monumento a la Reforma, las paradas de colectivo, los senderos y los edificios donde se cursa">
         <!-- parques -->
         <g fill="#008476" opacity=".32">
-          <path d="M330 70c30-30 110-34 140-6 18 18 12 70-16 92-40 20-100 22-128 0-22-22-22-62 4-86z"/>
-          <path d="M170 200c20-34 120-44 160-18 26 18 22 70-6 90-40 26-128 22-150-6-12-18-14-46-4-66z"/>
+          <path d="M398 118C440 108 520 112 556 128C510 146 450 162 396 172Z"/>
+          <path d="M20 186C110 166 220 186 330 206C314 246 300 290 286 336C250 350 200 330 160 322C100 316 40 300 20 262C8 236 8 206 20 186Z"/>
+          <path d="M10 802C80 846 170 890 262 922L268 960H-10V800Z"/>
         </g>
         <g fill="#008476" opacity=".55">
-          <circle cx="350" cy="88" r="7"/><circle cx="372" cy="128" r="6"/><circle cx="452" cy="92" r="7"/><circle cx="440" cy="132" r="5"/><circle cx="412" cy="66" r="5"/>
-          <circle cx="196" cy="206" r="6"/><circle cx="228" cy="276" r="7"/><circle cx="300" cy="230" r="6"/><circle cx="312" cy="268" r="5"/><circle cx="180" cy="254" r="5"/>
+          <circle cx="52" cy="214" r="7"/><circle cx="96" cy="280" r="6"/><circle cx="150" cy="200" r="6"/><circle cx="44" cy="262" r="5"/><circle cx="196" cy="300" r="6"/>
         </g>
-        <text class="pk" x="268" y="62">Parque Las Tejas</text>
-        <text class="pk" x="196" y="268">Parque Las Brujas</text>
+        <text class="pk" x="404" y="130">Parque Las Tejas</text>
+        <text class="pk" x="62" y="248">Parque Las Brujas</text>
 
+        <!-- calles internas -->
+        <g stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".5" stroke-width="5">
+          <path d="M334 236C322 214 296 210 280 228C262 250 262 276 244 292"/>
+          <path d="M746 618L812 652L846 668"/>
+          <path d="M738 634C722 656 718 680 742 704L776 728C784 738 782 752 776 764"/>
+        </g>
         <!-- avenidas y bulevares -->
-        <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
-          <path d="M396 30C380 160 342 330 306 470"/>
-          <path d="M150 165Q260 192 367 178"/>
-          <path d="M403 172L489 152"/>
-          <path d="M508 170C496 260 478 380 458 520L436 760"/>
-          <path d="M542 130L800 212"/>
-          <path d="M504 112L476 0"/>
-          <path d="M546 126C612 160 668 262 688 380L700 760"/>
-          <path d="M40 392L300 466L456 512L692 566"/>
-          <path d="M60 704L300 716L446 724"/>
+        <g stroke="#ece4f0" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-10 172C50 158 100 142 150 150C220 164 290 184 352 188" stroke-width="11"/><path d="M384 192C440 180 500 160 572 138" stroke-width="12"/><path d="M678 104C760 104 850 130 940 172" stroke-width="12"/><path d="M-10 742L60 787C120 825 170 852 220 875C290 906 360 922 424 908" stroke-width="12"/><path d="M-10 570L80 600L300 665L455 705L720 768L810 768" stroke-width="13"/><path d="M598 128L678 104C720 160 752 240 780 300L862 482C880 530 878 570 858 625L812 768L752 970" stroke-width="16"/><path d="M584 150C566 200 546 260 538 300C520 370 500 450 488 520L455 705L414 970" stroke-width="17"/><path d="M392 -10C388 60 384 120 372 170M358 206C340 236 326 262 316 295C303 345 286 420 263 510L229 636" stroke-width="20"/>
         </g>
-        <g stroke="#3c1050" stroke-width="2" fill="none" stroke-linecap="round">
-          <path d="M396 30C380 160 342 330 306 470"/>
-          <path d="M508 170C496 260 478 380 458 520L436 760"/>
-          <path d="M546 126C612 160 668 262 688 380L700 760"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M355 212C338 240 325 266 316 295C303 345 286 420 263 510L233 622" stroke="#3a9d85" stroke-width="7"/>
+          <path d="M584 150C566 200 546 260 538 300C520 370 500 450 488 520L455 705L414 970M684 112C722 164 752 240 780 300L862 482C880 530 878 570 858 625L812 768L752 970" stroke="#3c1050" stroke-width="2"/>
         </g>
-        <circle cx="515" cy="140" r="28" fill="#3c1050" stroke="#fff" stroke-width="10" opacity=".9"/>
-        <circle cx="515" cy="140" r="14" fill="#008476" opacity=".5"/>
-        <circle cx="385" cy="175" r="18" fill="#3c1050" stroke="#fff" stroke-width="9" opacity=".9"/>
-        <circle cx="385" cy="175" r="8" fill="#008476" opacity=".5"/>
-        <text class="st" x="368" y="320" transform="rotate(-77 368 320)">Bv. de la Reforma</text>
-        <text class="st" x="486" y="560" transform="rotate(-82 486 560)">Bv. Enrique Barros</text>
-        <text class="st" x="628" y="146" transform="rotate(17 628 146)">Av. Concepción Arenal</text>
-        <text class="st" x="96" y="392" transform="rotate(16 96 392)">Av. Haya de la Torre</text>
-        <text class="st" x="560" y="554" transform="rotate(13 560 554)">Av. Haya de la Torre</text>
-        <text class="st" x="708" y="620" transform="rotate(87 708 620)">Av. Nores Martínez</text>
-        <text class="st" x="120" y="700" transform="rotate(3 120 700)">Av. Juan Filloy</text>
-        <text class="st" x="200" y="196" transform="rotate(8 200 196)">Venezuela</text>
-        <text class="st" x="404" y="165" transform="rotate(-13 404 165)" style="font-size:10.5px;letter-spacing:0">Los Nogales</text>
+        <ellipse cx="368" cy="190" rx="25" ry="20" fill="#3a9d85" stroke="#ece4f0" stroke-width="10" transform="rotate(-25 368 190)"/>
+        <circle cx="587" cy="136" r="17" fill="#3a9d85" stroke="#ece4f0" stroke-width="10"/>
+        <text class="st" x="321" y="388" transform="rotate(-75 321 388)">Bv. de la Reforma</text>
+        <text class="st" x="484" y="664" transform="rotate(-80 484 664)">Bv. Enrique Barros</text>
+        <text class="st" x="762" y="98" transform="rotate(12 762 98)">Av. Concepción Arenal</text>
+        <text class="st" x="20" y="602" transform="rotate(17 20 602)">Av. Haya de la Torre</text>
+        <text class="st" x="540" y="746" transform="rotate(13 540 746)">Av. Haya de la Torre</text>
+        <text class="st" x="822" y="358" transform="rotate(65 822 358)">Av. Nores Martínez</text>
+        <text class="st" x="250" y="912" transform="rotate(16 250 912)">Av. Juan Filloy</text>
+        <text class="st" x="18" y="152" transform="rotate(-8 18 152)">Venezuela</text>
+        <text class="st" x="433" y="168" transform="rotate(-15 433 168)" style="font-size:11px">Los Nogales</text>
 
         <!-- senderos -->
-        <g stroke="#f6c79c" stroke-width="2.2" fill="none" stroke-dasharray="4 4" stroke-linecap="round">
-          <path d="M474 384L618 384L640 432"/>
-          <path d="M468 372L388 380"/>
-          <path d="M462 420L442 436"/>
-          <path d="M334 362L210 364"/>
-          <path d="M340 332L320 332"/>
+        <g stroke="#f6c79c" stroke-width="2.6" fill="none" stroke-dasharray="5 5" stroke-linecap="round">
+          <path d="M304 398L500 456L700 520L744 610"/>
+          <path d="M380 422L376 434"/>
+          <path d="M484 536L456 540"/>
+          <path d="M272 446L142 458L58 464L46 508L58 511"/>
+          <path d="M298 362L284 360"/>
+          <path d="M236 660L282 672L279 776"/>
         </g>
 
         <!-- edificios de referencia -->
-        <g fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".45" stroke-width="1.4">
-          <path d="M440 168h52v26h-52z"/>
-          <path d="M400 312h58v34h-58z"/>
-          <path d="M512 312h58v34h-58z"/>
-          <path d="M534 418h66v30h-66z"/>
+        <g fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".5" stroke-width="1.4">
+          <path d="M500 176L542 170L540 204L500 208Z"/>
+          <path d="M452 306L500 314L486 382L438 372Z"/>
+          <path d="M572 306L592 300L602 336L582 342Z"/>
+          <path d="M566 508L620 520L614 546L560 534Z"/>
+          <path d="M269 309L280 313L291 307L294 327L277 331Z"/><path d="M809 620L831 632L822 650L800 639Z"/>
         </g>
-        <text class="rf" x="496" y="182">Cs. de la Comunicación</text>
-        <text class="rf" x="398" y="304">Cs. Económicas</text>
-        <text class="rf" x="512" y="364">Dir. de Deportes</text>
-        <text class="rf" x="567" y="466" text-anchor="middle">Lenguas</text>
+        <text class="rf" x="490" y="221" text-anchor="end">Cs. de la</text><text class="rf" x="490" y="235" text-anchor="end">Comunicación</text>
+        <text class="rf" x="432" y="338" text-anchor="end">Cs.</text><text class="rf" x="432" y="353" text-anchor="end">Económicas</text>
+        <text class="rf" x="612" y="322">Dir. de Deportes</text>
+        <text class="rf" x="628" y="540">Lenguas</text>
+        <text class="rf" x="256" y="322" text-anchor="end">Pabellón Granero</text>
+        <text class="rf" x="764" y="592">Cs.</text><text class="rf" x="764" y="607">Agropecuarias</text>
 
         <!-- facultad -->
-        <path d="M446 206h22v-10h22v30h-8v24h-30v-14h-6z" fill="#ee8f45" stroke="#fff" stroke-width="2.5"/>
-        <text class="lb" x="502" y="218">Facultad de</text><text class="lb" x="502" y="238">Ciencias Sociales</text>
+        <path d="M498 212L524 210L526 202L546 202L540 244L532 270L496 268L498 250L490 249Z" fill="#ee8f45" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+        <text class="lb" x="580" y="232">Facultad de</text><text class="lb" x="580" y="252">Ciencias Sociales</text>
 
         <!-- casa del estudiante -->
-        <path d="M320 192h32v24h-32z" fill="#008476" fill-opacity=".35" stroke="#fff" stroke-width="2"/>
-        <circle cx="352" cy="192" r="13" fill="#008476" stroke="#fff" stroke-width="3"/>
-        <text x="352" y="196.5" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="10.5" fill="#fff">24h</text>
-        <text class="lb" x="312" y="204" text-anchor="end">Casa del Estudiante</text>
-        <text class="rf" x="312" y="221" text-anchor="end">Para estudiar 24/7</text>
+        <path d="M280 240L308 252L301 270L273 258Z" fill="#008476" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="276" cy="246" r="13" fill="#008476" stroke="#fff" stroke-width="3"/>
+        <text x="276" y="250" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="10.5" fill="#fff">24h</text>
+        <text class="lb" x="258" y="276" text-anchor="end">Casa del Estudiante</text>
+        <text class="rf" x="258" y="293" text-anchor="end">Para estudiar 24/7</text>
 
-        <!-- donde se cursa: esquemas de edificios -->
-        <g fill="#fff" fill-opacity=".9" stroke="#3c1050" stroke-width="2">
-          <path d="M282 314h36v38h-36z"/>
-          <path d="M176 350h34v30h-34z"/>
-          <path d="M346 368h18v26h-18zM366 368h18v26h-18z"/>
-          <path d="M402 428h18v26h-18zM422 428h18v26h-18z"/>
-          <path d="M624 436h40v28h-40z"/>
+        <!-- monumento a la reforma -->
+        <circle cx="336" cy="250" r="21" fill="#3c1050" stroke="#f6c79c" stroke-width="2.5"/>
+        <image href="img/reforma-silueta-clara.png" x="320" y="233" width="32" height="32"/>
+        <text class="lb" x="366" y="262">Monumento</text><text class="lb" x="366" y="281">a la Reforma</text>
+
+        <!-- donde se cursa -->
+        <g fill="#f3ecf6" stroke="#3c1050" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M255 338L284 344L276 376L246 370Z"/>
+          <path d="M61 474L90 482L86 495L93 497L97 484L124 492L113 531L77 522L69 552L41 544L48 518L57 520L61 506L52 503Z"/>
+          <path d="M359 436L389 444L373 504L343 496Z"/>
+          <path d="M413 520L440 528L447 532L452 541L456 557L449 586L454 589L447 614L423 607L424 603L395 595L401 572L424 578L430 554L420 544L412 539L408 533L405 543L392 538L396 525L411 528Z"/>
+          <path d="M747 626L815 661L784 720L772 714L785 687L781 685L772 702L748 689L770 646L759 640L750 656L736 648Z"/>
         </g>
-        <g stroke="#47145e" stroke-width="1.2" opacity=".6">
-          <path d="M292 318v30M300 318v30M308 318v30M180 365h26M628 450h32"/>
-        </g>
-        <text class="lb" x="274" y="330" text-anchor="end">Pabellón de</text><text class="lb" x="274" y="349" text-anchor="end">los Reformistas</text>
-        <text class="lb" x="168" y="368" text-anchor="end">Baterías B</text>
-        <text class="rf" x="168" y="385" text-anchor="end">Aulas B</text>
-        <text class="lb" x="346" y="412">Baterías A</text>
-        <text class="rf" x="346" y="428">Aulas A</text>
-        <text class="lb" x="396" y="449" text-anchor="end">Baterías D</text>
-        <text class="rf" x="396" y="466" text-anchor="end">Aulas D</text>
-        <text class="lb" x="644" y="486" text-anchor="middle">Baterías C</text>
-        <text class="rf" x="644" y="503" text-anchor="middle">Aulas C</text>
+        <text class="lb" x="242" y="356" text-anchor="end">Pabellón de</text><text class="lb" x="242" y="375" text-anchor="end">los Reformistas</text>
+        <text class="lb" x="88" y="566">Baterías B</text><text class="rf" x="88" y="582">Aulas B</text>
+        <text class="rf" x="136" y="484">Biblioteca</text><text class="rf" x="136" y="499">Elma Kohlmeyer</text><text class="rf" x="136" y="514">de Estrabou</text>
+        <text class="lb" x="392" y="482">Baterías A</text><text class="rf" x="392" y="498">Aulas A</text>
+        <text class="lb" x="386" y="564" text-anchor="end">Baterías D</text><text class="rf" x="386" y="581" text-anchor="end">Aulas D y</text><text class="rf" x="386" y="596" text-anchor="end">Consejo Superior</text>
+        <text class="lb" x="708" y="672" text-anchor="end">Baterías C</text><text class="rf" x="708" y="689" text-anchor="end">Aulas C</text>
 
         <!-- otros lugares -->
-        <g fill="#ee8f45" fill-opacity=".85" stroke="#fff" stroke-width="2">
-          <path d="M251 482h110v24h-110z" transform="rotate(16 306 494)"/>
-          <path d="M166 568h52v26h-52z"/>
-          <path d="M146 628h62v28h-62z"/>
+        <g stroke="#fff" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M272 682L270 682L272 675L238 666L239 660L192 644L190 651L167 646L164 660L161 660L131 666L133 658L121 655L104 717L95 715L93 730L268 779L272 761L117 720L128 679L131 677L141 679L131 720L143 723L153 682L178 687L167 729L179 732L191 690L256 703L245 753L261 757L276 704L272 703ZM202 739L225 746L236 705L214 700Z" fill="#d57d49" fill-rule="evenodd"/>
+          <path d="M128 747L177 760L178 753L208 762L206 768L227 774L223 792L199 786L192 809L162 801L168 780L123 766Z" fill="#ee8f45"/>
+          <path d="M93 770L155 787L152 799L89 782Z" fill="#ee8f45"/>
         </g>
-        <g stroke="#fff" stroke-width="1.2" opacity=".7">
-          <path d="M265 486v16M279 486v16M293 486v16M307 486v16M321 486v16M335 486v16M349 486v16" transform="rotate(16 306 494)"/>
-        </g>
-        <text class="lb" x="300" y="540" text-anchor="middle">Pabellón Argentina</text>
-        <text class="lb" x="226" y="587">Comedor universitario</text>
-        <text class="lb" x="216" y="642">Sec. de Bienestar (BiMo)</text>
-        <text class="rf" x="216" y="659">Universitario y Modernización</text>
+        <text class="lb" x="294" y="726">Pabellón</text><text class="lb" x="294" y="745">Argentina</text>
+        <text class="lb" x="232" y="800">Comedor universitario</text>
+        <path d="M112 784L96 888" stroke="#fff" stroke-width="2"/><circle cx="112" cy="782" r="3.5" fill="#fff"/>
+        <text class="lb" x="16" y="906">Sec. de Bienestar (BiMo)</text>
+        <text class="rf" x="16" y="923">Universitario y Modernización</text>
 
         <!-- paradas -->
         <g>
-          <path d="M475 142L475 120" stroke="#fff" stroke-width="2"/>
-          <rect x="404" y="20" width="200" height="100" rx="12" fill="#fff"/>
-          <text class="bt" x="416" y="38">PARADA 1</text>
-          <text class="bs" x="416" y="53">Frente a Cs. de la Comunicación</text>
-          <text class="bs" x="416" y="68">Llegás desde el centro</text>
-          <text class="bus" x="416" y="89">16 · 20 · 21 · 22 · 26 · 41 · 45</text>
-          <text class="bus" x="416" y="107">52 · 66 · 71 · 73 · 76 · 81</text>
-          <circle cx="475" cy="142" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
-          <text x="475" y="147" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">1</text>
+          <path d="M518 140V108" stroke="#fff" stroke-width="2"/>
+          <rect x="410" y="10" width="206" height="98" rx="12" fill="#fff"/>
+          <text class="bt" x="422" y="29">PARADA 1</text><text class="bs" x="422" y="44">Frente a Cs. de la Comunicación</text><text class="bs" x="422" y="59">Llegás desde el centro</text>
+          <text class="bus" x="422" y="79">16 · 20 · 21 · 22 · 26 · 41 · 45</text><text class="bus" x="422" y="97">52 · 66 · 71 · 73 · 76 · 81</text>
+          <circle cx="518" cy="146" r="12" fill="#008476" stroke="#fff" stroke-width="3"/><text x="518" y="151" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="14" fill="#fff">1</text>
         </g>
         <g>
-          <path d="M424 182L324 146" stroke="#fff" stroke-width="2"/>
-          <rect x="110" y="68" width="214" height="94" rx="12" fill="#fff"/>
-          <text class="bt" x="122" y="86">PARADA 2</text>
-          <text class="bs" x="122" y="101">Delante del Campus Virtual</text>
-          <text class="bs" x="122" y="115">Volvés al centro</text>
-          <text class="bus" x="122" y="133">20 · 22 · 26 · 32 · 41 · 43</text>
-          <text class="bus" x="122" y="150">45 · 71 · 73 · 76 · 81 · 600 · 601</text>
-          <circle cx="424" cy="182" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
-          <text x="424" y="187" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">2</text>
+          <path d="M446 188L366 112" stroke="#fff" stroke-width="2"/>
+          <rect x="148" y="24" width="222" height="96" rx="12" fill="#fff"/>
+          <text class="bt" x="160" y="43">PARADA 2</text><text class="bs" x="160" y="58">Delante del Campus Virtual</text><text class="bs" x="160" y="73">Volvés al centro</text>
+          <text class="bus" x="160" y="92">20 · 22 · 26 · 32 · 41 · 43</text><text class="bus" x="160" y="109">45 · 71 · 73 · 76 · 81 · 600 · 601</text>
+          <circle cx="450" cy="190" r="12" fill="#008476" stroke="#fff" stroke-width="3"/><text x="450" y="195" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="14" fill="#fff">2</text>
         </g>
         <g>
-          <path d="M499 330L590 300" stroke="#fff" stroke-width="2"/>
-          <rect x="590" y="262" width="196" height="96" rx="12" fill="#fff"/>
-          <text class="bt" x="602" y="280">PARADAS 3 Y 4</text>
-          <text class="bs" x="602" y="295">3: llegás · 4: volvés al centro</text>
-          <text class="bus" x="602" y="314">13 · 18 · 19 · 24 · 29</text>
-          <text class="bus" x="602" y="331">67 · 83</text>
-          <text class="bs" x="602" y="348">600 y 601: solo en la 3</text>
-          <circle cx="470" cy="330" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
-          <text x="470" y="335" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">3</text>
-          <circle cx="499" cy="330" r="11" fill="#008476" stroke="#fff" stroke-width="3"/>
-          <text x="499" y="335" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="13" fill="#fff">4</text>
+          <path d="M548 354L606 384" stroke="#fff" stroke-width="2"/>
+          <rect x="594" y="366" width="194" height="98" rx="12" fill="#fff"/>
+          <text class="bt" x="606" y="385">PARADAS 3 Y 4</text><text class="bs" x="606" y="400">3: llegás · 4: volvés al centro</text>
+          <text class="bus" x="606" y="419">13 · 18 · 19 · 24 · 29</text><text class="bus" x="606" y="436">67 · 83</text><text class="bs" x="606" y="454">600 y 601: solo en la 3</text>
+          <circle cx="506" cy="372" r="12" fill="#008476" stroke="#fff" stroke-width="3"/><text x="506" y="377" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="14" fill="#fff">3</text><circle cx="544" cy="350" r="12" fill="#008476" stroke="#fff" stroke-width="3"/><text x="544" y="355" text-anchor="middle" font-family="League Spartan,Arial" font-weight="800" font-size="14" fill="#fff">4</text>
         </g>
 
-        <g transform="translate(46 186)"><path d="M0 18L10-12L20 18L10 10Z" fill="#fff"/></g>
-        <text x="56" y="224" text-anchor="middle" class="st">N</text>
-        <path d="M752 720c1.5-10 4-13 14-14-10-1.5-12.5-4-14-14-1.5 10-4 12.5-14 14 10 1.5 12.5 4 14 14z" fill="#ee8f45"/>
+        <g transform="translate(40 40)"><path d="M0 18L10-12L20 18L10 10Z" fill="#fff"/></g>
+        <text x="50" y="78" text-anchor="middle" class="st">N</text>
+        <path d="M872 900c1.5-10 4-13 14-14-10-1.5-12.5-4-14-14-1.5 10-4 12.5-14 14 10 1.5 12.5 4 14 14z" fill="#ee8f45"/>
       </svg>
     </div>
     <p class="swipe">Deslizá el mapa para verlo completo.</p>

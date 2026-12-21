@@ -187,6 +187,7 @@ const PARADAS = [
 const LUGARES = [
   { n: "Facultad de Ciencias Sociales", q: "Facultad de Ciencias Sociales UNC, Av. Enrique Barros, Ciudad Universitaria, Córdoba" },
   { n: "Casa del Estudiante", q: "Casa del Estudiante UNC, Ciudad Universitaria, Córdoba" },
+  { n: "Monumento a la Reforma", q: "Monumento a la Reforma Universitaria, Ciudad Universitaria, Córdoba" },
   { n: "Pabellón de los Reformistas", q: "Pabellón de los Reformistas, Ciudad Universitaria, Córdoba" },
   { n: "Baterías A", q: "Baterías A, Ciudad Universitaria, Córdoba" },
   { n: "Baterías B", q: "Baterías B, Ciudad Universitaria, Córdoba" },
