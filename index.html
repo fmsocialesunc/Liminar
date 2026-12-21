@@ -77,7 +77,7 @@ img{max-width:100%;height:auto;display:block}
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales">
   </div>
   <nav class="nav" aria-label="Secciones">
-    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
+    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
   </nav>
 </header>
 
@@ -300,6 +300,52 @@ img{max-width:100%;height:auto;display:block}
     <div class="mat" id="listaHorarios"></div>
     <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
     <p class="note">Las aulas aún no están asignadas. Fuente: cronograma del ingreso 2027 de la FCS.</p>
+  </div>
+</section>
+
+<style>
+.tucarr{background:var(--bg2)}
+.tucarr .tabs{margin:22px 0 18px}
+.tabs button[aria-selected=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.carr-top{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.carr-top h3{font-size:24px;color:var(--vio);margin:0 0 6px}
+:root:not([data-theme=light]) .carr-top h3{color:light-dark(var(--vio),#e6c9f2)}
+.carr-top p{margin:8px 0}
+.carr-top ul{margin:8px 0 0;padding-left:20px}.carr-top li{margin:6px 0}
+.carr-top .card a{font:700 15px var(--disp)}
+.reqbox{margin-top:18px;border:2px solid var(--sol);border-radius:18px;padding:20px 22px;background:var(--card)}
+.reqbox h3{font-size:22px;margin:0 0 8px}
+.reqbox ul{margin:0;padding-left:20px}.reqbox li{margin:7px 0}
+.reqbox li.cse{font-weight:700}
+.plan-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:34px 0 6px}
+.plan-h h3{font-size:24px;color:var(--vio)}
+:root:not([data-theme=light]) .plan-h h3{color:light-dark(var(--vio),#e6c9f2)}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.ley span{display:inline-flex;align-items:center;gap:6px}.ley i{width:14px;height:14px;border-radius:4px;display:inline-block;border:3px solid}
+.ley .r{border-color:var(--sol)}.ley .h{border-color:var(--verde)}
+.plan{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:12px;align-items:start}
+.per{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.per h4{margin:0;font:800 18px var(--disp);color:var(--vio)}
+:root:not([data-theme=light]) .per h4{color:light-dark(var(--vio),#e6c9f2)}
+.per .cic{font-size:12.5px;color:var(--mute);margin:2px 0 0}
+.per .pnota{margin:8px 0 0;font-size:13.5px;padding:6px 9px;border-radius:8px;background:#fde7d6;color:#8a3d0b}
+.per ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.pm{width:100%;text-align:left;min-height:44px;padding:9px 11px;border-radius:10px;border:2px solid transparent;background:var(--bg2);color:inherit;font:600 14.5px/1.3 var(--sans);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pm small{flex:none;font:700 11.5px var(--disp);color:var(--mute)}
+.pm[aria-expanded=true]{background:var(--vio);color:#fff}.pm[aria-expanded=true] small{color:#e5cfee}
+li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
+.pdet{margin:6px 2px 4px;font-size:14px;line-height:1.45}
+.pdet p{margin:4px 0}.pdet b{font-family:var(--disp)}
+.pdet .r b{color:#a14a0f}.pdet .h b{color:var(--verdeT)}
+:root:not([data-theme=light]) .pdet .r b{color:light-dark(#a14a0f,#f3b07c)}
+</style>
+<section class="band tucarr" id="carrera">
+  <div class="wrap">
+    <h2>Tu <em>carrera</em></h2>
+    <p class="lead">De qué se trata, salidas laborales, qué necesitás para recibirte y el plan con sus correlativas. Tocá una materia para ver qué necesitás antes y qué te habilita.</p>
+    <div class="tabs" role="tablist" aria-label="Carrera" id="tabsCarr"></div>
+    <div id="carrCont" aria-live="polite"></div>
+    <p class="note" style="margin-top:18px">Fuente: planes de estudio oficiales de la FCS-UNC. Ante cualquier diferencia, vale lo que diga Guaraní o el Despacho de Alumnos.</p>
   </div>
 </section>
 
@@ -880,7 +926,7 @@ img{max-width:100%;height:auto;display:block}
   <button type="button" id="masBtn" aria-expanded="false" aria-controls="masPanel"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
 </nav>
 <div class="mas" id="masPanel">
-  <a href="#ingreso">Ingreso 2027</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
+  <a href="#ingreso">Ingreso 2027</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
 </div>
 
 <footer class="foot band" style="padding-block:36px">
@@ -1163,6 +1209,39 @@ const pngSemana=async(S,sub)=>{
   if(fm){const h=74,w=h*fm.naturalWidth/fm.naturalHeight;x.drawImage(fm,W-70-w,cy-h/2,w,h)}
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error("png")),"image/png"))};
 drawTabs();drawH();
+
+/* tu carrera: plan y correlativas */
+{
+const tabsC=document.getElementById("tabsCarr"),contC=document.getElementById("carrCont");
+let carSel=(cars&&cars[0])||"cp",mSel=null;
+const drawCarr=()=>{
+  tabsC.innerHTML=CARRERAS.filter(c=>PLANES[c.id]).map(c=>`<button role="tab" id="tc-${c.id}" aria-selected="${c.id===carSel}" data-c="${c.id}">${esc(c.nombre)}</button>`).join("");
+  const p=PLANES[carSel];if(!p){contC.innerHTML="";return}
+  const nom={},hab={};
+  p.periodos.forEach(q=>q.materias.forEach(m=>{nom[m[0]]=m[1]}));
+  p.periodos.forEach(q=>q.materias.forEach(m=>m[2].forEach(r=>{(hab[r]=hab[r]||[]).push(m[0])})));
+  const sel=mSel&&nom[mSel]?p.periodos.flatMap(q=>q.materias).find(m=>m[0]===mSel):null;
+  const reqs=sel?sel[2]:[],habs=sel?(hab[sel[0]]||[]):[];
+  const lista=ids=>ids.map(i=>esc(nom[i])).join(" · ");
+  contC.innerHTML=`<div class="carr-top">
+    <div class="card"><h3>${esc(p.titulo)}</h3><span class="tag">${esc(p.duracion)}</span><p>${esc(p.sobre)}</p><a href="${esc(p.link)}" target="_blank" rel="noopener">Más en la web de la facultad ↗</a></div>
+    <div class="card"><h3>Salidas laborales</h3><ul>${p.salidas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  </div>
+  <div class="reqbox"><h3>Para recibirte</h3><ul>${p.requisitos.map(x=>`<li${/Compromiso Social/.test(x)?' class="cse"':""}>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="plan-h"><h3>Plan de estudios y correlativas</h3><div class="ley"><span><i class="r"></i>La necesitás antes</span><span><i class="h"></i>Te habilita</span></div></div>
+  <p class="note" style="margin:0">${esc(p.correlativas)}</p>
+  <div class="plan">${p.periodos.map(q=>`<div class="per"><h4>${esc(q.n)}</h4>${q.ciclo?`<p class="cic">${esc(q.ciclo)}</p>`:""}${q.nota?`<p class="pnota">${esc(q.nota)}</p>`:""}
+    <ol>${q.materias.map(m=>{const on=m[0]===mSel;const cls=reqs.includes(m[0])?"is-req":habs.includes(m[0])?"is-hab":"";const nh=(hab[m[0]]||[]).length;
+      return `<li class="${cls}"><button type="button" class="pm" data-m="${esc(m[0])}" aria-expanded="${on}"><span>${esc(m[1])}</span>${m[2].length?`<small>${m[2].length} correl.</small>`:""}</button>${on?`<div class="pdet">
+        <p class="r"><b>La necesitás antes:</b> ${m[2].length?lista(m[2]):"no tiene correlativas."}</p>
+        <p class="h"><b>Te habilita:</b> ${nh?lista(hab[m[0]]):"no es correlativa de otra materia."}</p>
+        ${m[3]?`<p class="note" style="margin:4px 0 0">${esc(m[3])}</p>`:""}</div>`:""}</li>`}).join("")}</ol></div>`).join("")}</div>`;
+};
+tabsC.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;carSel=b.dataset.c;mSel=null;drawCarr();document.getElementById("tc-"+carSel).focus()});
+tabsC.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const ids=CARRERAS.filter(c=>PLANES[c.id]).map(c=>c.id);const i=ids.indexOf(carSel);carSel=ids[(i+(e.key==="ArrowRight"?1:ids.length-1))%ids.length];mSel=null;drawCarr();document.getElementById("tc-"+carSel).focus()});
+contC.addEventListener("click",e=>{const b=e.target.closest(".pm");if(!b)return;const id=b.dataset.m;mSel=mSel===id?null:id;drawCarr();const n=contC.querySelector(`.pm[data-m="${id}"]`);if(n)n.focus()});
+if(typeof PLANES!=="undefined")drawCarr();
+}
 
 /* año: línea de tiempo */
 const Y0=P("2027-02-01"),Y1=P("2027-12-31"),TOT=dias(Y0,Y1)+1;

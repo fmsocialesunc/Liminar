@@ -53,6 +53,7 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 | Horarios de cursado | `HORARIOS` | copiar uno de los del ingreso y cambiar `periodo` a `"1c"`, `"2c"` o `"anual"` |
 | Aulas de cursado | `HORARIOS` > `aula` (teóricos) y tercer dato de cada comisión | `aula: "Baterías A, aula 3",` · `["B", "Guido Montali", "Baterías A, aula 3"]` |
 | Comisión con horario propio | `HORARIOS` > cuarto dato de la comisión | `["B", "Guido Montali", "", [["Miércoles", "Presencial", "14 a 16 h"]]]` |
+| Planes, correlativas, salidas laborales y requisitos ("Tu carrera") | `PLANES` (y `CICLO_COMUN` para lo común de Ciencia Política y Sociología) | `["est2", "Estadística II", ["est1"]]` = Estadística II tiene de correlativa a Estadística I |
 | Actividades de la Franja | `ACTIVIDADES` | `{ fecha: "2027-02-03", hora: "18 h", lugar: "Baterías A", titulo: "Clase de apoyo: IEUCS", texto: "Abierta a cualquier estudiante." },` |
 | Drives de 1° a 5° año | `CARRERAS` > `driveCarrera` | pegar el link entre las comillas |
 | Paradas y líneas | `PARADAS` | (el cartel del mapa está en `index.html`; si cambian líneas, avisar para actualizar el dibujo) |

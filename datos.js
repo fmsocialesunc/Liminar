@@ -210,3 +210,244 @@ const CONTACTOS = [
 /* Actividades de la Franja: abiertas a cualquier estudiante.
    Formato: { fecha: "AAAA-MM-DD", hora, lugar, titulo, texto } */
 const ACTIVIDADES = [];
+
+/* =========================================================
+   PLANES DE ESTUDIO Y CORRELATIVAS (sección "Tu carrera")
+   Fuente: planes de estudio oficiales de cada carrera.
+   Cada materia es: ["código", "Nombre", ["códigos de sus correlativas"], "nota opcional"]
+   - El código es corto y solo sirve para conectar correlativas (no se muestra).
+   - Si una materia no tiene correlativas, va [] vacío.
+   ========================================================= */
+
+/* Ciclo Inicial Común: es igual en Ciencia Política y Sociología */
+const CICLO_COMUN = [
+  { n: "1° cuatrimestre", ciclo: "Ciclo Inicial Común", materias: [
+    ["fcp", "Fundamentos de la Ciencia Política", []],
+    ["ssis", "Sociología Sistemática", []],
+    ["ics", "Introducción al Conocimiento en las Ciencias Sociales", []],
+    ["hsp1", "Historia Social y Política I (Contemporánea)", []]
+  ]},
+  { n: "2° cuatrimestre", ciclo: "Ciclo Inicial Común", materias: [
+    ["tp1", "Teoría Política I (Clásica)", ["fcp"]],
+    ["ts1", "Teoría Sociológica I (Clásica)", ["ssis"]],
+    ["ep1", "Economía Política I", []],
+    ["hsp2", "Historia Social y Política II (Latinoamericana)", ["hsp1"]]
+  ]},
+  { n: "3° cuatrimestre", ciclo: "Ciclo Inicial Común", materias: [
+    ["tp2", "Teoría Política II (Moderna)", ["tp1"]],
+    ["ts2", "Teoría Sociológica II (Contemporánea)", ["ts1"]],
+    ["hsp3", "Historia Social y Política III (Argentina)", ["hsp2"]],
+    ["ep2", "Economía Política II", ["ep1"]]
+  ]},
+  { n: "4° cuatrimestre", ciclo: "Ciclo Inicial Común", materias: [
+    ["tp3", "Teoría Política III (Contemporánea)", ["tp2"]],
+    ["ts3", "Teoría Sociológica III (Contemporánea)", ["ts2"]],
+    ["opt", "Optativa", [], "Elegís una: Antropología Sociocultural, Filosofía Social y Política o Procesos Políticos Internacionales."],
+    ["mis1", "Metodología de la Investigación Social I (Cuantitativa)", ["ics"]]
+  ]}
+];
+
+const PLANES = {
+  cp: {
+    titulo: "Licenciatura en Ciencia Política",
+    duracion: "5 años · 10 cuatrimestres",
+    link: "https://sociales.unc.edu.ar/licenciaturacienciapolitica",
+    sobre: "Estudia el poder, el Estado, las instituciones, los partidos, la democracia y las políticas públicas, a nivel nacional, latinoamericano e internacional. Los dos primeros años son comunes con Sociología; después viene la formación específica (Estado, democracia, partidos, estadística, técnicas de investigación) y un ciclo profesional con seminarios de análisis político, opinión pública, integración regional, política comparada y políticas públicas.",
+    salidas: [
+      "Función pública: Estado nacional, provincial y municipal.",
+      "Asesoramiento y dictámenes sobre problemas políticos y sociales del Estado.",
+      "Consultoras: opinión pública, campañas electorales, estrategia.",
+      "Dirección y gestión de organizaciones privadas y del tercer sector.",
+      "Investigación sociopolítica y docencia.",
+      "Organismos internacionales, resolución de conflictos y Servicio Exterior de la Nación."
+    ],
+    requisitos: [
+      "Aprobar el curso de ingreso.",
+      "Aprobar un idioma extranjero (inglés, francés o portugués) antes de empezar el ciclo profesional, es decir, antes del 8° cuatrimestre.",
+      "Para cursar el 9° cuatrimestre: tener aprobadas todas las materias del 7° y cursadas las del 8°.",
+      "Para cursar el 10° cuatrimestre: tener aprobadas todas las del 7° y cursadas las del 9°.",
+      "Aprobar el trabajo final de licenciatura o el informe final de práctica supervisada.",
+      "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
+    ],
+    correlativas: "El plan marca qué materia tenés que tener antes de cada una. Confirmá en Guaraní si te alcanza con tenerla regular o si tiene que estar aprobada.",
+    periodos: [
+      ...CICLO_COMUN,
+      { n: "5° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
+        ["test", "Teoría del Estado y sus transformaciones históricas", []],
+        ["mis2", "Metodología de la Investigación Social II", ["mis1"]],
+        ["est1", "Estadística I", ["mis1"]],
+        ["dcon", "Derecho Constitucional", []]
+      ]},
+      { n: "6° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
+        ["tdem", "Teoría de la democracia y de la ciudadanía", []],
+        ["est2", "Estadística II", ["est1"]],
+        ["igap", "Instituciones de gobierno y administración pública", []],
+        ["ttcu", "Taller de Técnicas Cuantitativas", ["est1"]]
+      ]},
+      { n: "7° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
+        ["pp", "Partidos políticos", []],
+        ["ppl", "Procesos Políticos Latinoamericanos", []],
+        ["ddhh", "Derechos Humanos", []],
+        ["ttcl", "Taller de Técnicas Cualitativas", ["mis2"]]
+      ]},
+      { n: "8° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Antes de empezar: idioma extranjero aprobado.", materias: [
+        ["ap", "Análisis Político", []],
+        ["opcp", "Opinión Pública y Comunicación Política", []],
+        ["eri", "Estudios sobre Regionalización e Integración", []],
+        ["spc", "Sistemas políticos comparados", []]
+      ]},
+      { n: "9° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 8° cursado.", materias: [
+        ["ps", "Políticas Sociales", []],
+        ["tapp", "Teoría y Análisis de las Políticas Públicas", []],
+        ["pcom", "Política Comparada", []],
+        ["fep", "Formulación y Evaluación de Proyectos (taller)", []]
+      ]},
+      { n: "10° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 9° cursado.", materias: [
+        ["slo", "Seminario de lecturas orientadas", []],
+        ["ttf", "Taller de trabajo final de licenciatura", []],
+        ["etf", "Elaboración del trabajo final de licenciatura", [], "300 horas de trabajo propio para hacer la tesis o el informe de práctica supervisada."]
+      ]}
+    ]
+  },
+
+  so: {
+    titulo: "Licenciatura en Sociología",
+    duracion: "5 años · 10 cuatrimestres",
+    link: "https://sociales.unc.edu.ar/licenciaturasociologia",
+    sobre: "Forma para describir, comprender y explicar los procesos y estructuras de la sociedad: desigualdades, cambio social, organizaciones, población y problemas sociales, con mucha base teórica y de métodos de investigación (cuantitativos y cualitativos). Los dos primeros años son comunes con Ciencia Política; después viene la formación específica y un ciclo profesional con seminarios de problemas sociales, políticas sociales, desarrollo y formación práctica.",
+    salidas: [
+      "Investigación social: diseñar, dirigir y evaluar investigaciones.",
+      "Planificación, gestión y evaluación de proyectos en el Estado, empresas y ONG (salud, educación, vivienda, trabajo, seguridad social, población).",
+      "Estudios de factibilidad y evaluación del impacto social de planes y programas.",
+      "Asesoramiento a organismos del Estado, organizaciones sociales y empresas.",
+      "Investigaciones de mercado, medios y sondeos de opinión.",
+      "Análisis de datos y equipos interdisciplinarios; docencia."
+    ],
+    requisitos: [
+      "Aprobar el curso de ingreso.",
+      "Aprobar un idioma extranjero (inglés, francés o portugués) antes de empezar el ciclo profesional, es decir, antes del 8° cuatrimestre.",
+      "Para cursar el 9° cuatrimestre: tener aprobadas todas las materias del 7° y cursadas las del 8°.",
+      "Para cursar el 10° cuatrimestre: tener aprobadas todas las del 7° y cursadas las del 9°.",
+      "Elegir dos seminarios de Sociología Especial y dos Seminarios sobre Problemas Sociales, según la oferta de cada año.",
+      "Aprobar el trabajo final de licenciatura o el informe final de práctica supervisada.",
+      "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
+    ],
+    correlativas: "El plan marca qué materia tenés que tener antes de cada una. Confirmá en Guaraní si te alcanza con tenerla regular o si tiene que estar aprobada.",
+    periodos: [
+      ...CICLO_COMUN,
+      { n: "5° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
+        ["psla", "Problemática de la Sociología Latinoamericana y Argentina", ["ts3"]],
+        ["sorg", "Sociología de las Organizaciones", ["ts3"]],
+        ["mis2", "Metodología de la Investigación Social II (Cualitativa)", ["mis1"]],
+        ["est1", "Estadística I", ["mis1"]]
+      ]},
+      { n: "6° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
+        ["tads", "Teoría y análisis de las desigualdades sociales", ["ts3", "est1"]],
+        ["dem", "Demografía", []],
+        ["est2", "Estadística II", ["est1", "mis1"]],
+        ["ttcu", "Taller de Técnicas Cuantitativas", ["est2"]]
+      ]},
+      { n: "7° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
+        ["tpcs", "Teorías y procesos de cambio social", ["tads"]],
+        ["sesp", "Sociología Especial", ["ts3"], "Se eligen dos seminarios (por ejemplo, Sociología Política, Jurídica o de la Educación)."],
+        ["asac", "Análisis de la Sociedad Argentina Contemporánea", []],
+        ["ttcl", "Taller de Técnicas Cualitativas", ["mis2"]]
+      ]},
+      { n: "8° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Antes de empezar: idioma extranjero aprobado.", materias: [
+        ["spso", "Seminario sobre Problemas Sociales", [], "Se eligen dos, según la oferta del año."],
+        ["pso", "Políticas sociales", []],
+        ["dse", "Desarrollo Social y Económico", []],
+        ["sfp1", "Seminario de Formación Práctica I", []]
+      ]},
+      { n: "9° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 8° cursado.", materias: [
+        ["pdps", "Planificación y diseño de proyectos sociales", []],
+        ["rlr", "Realidad local y regional", []],
+        ["sfp2", "Seminario de Formación Práctica II", []],
+        ["tinv", "Taller de investigación (preparación del trabajo final)", []]
+      ]},
+      { n: "10° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 9° cursado.", materias: [
+        ["slo", "Seminario de lecturas orientadas", []],
+        ["ttf", "Taller de trabajo final de licenciatura o de práctica supervisada", ["tinv"]],
+        ["etf", "Elaboración del trabajo final o informe final de práctica supervisada", [], "300 horas de trabajo propio para hacer la tesis o el informe."]
+      ]}
+    ]
+  },
+
+  ts: {
+    titulo: "Licenciatura en Trabajo Social",
+    duracion: "5 años · materias anuales y cuatrimestrales",
+    link: "https://sociales.unc.edu.ar/licenciaturatrabajosocial",
+    sobre: "Es una disciplina de las ciencias sociales orientada a atender necesidades sociales y ampliar derechos, trabajando con personas, familias, grupos, comunidades, instituciones y movimientos sociales. La formación combina teoría social, investigación y prácticas de intervención desde 2° año (grupal, comunitaria, familiar e institucional), y termina con la Intervención Preprofesional y una tesina.",
+    salidas: [
+      "Intervención profesional en salud, educación, vivienda, infancia y adolescencia, género, discapacidad, vejez, violencia familiar y criminología, entre otras áreas.",
+      "Instituciones del Estado nacional, provincial y municipal.",
+      "Organizaciones de la sociedad civil: cooperativas, mutuales, fundaciones, ONG y organizaciones sociales.",
+      "Instituciones privadas (empresas, obras sociales, consultoras) y organismos internacionales.",
+      "Diseño y evaluación de políticas sociales y proyectos; diagnósticos sociales.",
+      "Investigación y docencia universitaria, terciaria y secundaria."
+    ],
+    requisitos: [
+      "Aprobar el curso introductorio.",
+      "Para cursar 5° año: tener aprobado hasta 3° año.",
+      "Los seminarios de 5° año (Orientador, Ética y Sistematización) se cursan a la par de la Intervención Preprofesional.",
+      "Aprobar 2 Seminarios Optativos y 2 Cursos Libres (se pueden hacer en cualquier momento de la carrera).",
+      "Acreditar Idioma (niveles I y II) y Computación antes de recibirte.",
+      "Presentar y defender la tesina de la Intervención Preprofesional.",
+      "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
+    ],
+    correlativas: "Para cursar una materia tenés que tener sus correlativas regularizadas; para rendirla, aprobadas.",
+    periodos: [
+      { n: "1° año", materias: [
+        ["ci", "Curso Introductorio", [], "1° cuatrimestre (bimensual)."],
+        ["fund", "Fundamentos y Constitución Histórica del Trabajo Social", [], "Anual."],
+        ["des", "Desarrollo Económico Social", [], "Anual."],
+        ["tsm", "Teoría Sociológica y Modernidad", [], "Anual."],
+        ["csc", "Configuración Social Contemporánea", [], "Anual (dividida en dos cuatrimestres)."],
+        ["cfil", "Concepciones Filosóficas", [], "1° cuatrimestre."],
+        ["psi", "Psicología y Trabajo Social", [], "2° cuatrimestre."]
+      ]},
+      { n: "2° año", materias: [
+        ["mis1", "Metodología de la Investigación Social I", [], "Anual."],
+        ["teei1", "Teoría, Espacios y Estrategias de Intervención I (grupal)", [], "Anual."],
+        ["suj", "El Sujeto desde una perspectiva Socio Antropológica y Cultural", [], "Anual."],
+        ["tsc", "Teoría Social Contemporánea", ["tsm"], "Anual."],
+        ["tint", "Teoría de la Intervención y Trabajo Social", ["fund", "ci"], "1° cuatrimestre."],
+        ["der", "El Derecho y la Constitución de las Instituciones", [], "1° cuatrimestre."],
+        ["sorg", "Sociología de las Organizaciones", ["tsm"], "2° cuatrimestre."],
+        ["sps", "El Sujeto Psicosocial y el Desarrollo Humano", ["psi"], "2° cuatrimestre."]
+      ]},
+      { n: "3° año", materias: [
+        ["mis2", "Metodología de la Investigación Social II", ["mis1", "suj"], "Anual."],
+        ["plan", "Planificación Social Estratégica", [], "Anual."],
+        ["teei2", "Teoría, Espacios y Estrategias de Intervención II (comunitario)", ["tint", "teei1"], "Anual."],
+        ["psvc", "Psicología Social y Vida Cotidiana", [], "1° cuatrimestre."],
+        ["edts", "Educación y Trabajo Social", [], "1° cuatrimestre."],
+        ["comts", "Comunicación y Trabajo Social", [], "2° cuatrimestre."],
+        ["tpol", "Teoría Política, Democracia y Estado Argentino", ["csc", "der"], "2° cuatrimestre."]
+      ]},
+      { n: "4° año", materias: [
+        ["teei3", "Teoría, Espacios y Estrategias de Intervención III (familiar)", ["teei2"], "Anual."],
+        ["teei4", "Teoría, Espacios y Estrategias de Intervención IV (institucional)", ["teei2"], "Anual."],
+        ["pse", "Políticas Sociales del Estado", ["tpol"], "Anual."],
+        ["sde", "Seminario de Derechos Específicos", ["der"], "1° cuatrimestre."],
+        ["spp", "Salud y Políticas Públicas", [], "1° cuatrimestre."],
+        ["epp", "Educación y Políticas Públicas", [], "1° cuatrimestre."],
+        ["sdei", "Seminario de Diseño de Estrategias de Intervención", [], "2° cuatrimestre (empieza en octubre y termina en abril del año siguiente)."],
+        ["gsap", "Gestión Social en Ámbitos Públicos", ["plan"], "2° cuatrimestre."]
+      ]},
+      { n: "5° año", nota: "Para cursar 5° año necesitás tener aprobado hasta 3° año.", materias: [
+        ["ipp", "Intervención Preprofesional", ["teei3", "teei4", "pse", "sdei"], "Anual. Termina con la tesina."],
+        ["sor", "Seminario Orientador de la Temática de la Intervención Preprofesional", [], "1° cuatrimestre. Se cursa a la par de la Intervención Preprofesional."],
+        ["etica", "Seminario de Ética y Trabajo Social", [], "Se cursa a la par de la Intervención Preprofesional."],
+        ["epis", "Epistemología de las Ciencias Sociales y del Trabajo Social", [], "1° cuatrimestre."],
+        ["sist", "Seminario de Sistematización y Redacción de Tesina", [], "2° cuatrimestre. Se cursa a la par de la Intervención Preprofesional."]
+      ]},
+      { n: "En cualquier momento", materias: [
+        ["sopt", "Seminarios Optativos I y II", [], "Sin correlativas."],
+        ["clib", "Cursos Libres I y II", [], "Sin correlativas."],
+        ["idio", "Idioma (niveles I y II)", [], "Sin correlativas."],
+        ["comp", "Computación", [], "Sin correlativas."]
+      ]}
+    ]
+  }
+};
