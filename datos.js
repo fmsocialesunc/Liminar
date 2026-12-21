@@ -159,7 +159,7 @@ const PARADAS = [
   { n: "3", donde: "Bv. Enrique Barros, delante de Ciencias Económicas", sentido: "Llegás desde el centro",
     lineas: ["13","18","19","24","29","67","83","84","600","601"] },
   { n: "4", donde: "Bv. Enrique Barros, delante de Dirección de Deportes", sentido: "Volvés al centro",
-    lineas: ["13","18","19","24","29","67","83","84","600","601"] }
+    lineas: ["13","18","19","24","29","67","83","84"] }
 ];
 
 /* Lugares del mapa con su link a Google Maps.
