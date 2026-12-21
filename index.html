@@ -71,6 +71,9 @@ img{max-width:100%;height:auto;display:block}
 .nav a{flex:none;color:#f1e4f7;text-decoration:none;font:600 14px/1 var(--disp);padding:9px 7px;border-radius:999px;white-space:nowrap}
 @media(min-width:821px) and (max-width:1239px){html{scroll-padding-top:150px}}
 .nav a:hover{background:#ffffff1f;color:#fff}
+.volver{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--verde);color:#fff;text-decoration:none;font:700 16px var(--disp)}
+.volver:hover{filter:brightness(1.08)}
+body[data-vista=inicio] .top .nav{display:none}
 </style>
 <header class="top">
   <div class="in">
@@ -80,6 +83,7 @@ img{max-width:100%;height:auto;display:block}
     <a class="gtop atop" id="aTop" href="#">Aula<span class="lg">&nbsp;virtual</span></a>
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales">
   </div>
+  <a class="volver" id="volver" href="#inicio" hidden>← Volver al inicio</a>
   <nav class="nav" aria-label="Secciones">
     <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#estudiar">Cómo estudiar</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
   </nav>
@@ -113,6 +117,17 @@ img{max-width:100%;height:auto;display:block}
 .stamp{position:absolute;filter:drop-shadow(0 8px 14px #0005)}
 .s1{width:25%;right:1%;top:0;transform:rotate(8deg)}
 .s2{width:36%;left:0;bottom:2%;transform:rotate(-6deg)}
+.hero .wrap.qn{display:block;margin-top:clamp(20px,4vw,44px)}
+.hero .art{max-height:52vh}
+.hero .qn .qt{font:800 clamp(26px,4vw,38px)/1 var(--disp);color:#fff;margin:0 0 14px}
+.botonera{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));margin-bottom:22px}
+.qb{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border-radius:16px;background:#ffffff14;box-shadow:inset 0 0 0 1.5px #ffffff55;color:#fff;text-decoration:none;font:700 16px/1.15 var(--disp)}
+.qb svg{flex:none;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qb:hover{background:#ffffff26}
+.qb.top{background:#fff;color:var(--vio);box-shadow:none;min-height:84px;font-size:18px}
+.qb.top svg{color:var(--verde);width:30px;height:30px}
+.qb.top:hover{background:#f3e9f7}
+@media(max-width:820px){.hero .art{display:none}.hero h1{font-size:64px}.hero .facu{margin-bottom:0}.hero.band{padding-top:28px}.hero .wrap.qn{margin-top:22px}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:560px;width:100%;margin:0 auto}}
 </style>
 <section class="hero band" id="inicio">
@@ -120,19 +135,7 @@ img{max-width:100%;height:auto;display:block}
     <div>
       <h1><img class="hmark" src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</h1>
       <p class="apodo">la web reformista de Sociales</p>
-      <p class="sub">Todo lo que necesitás para tu paso por Sociales</p>
       <p class="facu">Facultad de Ciencias Sociales · Universidad Nacional de Córdoba<br><span class="firma">Una herramienta de Franja Morada Sociales</span></p>
-      <div class="quick">
-        <a class="btn" href="#horarios">Horarios del ingreso</a>
-        <a class="btn" href="#ret">Inscribite al RET</a>
-        <a class="btn ghost" id="qApuntes" href="#">Encargá tus apuntes</a>
-        <a class="btn ghost" id="qGuarani" href="#">SIU Guaraní</a>
-      </div>
-      <div class="next" aria-live="polite">
-        <h3>Próximas fechas <a href="#examenes">Ver calendario</a></h3>
-        <ol id="proximas"></ol>
-        <div class="avisos" id="avisos" hidden><span>¿Querés que te avisemos cuando abre una inscripción o salen las mesas?</span><div id="avisosBtns"></div></div>
-      </div>
     </div>
     <div class="art" aria-label="Ilustración de la entrada de la Facultad de Ciencias Sociales">
       <svg viewBox="0 0 640 470" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true">
@@ -170,6 +173,27 @@ img{max-width:100%;height:auto;display:block}
       </svg>
       <img class="stamp s1" src="img/st-sol.webp" alt="" width="524" height="560">
       <img class="stamp s2" src="img/st-reforma.webp" alt="Estampilla: Córdoba 1918, la Reforma Universitaria" width="560" height="309">
+    </div>
+  </div>
+  <div class="wrap qn">
+    <h2 class="qt">¿Qué necesitás?</h2>
+    <nav class="botonera" aria-label="¿Qué necesitás?">
+      <a class="qb top" href="#horarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mi semana y horarios</span></a>
+      <a class="qb top" href="#ingreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/></svg><span>Kit del ingreso</span></a>
+      <a class="qb top" href="#examenes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario y finales</span></a>
+      <a class="qb top" href="#tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Trámites</span></a>
+      <a class="qb" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Cómo llegar</span></a>
+      <a class="qb" href="#materias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></svg><span>Bibliografía</span></a>
+      <a class="qb" href="#contactos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8.5c1.2 0 2 .7 2 1.6 0 1.3-2 1.4-2 2.6M12 14.5h.01"/></svg><span>¿A quién le pregunto?</span></a>
+      <a class="qb" href="#carrera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><span>Tu carrera</span></a>
+      <a class="qb" href="#estudiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Cómo estudiar y palabras de la facu</span></a>
+      <a class="qb" href="#unc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Lo que te da la UNC y tus derechos</span></a>
+      <a class="qb" href="#actividades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Actividades y quiénes somos</span></a>
+    </nav>
+    <div class="next" aria-live="polite">
+      <h3>Próximas fechas <a href="#examenes">Ver calendario</a></h3>
+      <ol id="proximas"></ol>
+      <div class="avisos" id="avisos" hidden><span>¿Querés que te avisemos cuando abre una inscripción o salen las mesas?</span><div id="avisosBtns"></div></div>
     </div>
   </div>
 </section>
@@ -228,11 +252,6 @@ img{max-width:100%;height:auto;display:block}
     </div>
     <p class="note" style="margin-top:18px">Las clases tienen una parte presencial y otra virtual, y hay que hacer las dos. El aula virtual de cada materia ya está habilitada: <a id="kAula" href="#">entrá acá</a> o mirá el <a id="kTuto" href="#">tutorial</a>.</p>
     <p class="tip-sec"><b>¿Te quedó alguna materia del secundario?</b> Igual podés inscribirte y cursar como estudiante condicional: vas a clases y rendís parciales y prácticos, pero no podés rendir finales. Tenés tiempo hasta el <b>30 de abril</b> para terminar el secundario y presentar en Despacho de Estudiantes el <b>certificado en trámite que diga "no adeuda materias"</b>. Así pasás a ser estudiante regular. Cuando te den el analítico, tenés que escanearlo y legalizarlo en forma digital por mi.unc ("Trámites" &gt; "Legalización de analítico de secundarios"). <a href="https://www.unc.edu.ar/oficialia-mayor/legalizaci%C3%B3n-de-certificado-anal%C3%ADtico-de-estudios-secundarios-emitidos-partir-del-1" target="_blank" rel="noopener">Mirá el instructivo de la UNC acá</a>.</p>
-    <div class="pal" id="palabras">
-      <h3>Palabras de la facu</h3>
-      <p class="note" style="margin:4px 0 14px">Las vas a escuchar todo el tiempo. Acá está qué significa cada una.</p>
-      <dl><div><dt>Teórico</dt><dd>La clase donde el o la docente explica los temas y los autores. Suele ser con mucha gente.</dd></div><div><dt>Práctico</dt><dd>Una clase más chica donde trabajás los textos con actividades. Vas siempre a la misma comisión.</dd></div><div><dt>Comisión</dt><dd>Tu grupo de prácticos: un horario, un aula y un docente fijo. Tiene una letra (A, B, C…).</dd></div><div><dt>Cátedra</dt><dd>El equipo docente de una materia. Cada cátedra pone sus reglas: qué se lee, cómo son los parciales y cómo se aprueba.</dd></div><div><dt>Correlativa</dt><dd>Una materia que tenés que tener antes de cursar o rendir otra.</dd></div><div><dt>Parcial</dt><dd>Un examen durante la cursada.</dd></div><div><dt>Recuperatorio</dt><dd>La segunda oportunidad si te fue mal en un parcial.</dd></div><div><dt>Promoción</dt><dd>Aprobás la materia sin final común. Directa: 8 o más en parciales y prácticos, y solo firmás el acta. Indirecta: promedio de 7 en los parciales (ninguno debajo de 6) y 7 en los prácticos; después hacés un coloquio.</dd></div><div><dt>Coloquio</dt><dd>La instancia final de la promoción indirecta: oral o un trabajo escrito. Necesitás 7. Si no vas o no llegás, quedás regular.</dd></div><div><dt>Regular</dt><dd>Aprobaste 2 parciales con 4 o más (uno puede ser el recuperatorio) y los prácticos que pide la materia. Te queda rendir un final. La regularidad dura 3 años.</dd></div><div><dt>Libre</dt><dd>No llegaste a regular. Igual podés rendir el final: primero escrito y, si sacás 4, oral, sobre todo el programa. Los seminarios y talleres no se pueden rendir libres.</dd></div><div><dt>Final y mesa</dt><dd>El final es el examen para aprobar la materia. La mesa es el día en que se toma. Te inscribís por Guaraní hasta 48 horas hábiles antes, y vas con tu DNI.</dd></div><div><dt>Seminario y taller</dt><dd>Materias más chicas y prácticas. Piden 80% de asistencia y un trabajo práctico, y se aprueban con 7 o más. No se pueden rendir libres.</dd></div><div><dt>Guaraní</dt><dd>La página para inscribirte a materias y finales, y ver tus notas.</dd></div><div><dt>mi.unc</dt><dd>Tu cuenta de la UNC: el mail @mi.unc, trámites y el comedor.</dd></div><div><dt>Aula virtual</dt><dd>Donde está el material, los avisos y las clases virtuales de cada materia.</dd></div></dl>
-    </div>
   </div>
 </section>
 
@@ -748,6 +767,11 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
         <p class="note" style="margin:6px 0 0">Dejá esta pestaña abierta.</p>
       </div>
     </div>
+    <div class="pal" id="palabras">
+      <h3>Palabras de la facu</h3>
+      <p class="note" style="margin:4px 0 14px">Las vas a escuchar todo el tiempo. Acá está qué significa cada una.</p>
+      <dl><div><dt>Teórico</dt><dd>La clase donde el o la docente explica los temas y los autores. Suele ser con mucha gente.</dd></div><div><dt>Práctico</dt><dd>Una clase más chica donde trabajás los textos con actividades. Vas siempre a la misma comisión.</dd></div><div><dt>Comisión</dt><dd>Tu grupo de prácticos: un horario, un aula y un docente fijo. Tiene una letra (A, B, C…).</dd></div><div><dt>Cátedra</dt><dd>El equipo docente de una materia. Cada cátedra pone sus reglas: qué se lee, cómo son los parciales y cómo se aprueba.</dd></div><div><dt>Correlativa</dt><dd>Una materia que tenés que tener antes de cursar o rendir otra.</dd></div><div><dt>Parcial</dt><dd>Un examen durante la cursada.</dd></div><div><dt>Recuperatorio</dt><dd>La segunda oportunidad si te fue mal en un parcial.</dd></div><div><dt>Promoción</dt><dd>Aprobás la materia sin final común. Directa: 8 o más en parciales y prácticos, y solo firmás el acta. Indirecta: promedio de 7 en los parciales (ninguno debajo de 6) y 7 en los prácticos; después hacés un coloquio.</dd></div><div><dt>Coloquio</dt><dd>La instancia final de la promoción indirecta: oral o un trabajo escrito. Necesitás 7. Si no vas o no llegás, quedás regular.</dd></div><div><dt>Regular</dt><dd>Aprobaste 2 parciales con 4 o más (uno puede ser el recuperatorio) y los prácticos que pide la materia. Te queda rendir un final. La regularidad dura 3 años.</dd></div><div><dt>Libre</dt><dd>No llegaste a regular. Igual podés rendir el final: primero escrito y, si sacás 4, oral, sobre todo el programa. Los seminarios y talleres no se pueden rendir libres.</dd></div><div><dt>Final y mesa</dt><dd>El final es el examen para aprobar la materia. La mesa es el día en que se toma. Te inscribís por Guaraní hasta 48 horas hábiles antes, y vas con tu DNI.</dd></div><div><dt>Seminario y taller</dt><dd>Materias más chicas y prácticas. Piden 80% de asistencia y un trabajo práctico, y se aprueban con 7 o más. No se pueden rendir libres.</dd></div><div><dt>Guaraní</dt><dd>La página para inscribirte a materias y finales, y ver tus notas.</dd></div><div><dt>mi.unc</dt><dd>Tu cuenta de la UNC: el mail @mi.unc, trámites y el comedor.</dd></div><div><dt>Aula virtual</dt><dd>Donde está el material, los avisos y las clases virtuales de cada materia.</dd></div></dl>
+    </div>
   </div>
 </section>
 
@@ -1044,14 +1068,11 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 </style>
 <nav class="bnav" aria-label="Accesos rápidos">
   <a href="#inicio" data-s="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
-  <a href="#horarios" data-s="horarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios</a>
-  <a href="#llegar" data-s="llegar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Llegar</a>
+  <a href="#horarios" data-s="horarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mi semana</a>
+  <a href="#examenes" data-s="examenes"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
   <a href="#tramites" data-s="tramites"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Trámites</a>
-  <button type="button" id="masBtn" aria-expanded="false" aria-controls="masPanel"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
+  <a href="#llegar" data-s="llegar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Llegar</a>
 </nav>
-<div class="mas" id="masPanel">
-  <a href="#ingreso">Ingreso 2027</a><a href="#palabras">Palabras de la facu</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#estudiar">Cómo estudiar</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="mMas" href="#">mi.unc ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
-</div>
 
 <footer class="foot band" style="padding-block:36px">
   <div class="wrap">
@@ -1455,21 +1476,37 @@ document.querySelectorAll(".quien401c").forEach(e=>e.textContent="Desde la FUC, 
 
 /* barra inferior */
 setL("gTop",LINKS.guarani);setL("mTop",LINKS.miunc);setL("mMas",LINKS.miunc);setL("gMas",LINKS.guarani);setL("aTop",LINKS.aula);setL("aMas",LINKS.aula);
-{const mb=document.getElementById("masBtn"),mp=document.getElementById("masPanel");
-const close=()=>{mp.classList.remove("open");mb.setAttribute("aria-expanded","false")};
-mb.addEventListener("click",()=>{const o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
-mp.addEventListener("click",e=>{if(e.target.closest("a"))close()});
-addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const links=[...document.querySelectorAll(".bnav a[data-s]")];
-const secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
-const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.dataset.s===en.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
-secs.forEach(x=>spy.observe(x));}
 
 /* actividades */
 const al=document.getElementById("actividadesLista");
 const acts=ACTIVIDADES.map(a=>({...a,f:P(a.fecha)})).filter(a=>a.f>=HOY).sort((x,y)=>x.f-y.f);
 al.innerHTML=acts.length?acts.map(a=>`<div class="card"><div class="dt">${a.f.getDate()}<small>${MES[a.f.getMonth()]}</small></div><div><b>${esc(a.titulo)}</b><div class="note">${esc(a.hora)} · ${esc(a.lugar)}</div>${a.texto?`<div style="font-size:15px">${esc(a.texto)}</div>`:""}</div></div>`).join("")
 :`<div class="soon"><b>Muy pronto:</b> las fechas de las clases de apoyo para el ingreso y las próximas actividades. Seguinos en <a href="${esc(LINKS.instagram)}" target="_blank" rel="noopener">Instagram</a> para enterarte primero.</div>`;
+}
+</script>
+<script>
+/* pantallas: el inicio con botones y cada sección en su propia pantalla */
+{
+const VISTAS={inicio:["inicio"],horarios:["horarios"],ingreso:["ingreso"],examenes:["examenes"],tramites:["tramites"],llegar:["llegar"],materias:["materias"],contactos:["contactos"],carrera:["carrera"],estudiar:["estudiar"],unc:["unc","derechos"],actividades:["actividades","nosotros"]};
+const secs=[...document.querySelectorAll("section.band[id]")];
+const volver=document.getElementById("volver");
+const bl=[...document.querySelectorAll(".bnav a[data-s]")];
+const t0=document.title;
+const nombres={};document.querySelectorAll(".qb").forEach(a=>nombres[a.getAttribute("href").slice(1)]=a.textContent.trim());
+const vistaDe=id=>{if(VISTAS[id])return id;for(const k in VISTAS)if(VISTAS[k].includes(id))return k;const el=id&&document.getElementById(id);const sc=el&&el.closest("section.band[id]");return sc?vistaDe(sc.id):"inicio"};
+let mapaListo=false;
+const mostrar=()=>{
+  let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const v=vistaDe(id||"inicio");
+  secs.forEach(x=>x.hidden=!VISTAS[v].includes(x.id));
+  document.body.dataset.vista=v;volver.hidden=v==="inicio";
+  bl.forEach(a=>a.classList.toggle("on",a.dataset.s===v));
+  document.title=v==="inicio"?t0:(nombres[v]||t0)+" · Liminar";
+  if(v==="llegar"&&!mapaListo){const mw=document.querySelector(".mapw");if(mw&&mw.scrollWidth>mw.clientWidth){mw.scrollLeft=(mw.scrollWidth-mw.clientWidth)*.6;mapaListo=true}}
+  requestAnimationFrame(()=>{document.documentElement.style.scrollPaddingTop=(document.querySelector(".top").offsetHeight)+"px";const el=id&&document.getElementById(id);
+    if(el&&id!==VISTAS[v][0])el.scrollIntoView({behavior:"instant",block:"start"});else window.scrollTo({top:0,behavior:"instant"})});
+};
+addEventListener("hashchange",mostrar);mostrar();
 }
 </script>
 </body>
