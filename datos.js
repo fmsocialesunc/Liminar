@@ -345,7 +345,7 @@ const PLANES = {
         ["tads", "Teoría y análisis de las desigualdades sociales", ["ts3", "est1"]],
         ["dem", "Demografía", []],
         ["est2", "Estadística II", ["est1", "mis1"]],
-        ["ttcu", "Taller de Técnicas Cuantitativas", ["est2"]]
+        ["ttcu", "Taller de Técnicas Cuantitativas", ["est1"]]
       ]},
       { n: "7° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
         ["tpcs", "Teorías y procesos de cambio social", ["tads"]],
