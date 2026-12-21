@@ -195,7 +195,7 @@ const LUGARES = [
   { n: "Baterías D", q: "Baterías D, Ciudad Universitaria, Córdoba" },
   { n: "Pabellón Argentina", q: "Pabellón Argentina, Ciudad Universitaria, Córdoba" },
   { n: "Comedor universitario", q: "Comedor Universitario UNC, Ciudad Universitaria, Córdoba" },
-  { n: "Sec. de Bienestar (BiMo)", q: "Secretaría de Bienestar Universitario y Modernización UNC, Ciudad Universitaria, Córdoba" }
+  { n: "Sec. de Bienestar Universitario y Modernización (BiMo)", q: "Secretaría de Bienestar Universitario y Modernización UNC, Ciudad Universitaria, Córdoba" }
 ];
 
 /* Contactos de la facultad (fuente: sociales.unc.edu.ar/facultad/telefonos y despacho de estudiantes).
