@@ -162,7 +162,7 @@ const LINEAS = {
   "13": "CONIFERAL", "16": "CONIFERAL", "18": "CONIFERAL", "19": "CONIFERAL", "21": "CONIFERAL",
   "41": "CONIFERAL", "43": "CONIFERAL", "45": "CONIFERAL", "66": "CONIFERAL", "67": "CONIFERAL",
   "20": "TAMSE", "22": "TAMSE", "24": "TAMSE", "26": "TAMSE", "29": "TAMSE", "600": "TAMSE", "601": "TAMSE",
-  "32": "SiBus", "52": "SiBus", "81": "SiBus", "83": "SiBus", "84": "SiBus",
+  "32": "SiBus", "52": "SiBus", "81": "SiBus", "83": "SiBus",
   "71": "SolBus", "73": "SolBus", "76": "SolBus"
 };
 
@@ -174,9 +174,9 @@ const PARADAS = [
   { n: "2", donde: "Delante del Campus Virtual, frente al Parque Las Tejas", sentido: "Volvés al centro",
     lineas: ["20","22","26","32","41","43","45","71","73","76","81","600","601"] },
   { n: "3", donde: "Bv. Enrique Barros, delante de Ciencias Económicas", sentido: "Llegás desde el centro",
-    lineas: ["13","18","19","24","29","67","83","84","600","601"] },
+    lineas: ["13","18","19","24","29","67","83","600","601"] },
   { n: "4", donde: "Bv. Enrique Barros, delante de Dirección de Deportes", sentido: "Volvés al centro",
-    lineas: ["13","18","19","24","29","67","83","84"] }
+    lineas: ["13","18","19","24","29","67","83"] }
 ];
 
 /* Lugares del mapa con su link a Google Maps.
