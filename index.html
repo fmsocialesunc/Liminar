@@ -338,6 +338,21 @@ body[data-vista=inicio] .top .nav{display:none}
 </section>
 
 <style>
+.calco{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.calco h3{font-size:22px;color:var(--vio)}
+:root:not([data-theme=light]) .calco h3{color:light-dark(var(--vio),#e6c9f2)}
+.calco-img{display:block;width:100%;max-width:900px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#e9e7ea}
+.calco-img img{width:100%}
+.calco-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.calco-b .ghost{color:var(--vio)}
+:root:not([data-theme=light]) .calco-b .ghost{color:light-dark(var(--vio),#e6c9f2)}
+.visor{position:fixed;inset:0;z-index:60;background:#140a1a;display:flex;flex-direction:column}
+.visor[hidden]{display:none!important}
+.visor-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px);color:#e9d8f1;font-size:14px}
+.visor-s{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:8px}
+.visor-s img{width:100%;max-width:1400px;cursor:zoom-in}
+.visor.zoom .visor-s{display:block}
+.visor.zoom .visor-s img{width:1400px;max-width:none;cursor:zoom-out}
 .tucarr{background:var(--bg2)}
 .tucarr .tabs{margin:22px 0 18px}
 .tabs button[aria-selected=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
@@ -382,6 +397,10 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
     <p class="lead">De qué se trata, salidas laborales, qué necesitás para recibirte y el plan con sus correlativas. Tocá una materia para ver qué necesitás antes y qué te habilita.</p>
     <div class="tabs" role="tablist" aria-label="Carrera" id="tabsCarr"></div>
     <div id="carrCont" aria-live="polite"></div>
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Correlatividades en grande" hidden>
+      <div class="visor-bar"><span>Tocá la imagen para acercar o alejar</span><button type="button" class="btn" id="visorCerrar">✕ Cerrar</button></div>
+      <div class="visor-s" id="visorScroll"><img id="visorImg" alt="" width="2605" height="1842"></div>
+    </div>
     <p class="note" style="margin-top:18px">Fuente: planes de estudio oficiales de la FCS-UNC. Ante cualquier diferencia, vale lo que diga Guaraní o el Despacho de Alumnos.</p>
   </div>
 </section>
@@ -1387,6 +1406,7 @@ drawTabs();drawH();
 
 /* tu carrera: plan y correlativas */
 {
+const CALCOS={cp:"Ciencia Política",so:"Sociología",ts:"Trabajo Social"};
 const tabsC=document.getElementById("tabsCarr"),contC=document.getElementById("carrCont");
 let carSel=(cars&&cars[0])||"cp",mSel=null;
 const drawCarr=()=>{
@@ -1403,6 +1423,9 @@ const drawCarr=()=>{
     <div class="card"><h3>Salidas laborales</h3><ul>${p.salidas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   </div>
   <div class="reqbox"><h3>Para recibirte</h3><ul>${p.requisitos.map(x=>`<li${/Compromiso Social/.test(x)?' class="cse"':""}>${esc(x)}</li>`).join("")}</ul>${p.fuenteReq?`<p class="note" style="margin:10px 0 0">${esc(p.fuenteReq)}</p>`:""}</div>
+  ${CALCOS[carSel]?`<div class="calco"><h3>Correlatividades en una imagen</h3><p class="note" style="margin:2px 0 12px">La calcomanía de Franja Morada Sociales. Tocala para verla en grande.</p>
+    <button type="button" class="calco-img" data-c="${carSel}" aria-label="Ver en grande las correlatividades de ${esc(CALCOS[carSel])}"><img src="img/calco-${carSel}.webp" alt="Correlatividades de ${esc(CALCOS[carSel])}: todas las materias de la carrera y cuáles necesitás antes de cada una" width="1200" height="849" loading="lazy"></button>
+    <div class="calco-b"><button type="button" class="btn calco-ver" data-c="${carSel}">Ver en grande</button><a class="btn ghost" href="img/calco-${carSel}.jpg" download="Correlatividades ${esc(CALCOS[carSel])} - Liminar.jpg">Descargar</a></div></div>`:""}
   <div class="plan-h"><h3>Plan de estudios y correlativas</h3><div class="ley"><span><i class="r"></i>La necesitás antes</span><span><i class="h"></i>Te habilita</span></div></div>
   <p class="note" style="margin:0">${esc(p.correlativas)}</p>
   <div class="plan">${p.periodos.map(q=>`<div class="per"><h4>${esc(q.n)}</h4>${q.ciclo?`<p class="cic">${esc(q.ciclo)}</p>`:""}${q.nota?`<p class="pnota">${esc(q.nota)}</p>`:""}
@@ -1415,6 +1438,14 @@ const drawCarr=()=>{
 const durTag=n=>!n?"":/^Anual/.test(n)?"Anual":/^1° cuatrimestre/.test(n)?"1° cuat.":/^2° cuatrimestre/.test(n)?"2° cuat.":"";
 tabsC.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;carSel=b.dataset.c;mSel=null;drawCarr();document.getElementById("tc-"+carSel).focus()});
 tabsC.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const ids=CARRERAS.filter(c=>PLANES[c.id]).map(c=>c.id);const i=ids.indexOf(carSel);carSel=ids[(i+(e.key==="ArrowRight"?1:ids.length-1))%ids.length];mSel=null;drawCarr();document.getElementById("tc-"+carSel).focus()});
+{const vz=document.getElementById("visor"),vi=document.getElementById("visorImg"),vc=document.getElementById("visorCerrar"),vs=document.getElementById("visorScroll");let antes=null;
+const abrir=c=>{antes=document.activeElement;vi.src="img/calco-"+c+".jpg";vi.alt="Correlatividades de "+CALCOS[c];vz.classList.remove("zoom");vz.hidden=false;document.body.style.overflow="hidden";vc.focus()};
+const cerrar=()=>{vz.hidden=true;document.body.style.overflow="";if(antes)antes.focus()};
+contC.addEventListener("click",e=>{const b=e.target.closest(".calco-img,.calco-ver");if(b)abrir(b.dataset.c)});
+vc.addEventListener("click",cerrar);addEventListener("keydown",e=>{if(e.key==="Escape"&&!vz.hidden)cerrar()});
+vi.addEventListener("click",e=>{const r=vi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;const z=vz.classList.toggle("zoom");
+  if(z)requestAnimationFrame(()=>{vs.scrollLeft=fx*vi.offsetWidth-vs.clientWidth/2;vs.scrollTop=fy*vi.offsetHeight-vs.clientHeight/2})});
+addEventListener("hashchange",()=>{if(!vz.hidden)cerrar()});}
 contC.addEventListener("click",e=>{const b=e.target.closest(".pm");if(!b)return;const id=b.dataset.m;mSel=mSel===id?null:id;drawCarr();const n=contC.querySelector(`.pm[data-m="${id}"]`);if(n)n.focus()});
 if(typeof PLANES!=="undefined")drawCarr();
 }
