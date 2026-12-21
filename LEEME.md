@@ -100,7 +100,7 @@ En redes, que cada publicación de fechas o trámites cierre con "más info en L
 ## 4. Antes de lanzarla
 
 - [ ] Confirmar con la facultad las fechas del RET del 1° y 2° cuatrimestre (el calendario oficial dice 2026).
-- [ ] Confirmar si Introducción a los Estudios Universitarios arranca el 1/2 o el 5/2.
+- [x] Introducción a los Estudios Universitarios arranca el 1/2 (confirmado).
 - [ ] Probar los botones de Google Maps y reemplazar los que no caigan bien.
 - [ ] Drives abiertos con "cualquiera con el link" y con dueño fmsocialesunc@gmail.com.
 - [ ] Logos y stickers copiados a la cuenta de la agrupación.

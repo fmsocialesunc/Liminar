@@ -117,15 +117,15 @@ const MESAS = [];
 const HORARIOS = [
   // Introducción a los Estudios Universitarios de las Ciencias Sociales: común a las 3 carreras
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Teórico", turno: "Mañana",
-    clases: [["Lunes", "Presencial", "9 a 11 h"], ["Viernes", "Virtual", "9 a 13 h"]], docentes: "Susana Andrada y Zenaida Garay Reina", aula: "", inicia: "2027-02-05" },
+    clases: [["Lunes", "Presencial", "9 a 11 h"], ["Viernes", "Virtual", "9 a 13 h"]], docentes: "Susana Andrada y Zenaida Garay Reina", aula: "", inicia: "2027-02-01" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Teórico", turno: "Tarde",
-    clases: [["Lunes", "Presencial", "16 a 18 h"], ["Viernes", "Virtual", "16 a 20 h"]], docentes: "Rossana Crosetto y Luis Arévalo", aula: "", inicia: "2027-02-05" },
+    clases: [["Lunes", "Presencial", "16 a 18 h"], ["Viernes", "Virtual", "16 a 20 h"]], docentes: "Rossana Crosetto y Luis Arévalo", aula: "", inicia: "2027-02-01" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Práctico", turno: "Mañana",
     clases: [["Lunes", "Presencial", "11 a 13 h"], ["Viernes", "Virtual", "9 a 13 h"]],
-    comisiones: [["A", "Mariano Schejter", ""], ["B", "Guido Montali", ""], ["C", "Mauricio Fernández Gioino", ""], ["D", "Daniela Coseani", ""]], inicia: "2027-02-05" },
+    comisiones: [["A", "Mariano Schejter", ""], ["B", "Guido Montali", ""], ["C", "Mauricio Fernández Gioino", ""], ["D", "Daniela Coseani", ""]], inicia: "2027-02-01" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Práctico", turno: "Tarde",
     clases: [["Lunes", "Presencial", "18 a 20 h"], ["Viernes", "Virtual", "16 a 20 h"]],
-    comisiones: [["E", "Ernesto Roland", ""], ["F", "Luana Massei del Papa", ""], ["G", "Javier Sueldo", ""], ["H", "Ana Lázzaro", ""]], inicia: "2027-02-05" },
+    comisiones: [["E", "Ernesto Roland", ""], ["F", "Luana Massei del Papa", ""], ["G", "Javier Sueldo", ""], ["H", "Ana Lázzaro", ""]], inicia: "2027-02-01" },
 
   // Ciencia Política
   { periodo: "ingreso", carrera: "cp", materia: "Introducción a la Ciencia Política", sigla: "ICP", tipo: "Teórico", turno: "Único",
