@@ -337,6 +337,9 @@ img{max-width:100%;height:auto;display:block}
 .per ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .pm{width:100%;text-align:left;min-height:44px;padding:9px 11px;border-radius:10px;border:2px solid transparent;background:var(--bg2);color:inherit;font:600 14.5px/1.3 var(--sans);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .pm small{flex:none;font:700 11.5px var(--disp);color:var(--mute)}
+.pm .pmt{flex:none;display:inline-flex;align-items:center;gap:6px}
+.pm .dur{font:700 11.5px var(--disp);font-style:normal;padding:3px 7px 2px;border-radius:999px;background:#e6f4f2;color:#00695e;white-space:nowrap}
+.pm .dur.an{background:#efe3f5;color:#47145e}
 .pm[aria-expanded=true]{background:var(--vio);color:#fff}.pm[aria-expanded=true] small{color:#e5cfee}
 li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .pdet{margin:6px 2px 4px;font-size:14px;line-height:1.45}
@@ -1239,16 +1242,17 @@ const drawCarr=()=>{
     <div class="card"><h3>${esc(p.titulo)}</h3><span class="tag">${esc(p.duracion)}</span><p>${esc(p.sobre)}</p><a href="${esc(p.link)}" target="_blank" rel="noopener">Más en la web de la facultad ↗</a></div>
     <div class="card"><h3>Salidas laborales</h3><ul>${p.salidas.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   </div>
-  <div class="reqbox"><h3>Para recibirte</h3><ul>${p.requisitos.map(x=>`<li${/Compromiso Social/.test(x)?' class="cse"':""}>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="reqbox"><h3>Para recibirte</h3><ul>${p.requisitos.map(x=>`<li${/Compromiso Social/.test(x)?' class="cse"':""}>${esc(x)}</li>`).join("")}</ul>${p.fuenteReq?`<p class="note" style="margin:10px 0 0">${esc(p.fuenteReq)}</p>`:""}</div>
   <div class="plan-h"><h3>Plan de estudios y correlativas</h3><div class="ley"><span><i class="r"></i>La necesitás antes</span><span><i class="h"></i>Te habilita</span></div></div>
   <p class="note" style="margin:0">${esc(p.correlativas)}</p>
   <div class="plan">${p.periodos.map(q=>`<div class="per"><h4>${esc(q.n)}</h4>${q.ciclo?`<p class="cic">${esc(q.ciclo)}</p>`:""}${q.nota?`<p class="pnota">${esc(q.nota)}</p>`:""}
     <ol>${q.materias.map(m=>{const on=m[0]===mSel;const cls=reqs.includes(m[0])?"is-req":habs.includes(m[0])?"is-hab":"";const nh=(hab[m[0]]||[]).length;
-      return `<li class="${cls}"><button type="button" class="pm" data-m="${esc(m[0])}" aria-expanded="${on}"><span>${esc(m[1])}</span>${m[2].length?`<small>${m[2].length} correl.</small>`:""}</button>${on?`<div class="pdet">
+      return `<li class="${cls}"><button type="button" class="pm" data-m="${esc(m[0])}" aria-expanded="${on}"><span>${esc(m[1])}</span>${(()=>{const t=durTag(m[3]);const c=m[2].length?`<small>${m[2].length} correl.</small>`:"";return t||c?`<span class="pmt">${t?`<em class="dur ${t==="Anual"?"an":""}">${t}</em>`:""}${c}</span>`:""})()}</button>${on?`<div class="pdet">
         <p class="r"><b>La necesitás antes:</b> ${m[2].length?lista(m[2]):"no tiene correlativas."}</p>
         <p class="h"><b>Te habilita:</b> ${nh?lista(hab[m[0]]):"no es correlativa de otra materia."}</p>
         ${m[3]?`<p class="note" style="margin:4px 0 0">${esc(m[3])}</p>`:""}</div>`:""}</li>`}).join("")}</ol></div>`).join("")}</div>`;
 };
+const durTag=n=>!n?"":/^Anual/.test(n)?"Anual":/^1° cuatrimestre/.test(n)?"1° cuat.":/^2° cuatrimestre/.test(n)?"2° cuat.":"";
 tabsC.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;carSel=b.dataset.c;mSel=null;drawCarr();document.getElementById("tc-"+carSel).focus()});
 tabsC.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const ids=CARRERAS.filter(c=>PLANES[c.id]).map(c=>c.id);const i=ids.indexOf(carSel);carSel=ids[(i+(e.key==="ArrowRight"?1:ids.length-1))%ids.length];mSel=null;drawCarr();document.getElementById("tc-"+carSel).focus()});
 contC.addEventListener("click",e=>{const b=e.target.closest(".pm");if(!b)return;const id=b.dataset.m;mSel=mSel===id?null:id;drawCarr();const n=contC.querySelector(`.pm[data-m="${id}"]`);if(n)n.focus()});

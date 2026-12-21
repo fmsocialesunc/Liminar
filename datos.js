@@ -281,11 +281,12 @@ const PLANES = {
     requisitos: [
       "Aprobar el curso de ingreso.",
       "Aprobar un idioma extranjero (inglés, francés o portugués) antes de empezar el ciclo profesional, es decir, antes del 8° cuatrimestre.",
-      "Para cursar el 9° cuatrimestre: tener aprobadas todas las materias del 7° y cursadas las del 8°.",
-      "Para cursar el 10° cuatrimestre: tener aprobadas todas las del 7° y cursadas las del 9°.",
+      "Para cursar el 9° cuatrimestre: tener al menos 6 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
+      "Para cursar el 10° cuatrimestre: tener aprobado todo el Ciclo Inicial Común (las 16 materias) y el idioma, y al menos 8 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
       "Aprobar el trabajo final de licenciatura o el informe final de práctica supervisada.",
       "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
     ],
+    fuenteReq: "Requisitos del 9° y 10° cuatrimestre: RD-2022-70 (ratificada por RHCD-2022-29) y Reglamento de Trabajo Final de Sociología y Ciencia Política. Ante cualquier duda, vale lo que diga el Despacho de Estudiantes.",
     correlativas: "El plan marca qué materia tenés que tener antes de cada una. Confirmá en Guaraní si te alcanza con tenerla regular o si tiene que estar aprobada.",
     periodos: [
       ...CICLO_COMUN,
@@ -313,13 +314,13 @@ const PLANES = {
         ["eri", "Estudios sobre Regionalización e Integración", []],
         ["spc", "Sistemas políticos comparados", []]
       ]},
-      { n: "9° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 8° cursado.", materias: [
+      { n: "9° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: 6 materias del Ciclo de Formación Específica regularizadas o aprobadas.", materias: [
         ["ps", "Políticas Sociales", []],
         ["tapp", "Teoría y Análisis de las Políticas Públicas", []],
         ["pcom", "Política Comparada", []],
         ["fep", "Formulación y Evaluación de Proyectos (taller)", []]
       ]},
-      { n: "10° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 9° cursado.", materias: [
+      { n: "10° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el Ciclo Inicial Común aprobado (las 16 materias), el idioma aprobado y 8 materias del Ciclo de Formación Específica regularizadas o aprobadas.", materias: [
         ["slo", "Seminario de lecturas orientadas", []],
         ["ttf", "Taller de trabajo final de licenciatura", []],
         ["etf", "Elaboración del trabajo final de licenciatura", [], "300 horas de trabajo propio para hacer la tesis o el informe de práctica supervisada."]
@@ -343,12 +344,13 @@ const PLANES = {
     requisitos: [
       "Aprobar el curso de ingreso.",
       "Aprobar un idioma extranjero (inglés, francés o portugués) antes de empezar el ciclo profesional, es decir, antes del 8° cuatrimestre.",
-      "Para cursar el 9° cuatrimestre: tener aprobadas todas las materias del 7° y cursadas las del 8°.",
-      "Para cursar el 10° cuatrimestre: tener aprobadas todas las del 7° y cursadas las del 9°.",
+      "Para cursar el 9° cuatrimestre: tener al menos 6 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
+      "Para cursar el 10° cuatrimestre: tener aprobado todo el Ciclo Inicial Común (las 16 materias) y el idioma, y al menos 8 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
       "Elegir dos seminarios de Sociología Especial y dos Seminarios sobre Problemas Sociales, según la oferta de cada año.",
       "Aprobar el trabajo final de licenciatura o el informe final de práctica supervisada.",
       "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
     ],
+    fuenteReq: "Requisitos del 9° y 10° cuatrimestre: RD-2022-70 (ratificada por RHCD-2022-29) y Reglamento de Trabajo Final de Sociología y Ciencia Política. Ante cualquier duda, vale lo que diga el Despacho de Estudiantes.",
     correlativas: "El plan marca qué materia tenés que tener antes de cada una. Confirmá en Guaraní si te alcanza con tenerla regular o si tiene que estar aprobada.",
     periodos: [
       ...CICLO_COMUN,
@@ -376,13 +378,13 @@ const PLANES = {
         ["dse", "Desarrollo Social y Económico", []],
         ["sfp1", "Seminario de Formación Práctica I", []]
       ]},
-      { n: "9° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 8° cursado.", materias: [
+      { n: "9° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: 6 materias del Ciclo de Formación Específica regularizadas o aprobadas.", materias: [
         ["pdps", "Planificación y diseño de proyectos sociales", []],
         ["rlr", "Realidad local y regional", []],
         ["sfp2", "Seminario de Formación Práctica II", []],
         ["tinv", "Taller de investigación (preparación del trabajo final)", []]
       ]},
-      { n: "10° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el 7° aprobado y el 9° cursado.", materias: [
+      { n: "10° cuatrimestre", ciclo: "Ciclo de Formación Profesional", nota: "Necesitás: todo el Ciclo Inicial Común aprobado (las 16 materias), el idioma aprobado y 8 materias del Ciclo de Formación Específica regularizadas o aprobadas.", materias: [
         ["slo", "Seminario de lecturas orientadas", []],
         ["ttf", "Taller de trabajo final de licenciatura o de práctica supervisada", ["tinv"]],
         ["etf", "Elaboración del trabajo final o informe final de práctica supervisada", [], "300 horas de trabajo propio para hacer la tesis o el informe."]
