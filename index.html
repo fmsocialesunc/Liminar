@@ -53,7 +53,8 @@ img{max-width:100%;height:auto;display:block}
 .gtop{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--verde);color:#fff;text-decoration:none;font:700 14px var(--disp)}
 .gtop::after{content:"↗";margin-left:6px;opacity:.8}
 .atop{margin-left:0;background:transparent;box-shadow:inset 0 0 0 2px #ffffffaa}
-@media(max-width:420px){.top .in{gap:8px}.gtop{padding:6px 11px;font-size:13px}.gtop::after{margin-left:4px}.brand{font-size:24px}}
+.mtop{margin-left:0;background:#fff;color:var(--vio)}
+@media(max-width:420px){.top .in{gap:6px;padding-left:12px;padding-right:12px}.gtop{padding:6px 10px;font-size:13px}.gtop::after{display:none}.gtop .lg{display:none}.brand{font-size:23px;gap:5px}.top .brand .bmark{height:26px}}
 @media(max-width:820px){.top .nav{display:none}.top .in>img{display:none}html{scroll-padding-top:70px}body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 .bnav{display:none}
 @media(max-width:820px){.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--vio);border-top:1px solid #ffffff22;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}}
@@ -74,8 +75,9 @@ img{max-width:100%;height:auto;display:block}
 <header class="top">
   <div class="in">
     <a class="brand" href="#inicio"><img class="bmark" src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</a>
-    <a class="gtop" id="gTop" href="#">SIU Guaraní</a>
-    <a class="gtop atop" id="aTop" href="#">Aula virtual</a>
+    <a class="gtop" id="gTop" href="#"><span class="lg">SIU </span>Guaraní</a>
+    <a class="gtop mtop" id="mTop" href="#">mi.unc</a>
+    <a class="gtop atop" id="aTop" href="#">Aula<span class="lg"> virtual</span></a>
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales">
   </div>
   <nav class="nav" aria-label="Secciones">
@@ -282,6 +284,7 @@ img{max-width:100%;height:auto;display:block}
 .mat{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .mat .card{display:flex;flex-direction:column;gap:10px}
 .mat .k{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mat .card h3{order:-1;margin:0}
 .mat h3{font-size:19px}
 .mat .sig{font:800 14px var(--disp);color:#fff;background:var(--vio);padding:6px 9px 4px;border-radius:8px}
 .cls{display:grid;gap:6px;margin:0;padding:0;list-style:none}
@@ -297,7 +300,7 @@ img{max-width:100%;height:auto;display:block}
     <h2>Horarios <em>de cursado</em></h2>
     <p class="lead">Elegí tu carrera; si cursás más de una, marcalas todas. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
     <div class="tabs" role="group" aria-label="Tus carreras (podés elegir más de una)" id="tabs"></div>
-    <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota">En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
+    <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota"><b>Ojo: esto no te inscribe.</b> La inscripción se hace en Guaraní; acá solo armás tu horario. En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
     <div class="card sem" id="semana" hidden></div>
     <div class="mat" id="listaHorarios"></div>
     <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
@@ -928,7 +931,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
   <button type="button" id="masBtn" aria-expanded="false" aria-controls="masPanel"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button>
 </nav>
 <div class="mas" id="masPanel">
-  <a href="#ingreso">Ingreso 2027</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
+  <a href="#ingreso">Ingreso 2027</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#casa">Casa del Estudiante</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a id="gMas" href="#">SIU Guaraní ↗</a><a id="mMas" href="#">mi.unc ↗</a><a id="aMas" href="#">Aula virtual ↗</a>
 </div>
 
 <footer class="foot band" style="padding-block:36px">
@@ -967,7 +970,7 @@ const setL=(id,url)=>{const e=document.getElementById(id);if(e){e.href=url;e.tar
 [["qApuntes","apuntes"],["qGuarani","guarani"],["kApuntes","apuntes"],["kAula","aula"],["kTuto","aulaTutorial"],["rPlat","ret"],["rInst","retInstructivo"],["bInst","bec"],["gLink","guarani"],["mLink","miunc"],["aLink","aula"],["uCom","comedor"],["uPas","pasos"],["uRes","becasUnc"],["uBec","becasUnc"],["dFac","facuDerechos"],["nIg","instagram"],["nBe","beacons"]].forEach(([i,k])=>setL(i,LINKS[k]));
 
 /* próximas fechas */
-const prox=FECHAS.map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).sort((x,y)=>x.a-y.a).slice(0,4);
+const prox=FECHAS.map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>x.v-y.v).slice(0,4);
 document.getElementById("proximas").innerHTML=prox.map(f=>{
   const enCurso=f.a<=HOY;const fin=f.b||f.a;
   let estado=enCurso?(f.b?"Abierto: faltan "+dias(HOY,fin)+" días para el cierre ("+f1(fin)+")":"Hoy"):(dias(HOY,f.a)===1?"Mañana":"Faltan "+dias(HOY,f.a)+" días");
@@ -985,7 +988,7 @@ const PI=[
   {t:"Recuperatorios",d:"2027-03-15",h:"2027-03-19",x:"Del 15 al 19 de marzo"}
 ];
 document.getElementById("pasosIngreso").innerHTML=PI.map(p=>{const a=P(p.d),b=P(p.h||p.d);const c=b<HOY?"done":(a<=HOY?"now":"");
-  const lab=c==="done"?"Listo":(c==="now"?"Ahora":"");
+  const lab=c==="done"?"Terminó":(c==="now"?"Ahora":"");
   return `<li class="${c}"><b>${esc(p.t)}</b><span>${esc(p.x)}</span>${lab?`<em>${lab}</em>`:""}${p.l&&c==="now"?` <a href="${p.l}">Ver cómo</a>`:""}</li>`}).join("");
 
 /* drives */
@@ -996,8 +999,7 @@ if(CARRERAS.every(c=>c.driveCarrera))document.getElementById("carrSoon").remove(
 
 /* horarios */
 const tabs=document.getElementById("tabs");const lista=document.getElementById("listaHorarios");const semEl=document.getElementById("semana");
-let cars=(()=>{try{const v=JSON.parse(localStorage.getItem("liminar-carreras")||"null");if(Array.isArray(v)&&v.length)return v.filter(id=>CARRERAS.some(c=>c.id===id))}catch(e){}try{const c=localStorage.getItem("liminar-carrera");if(c)return [c]}catch(e){}return ["cp"]})();
-if(!cars.length)cars=["cp"];
+let cars=(()=>{try{const v=JSON.parse(localStorage.getItem("liminar-carreras")||"null");if(Array.isArray(v)&&v.length)return v.filter(id=>CARRERAS.some(c=>c.id===id))}catch(e){}try{const c=localStorage.getItem("liminar-carrera");if(c)return [c]}catch(e){}return []})();
 const saveCars=()=>{try{localStorage.setItem("liminar-carreras",JSON.stringify(cars))}catch(e){}};
 const enCars=h=>h.carrera==="todas"||cars.includes(h.carrera);
 const carNom=id=>(CARRERAS.find(c=>c.id===id)||{}).nombre||"";
@@ -1036,12 +1038,15 @@ const drawCard=h=>{
   ${h.comisiones?`<div class="com" role="group" aria-label="Comisiones del práctico, turno ${esc(h.turno.toLowerCase())}">${h.comisiones.map(c=>{const on=f&&s.c===c[0];return `<button type="button" data-act="c" data-l="${esc(c[0])}" data-k="${esc(k+"|"+c[0])}" aria-pressed="${on}"><b>${esc(c[0])}</b>${esc(c[1])}${c[2]?` <small>· ${esc(c[2])}</small>`:""}${c[3]?` <small>· ${esc(c[3].map(x=>x[0]+" "+x[2]).join(", "))}</small>`:""}</button>`}).join("")}</div>`:""}
   </article>`};
 const drawH=()=>{
+  const sb0=document.getElementById("soloMis");
+  if(!cars.length){sb0.hidden=true;semEl.hidden=true;lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Primero tocá tu carrera</b> en los botones de arriba (Ciencia Política, Sociología o Trabajo Social). Si cursás más de una, tocalas todas.</div>`;return}
+  sb0.hidden=false;
   let hs=HORARIOS.filter(enCars);
   const mats=[...new Set(hs.map(h=>h.materia))].filter(isMia);
   if(solo)hs=hs.filter(h=>elegida(h)||(isMia(h.materia)&&!(h.tipo==="Teórico"?cur[h.materia].t:cur[h.materia].p)));
   const sb=document.getElementById("soloMis");sb.setAttribute("aria-pressed",solo);sb.textContent=solo?"Viendo solo mis materias":"Solo mis materias"+(mats.length?` (${mats.length})`:"");
   drawSem(mats);
-  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no elegiste materias de ${cars.length>1?"estas carreras":"esta carrera"}.</b> Desactivá el filtro y tocá "Elegir" en el teórico y en tu comisión de práctico.</div>`;return}
+  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no elegiste materias de ${cars.length>1?"estas carreras":"esta carrera"}.</b> Tocá el botón "Viendo solo mis materias" para volver a ver todas, y ahí tocá "Elegir" en tu teórico y en tu práctico.</div>`;return}
   lista.innerHTML=hs.map(drawCard).join("");
 };
 lista.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.closest("article");const m=a.dataset.m,u=a.dataset.u;
@@ -1100,6 +1105,8 @@ const drawSem=mats=>{
   const PERC={ingreso:"Ingreso","1c":"1° cuatrimestre","2c":"2° cuatrimestre",anual:"Anual"};
   ult={S,sub:vis.length>1?`${PERC[per]||per} · ${carN}`:carN};
   const pend=mats.map(m=>[m,falta(m)]).filter(x=>x[1].length);
+  const sinElegir=[...new Set(HORARIOS.filter(h=>enCars(h)&&h.periodo===per).map(h=>h.materia))].filter(m=>!isMia(m));
+  const faltas=[...sinElegir.map(m=>"teórico y práctico de "+esc(m)),...pend.map(([m,f])=>`${f.join(" y ")} de ${esc(m)}`)];
   const hrs=S.h1-S.h0;
   let g="";
   if(S.bl.length){
@@ -1111,12 +1118,13 @@ const drawSem=mats=>{
   semEl.innerHTML=`<div class="sem-h"><h3>Mi <em>semana</em></h3></div>
   <p class="sem-sub">${esc(ult.sub)}</p>
   ${vis.length>1?`<div class="sem-per" role="group" aria-label="Período">${vis.map(p=>`<button type="button" data-per="${p}" aria-pressed="${p===per}">${esc(PER[p]||p)}</button>`).join("")}</div>`:""}
-  ${pend.length?`<p class="sem-falta">Te falta elegir: ${pend.map(([m,f])=>`${f.join(" y ")} de ${esc(HORARIOS.find(h=>h.materia===m).sigla)}`).join(" · ")}.</p>`:""}
+  ${faltas.length?`<p class="sem-falta"><b>Te falta elegir:</b> ${faltas.join(" · ")}.</p>`:""}
   ${g||`<p class="note">Todavía no hay clases con horario para mostrar.</p>`}
   ${S.sin.length?`<div class="sem-sin"><b class="t">Sin horario fijo</b>${S.sin.map(x=>`<p><b>${esc(x.dia)} · ${esc(x.sig)}</b> · <em>${esc(x.mod.toLowerCase())}</em></p>`).join("")}</div>`:""}
   <ul class="sem-ley"><li><i class="teo"></i>Teórico</li><li><i class="pra"></i>Práctico</li><li><i class="v"></i>Virtual</li>${S.choque?`<li><i class="ch"></i>Se superpone</li>`:""}</ul>
   <div class="sem-act"><button type="button" class="btn" id="semPng">Descargar mi semana</button>${navigator.canShare?`<button type="button" class="btn ghost" id="semShare">Compartir</button>`:""}</div>
-  <p class="note" style="margin:10px 0 0">Horarios sujetos a cambios${S.aulaPend?" · Aulas a confirmar":""}.</p>`;
+  ${S.bl.some(x=>x.tipo==="mix")?`<p class="note" style="margin:10px 0 0">"Teór. y Práct.": el teórico y el práctico tienen el mismo horario, por eso aparecen en un solo bloque.</p>`:""}
+  <p class="note" style="margin:10px 0 0">Esto es solo tu horario: la inscripción se hace en Guaraní. Horarios sujetos a cambios${S.aulaPend?" · Aulas a confirmar":""}.</p>`;
   semEl.hidden=false;
 };
 semEl.addEventListener("click",async e=>{
@@ -1293,7 +1301,7 @@ document.querySelectorAll(".quien401").forEach(e=>e.textContent="desde la Federa
 document.querySelectorAll(".quien401c").forEach(e=>e.textContent="Desde la FUC, conducción Franja Morada,");}}
 
 /* barra inferior */
-setL("gTop",LINKS.guarani);setL("gMas",LINKS.guarani);setL("aTop",LINKS.aula);setL("aMas",LINKS.aula);
+setL("gTop",LINKS.guarani);setL("mTop",LINKS.miunc);setL("mMas",LINKS.miunc);setL("gMas",LINKS.guarani);setL("aTop",LINKS.aula);setL("aMas",LINKS.aula);
 {const mb=document.getElementById("masBtn"),mp=document.getElementById("masPanel");
 const close=()=>{mp.classList.remove("open");mb.setAttribute("aria-expanded","false")};
 mb.addEventListener("click",()=>{const o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
