@@ -286,10 +286,11 @@ const PLANES = {
       "Para cursar el 9° cuatrimestre: tener al menos 6 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
       "Para cursar el 10° cuatrimestre: tener aprobado todo el Ciclo Inicial Común (las 16 materias) y el idioma, y al menos 8 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
       "Aprobar el trabajo final de licenciatura o el informe final de práctica supervisada.",
+      "Los seminarios y talleres no se pueden rendir libres: piden 80% de asistencia y se aprueban con 7 o más.",
       "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
     ],
     fuenteReq: "Requisitos del 9° y 10° cuatrimestre: RD-2022-70 (ratificada por RHCD-2022-29) y Reglamento de Trabajo Final de Sociología y Ciencia Política. Ante cualquier duda, vale lo que diga el Despacho de Estudiantes.",
-    correlativas: "El plan marca qué materia tenés que tener antes de cada una. Confirmá en Guaraní si te alcanza con tenerla regular o si tiene que estar aprobada.",
+    correlativas: "El plan marca qué materia tenés que tener antes de cada una. Para cursar una materia, alcanza con tener sus correlativas regularizadas o aprobadas (Régimen de Enseñanza, art. 2). Para rendirla, fijate en Guaraní qué te pide.",
     periodos: [
       ...CICLO_COMUN,
       { n: "5° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
@@ -350,10 +351,11 @@ const PLANES = {
       "Para cursar el 10° cuatrimestre: tener aprobado todo el Ciclo Inicial Común (las 16 materias) y el idioma, y al menos 8 materias del Ciclo de Formación Específica regularizadas o aprobadas.",
       "Elegir dos seminarios de Sociología Especial y dos Seminarios sobre Problemas Sociales, según la oferta de cada año.",
       "Aprobar el trabajo final de licenciatura o el informe final de práctica supervisada.",
+      "Los seminarios y talleres no se pueden rendir libres: piden 80% de asistencia y se aprueban con 7 o más.",
       "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
     ],
     fuenteReq: "Requisitos del 9° y 10° cuatrimestre: RD-2022-70 (ratificada por RHCD-2022-29) y Reglamento de Trabajo Final de Sociología y Ciencia Política. Ante cualquier duda, vale lo que diga el Despacho de Estudiantes.",
-    correlativas: "El plan marca qué materia tenés que tener antes de cada una. Confirmá en Guaraní si te alcanza con tenerla regular o si tiene que estar aprobada.",
+    correlativas: "El plan marca qué materia tenés que tener antes de cada una. Para cursar una materia, alcanza con tener sus correlativas regularizadas o aprobadas (Régimen de Enseñanza, art. 2). Para rendirla, fijate en Guaraní qué te pide.",
     periodos: [
       ...CICLO_COMUN,
       { n: "5° cuatrimestre", ciclo: "Ciclo de Formación Específica", materias: [
@@ -414,13 +416,14 @@ const PLANES = {
       "Aprobar 2 Seminarios Optativos y 2 Cursos Libres (se pueden hacer en cualquier momento de la carrera).",
       "Acreditar Idioma (niveles I y II) y Computación antes de recibirte.",
       "Presentar y defender la tesina de la Intervención Preprofesional.",
+      "Estas materias no se pueden rendir libres: Fundamentos y Constitución Histórica del Trabajo Social, Teoría, Espacios y Estrategias de Intervención I, II, III y IV, e Intervención Preprofesional. Tampoco los seminarios.",
       "Acreditar al menos 30 horas de Compromiso Social Estudiantil."
     ],
     correlativas: "Para cursar una materia tenés que tener sus correlativas regularizadas; para rendirla, aprobadas.",
     periodos: [
       { n: "1° año", materias: [
         ["ci", "Curso Introductorio", [], "1° cuatrimestre (bimensual)."],
-        ["fund", "Fundamentos y Constitución Histórica del Trabajo Social", [], "Anual."],
+        ["fund", "Fundamentos y Constitución Histórica del Trabajo Social", [], "Anual. No se puede rendir libre."],
         ["des", "Desarrollo Económico Social", [], "Anual."],
         ["tsm", "Teoría Sociológica y Modernidad", [], "Anual."],
         ["csc", "Configuración Social Contemporánea", [], "Anual (dividida en dos cuatrimestres)."],
@@ -429,7 +432,7 @@ const PLANES = {
       ]},
       { n: "2° año", materias: [
         ["mis1", "Metodología de la Investigación Social I", [], "Anual."],
-        ["teei1", "Teoría, Espacios y Estrategias de Intervención I (grupal)", [], "Anual."],
+        ["teei1", "Teoría, Espacios y Estrategias de Intervención I (grupal)", [], "Anual. No se puede rendir libre."],
         ["suj", "El Sujeto desde una perspectiva Socio Antropológica y Cultural", [], "Anual."],
         ["tsc", "Teoría Social Contemporánea", ["tsm"], "Anual."],
         ["tint", "Teoría de la Intervención y Trabajo Social", ["fund", "ci"], "1° cuatrimestre."],
@@ -440,15 +443,15 @@ const PLANES = {
       { n: "3° año", materias: [
         ["mis2", "Metodología de la Investigación Social II", ["mis1", "suj"], "Anual."],
         ["plan", "Planificación Social Estratégica", [], "Anual."],
-        ["teei2", "Teoría, Espacios y Estrategias de Intervención II (comunitario)", ["tint", "teei1"], "Anual."],
+        ["teei2", "Teoría, Espacios y Estrategias de Intervención II (comunitario)", ["tint", "teei1"], "Anual. No se puede rendir libre."],
         ["psvc", "Psicología Social y Vida Cotidiana", [], "1° cuatrimestre."],
         ["edts", "Educación y Trabajo Social", [], "1° cuatrimestre."],
         ["comts", "Comunicación y Trabajo Social", [], "2° cuatrimestre."],
         ["tpol", "Teoría Política, Democracia y Estado Argentino", ["csc", "der"], "2° cuatrimestre."]
       ]},
       { n: "4° año", materias: [
-        ["teei3", "Teoría, Espacios y Estrategias de Intervención III (familiar)", ["teei2"], "Anual."],
-        ["teei4", "Teoría, Espacios y Estrategias de Intervención IV (institucional)", ["teei2"], "Anual."],
+        ["teei3", "Teoría, Espacios y Estrategias de Intervención III (familiar)", ["teei2"], "Anual. No se puede rendir libre."],
+        ["teei4", "Teoría, Espacios y Estrategias de Intervención IV (institucional)", ["teei2"], "Anual. No se puede rendir libre."],
         ["pse", "Políticas Sociales del Estado", ["tpol"], "Anual."],
         ["sde", "Seminario de Derechos Específicos", ["der"], "1° cuatrimestre."],
         ["spp", "Salud y Políticas Públicas", [], "1° cuatrimestre."],
@@ -457,7 +460,7 @@ const PLANES = {
         ["gsap", "Gestión Social en Ámbitos Públicos", ["plan"], "2° cuatrimestre."]
       ]},
       { n: "5° año", nota: "Para cursar 5° año necesitás tener aprobado hasta 3° año.", materias: [
-        ["ipp", "Intervención Preprofesional", ["teei3", "teei4", "pse", "sdei"], "Anual. Termina con la tesina."],
+        ["ipp", "Intervención Preprofesional", ["teei3", "teei4", "pse", "sdei"], "Anual. Termina con la tesina. No se puede rendir libre."],
         ["sor", "Seminario Orientador de la Temática de la Intervención Preprofesional", [], "1° cuatrimestre. Se cursa a la par de la Intervención Preprofesional."],
         ["etica", "Seminario de Ética y Trabajo Social", [], "Se cursa a la par de la Intervención Preprofesional."],
         ["epis", "Epistemología de las Ciencias Sociales y del Trabajo Social", [], "1° cuatrimestre."],
