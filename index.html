@@ -1049,7 +1049,8 @@ const drawSem=mats=>{
   const vis=todos.includes("anual")&&todos.length>1?todos.filter(p=>p!=="anual"):todos;
   if(!vis.includes(per))per=vis[0]||"ingreso";
   const S=armar(mats,per);const ns=cars.map(carNom);const carN=ns.length>1?ns.slice(0,-1).join(", ")+" y "+ns[ns.length-1]:ns[0];
-  ult={S,sub:`${PER[per]||per} · ${carN}`};
+  const PERC={ingreso:"Ingreso","1c":"1° cuatrimestre","2c":"2° cuatrimestre",anual:"Anual"};
+  ult={S,sub:vis.length>1?`${PERC[per]||per} · ${carN}`:carN};
   const pend=mats.map(m=>[m,falta(m)]).filter(x=>x[1].length);
   const hrs=S.h1-S.h0;
   let g="";
@@ -1079,6 +1080,7 @@ semEl.addEventListener("click",async e=>{
     else{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}}
   catch(x){if(!(x&&x.name==="AbortError"))alert("No se pudo generar la imagen. Probá de nuevo o sacale captura a la grilla.")}
   b.disabled=false;b.textContent=txt});
+const cargarImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
 const pngSemana=async(S,sub)=>{
   const SP='"League Spartan","Helvetica Neue",Arial,sans-serif',PF='"Playfair Display",Georgia,serif',HV='"Helvetica Neue",Helvetica,Arial,sans-serif';
   try{await Promise.all(['800 40px "League Spartan"','700 40px "League Spartan"','italic 600 40px "Playfair Display"','italic 500 40px "Playfair Display"'].map(f=>document.fonts.load(f)))}catch(e){}
@@ -1093,14 +1095,17 @@ const pngSemana=async(S,sub)=>{
   x.font=`italic 500 178px ${PF}`;x.fillText("semana",66+mw+18,286);
   x.font=`700 36px ${SP}`;esp("4px");const stu=sub.toUpperCase();
   if(x.measureText(stu).width<=W-140)x.fillText(stu,70,370);
-  else{const [p1,...r]=stu.split(" · ");let p2=r.join(" · ");let fs=32;x.font=`700 ${fs}px ${SP}`;esp("3px");
-    while(x.measureText(p2).width>W-140&&fs>22){fs--;x.font=`700 ${fs}px ${SP}`}
-    while(x.measureText(p2).width>W-140&&p2.length>8)p2=p2.slice(0,-2)+"…";
-    x.fillText(p1,70,342);x.fillText(p2,70,390)}
+  else{let fs=32;x.font=`700 ${fs}px ${SP}`;esp("3px");
+    /* cortar en una coma, una " Y " o un " · " (nunca en medio de una carrera) */
+    const cortes=[...stu.matchAll(/, | Y | · /g)].map(m=>[m.index,m[0]]);let l1=stu,l2="";
+    for(let k=cortes.length-1;k>=0;k--){const [ix,sep]=cortes[k];const a=stu.slice(0,ix+(sep===", "?1:0));if(x.measureText(a).width<=W-140){l1=a;l2=stu.slice(ix+sep.length-(sep===" Y "?2:0)).trim();break}}
+    while(x.measureText(l2).width>W-140&&fs>22){fs--;x.font=`700 ${fs}px ${SP}`}
+    while(x.measureText(l2).width>W-140&&l2.length>8)l2=l2.slice(0,-2)+"…";
+    x.fillText(l1,70,342);x.fillText(l2,70,390)}
   esp("0px");
   /* zona inferior */
   const sinH=S.sin.length?92+S.sin.length*50:0;
-  const pie=1920-70,leyY=pie-150,gB=leyY-50-(sinH?sinH+40:0);
+  const BT=1752,nota=BT-48,leyY=nota-62,gB=leyY-50-(sinH?sinH+40:0);
   const gx=150,gR=1030,gT=560,nd=S.nd,cw=(gR-gx)/nd;
   /* días */
   x.fillStyle=V;x.font=`700 36px ${SP}`;x.textAlign="center";DCOR.slice(0,nd).forEach((d,i)=>x.fillText(d,gx+cw*i+cw/2,520));
@@ -1144,11 +1149,18 @@ const pngSemana=async(S,sub)=>{
     else if(k===2){x.lineWidth=5;x.strokeStyle=c;rr(lx+2,leyY-22,30,30,8);x.stroke()}
     else{x.fillStyle=c;rr(lx,leyY-24,34,34,8);x.fill()}
     x.fillStyle=TX;x.fillText(t,lx+48,leyY+3);lx+=48+x.measureText(t).width+44});
-  /* pie */
-  x.fillStyle=TX;x.font=`400 34px ${HV}`;x.fillText("Armado en ",70,pie-40);const aw=x.measureText("Armado en ").width;x.fillStyle=V;x.font=`italic 600 40px ${PF}`;x.fillText("Liminar",70+aw,pie-40);
+  /* nota */
   const dom=/[a-z]\.[a-z]/i.test(location.hostname)&&!/localhost$/.test(location.hostname)?location.hostname.replace(/^www\./,""):"";
-  if(dom){x.textAlign="right";x.fillStyle=G;x.font=`700 28px ${SP}`;x.fillText(dom,W-70,pie-40);x.textAlign="left"}
-  x.fillStyle=MU;x.font=`400 24px ${HV}`;x.fillText("Horarios sujetos a cambios"+(S.aulaPend?" · Aulas a confirmar":""),70,pie+4);
+  x.fillStyle=MU;x.font=`400 24px ${HV}`;x.fillText("Horarios sujetos a cambios"+(S.aulaPend?" · Aulas a confirmar":""),70,nota);
+  if(dom){x.textAlign="right";x.fillStyle=G;x.font=`700 26px ${SP}`;x.fillText(dom,W-70,nota);x.textAlign="left"}
+  /* franja con logos: Liminar a la izquierda, Franja Morada Sociales a la derecha */
+  x.fillStyle=G;x.fillRect(0,BT,W,14);x.fillStyle=V;x.fillRect(0,BT+14,W,H-BT-14);
+  const cy=BT+14+(H-BT-14)/2;
+  const [lm,fm]=await Promise.all([cargarImg("img/liminar-marca-blanca.svg"),cargarImg("img/fm-blanco.png")]);
+  let bx=70;
+  if(lm){const h=86,w=h*48/50;x.drawImage(lm,bx,cy-h/2-6,w,h);bx+=w+16}
+  x.fillStyle="#fff";x.font=`italic 700 70px ${PF}`;x.textBaseline="alphabetic";x.fillText("Liminar",bx,cy+30);
+  if(fm){const h=74,w=h*fm.naturalWidth/fm.naturalHeight;x.drawImage(fm,W-70-w,cy-h/2,w,h)}
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error("png")),"image/png"))};
 drawTabs();drawH();
 
