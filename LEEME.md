@@ -49,6 +49,8 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 | Turnos de examen | `TURNOS` | `{ n: "Febrero", insc: "2027-02-10", d: "2027-02-15", h: "2027-02-24" },` |
 | Mesas por materia | `MESAS` | `{ materia: "Teoría Política I", carrera: "cp", turno: "Febrero", fecha: "2027-02-16", hora: "9 h", aula: "Baterías A, aula 3" },` |
 | Horarios de cursado | `HORARIOS` | copiar uno de los del ingreso y cambiar `periodo` a `"1c"`, `"2c"` o `"anual"` |
+| Aulas de cursado | `HORARIOS` > `aula` (teóricos) y tercer dato de cada comisión | `aula: "Baterías A, aula 3",` · `["B", "Guido Montali", "Baterías A, aula 3"]` |
+| Comisión con horario propio | `HORARIOS` > cuarto dato de la comisión | `["B", "Guido Montali", "", [["Miércoles", "Presencial", "14 a 16 h"]]]` |
 | Actividades de la Franja | `ACTIVIDADES` | `{ fecha: "2027-02-03", hora: "18 h", lugar: "Baterías A", titulo: "Clase de apoyo: IEUCS", texto: "Abierta a cualquier estudiante." },` |
 | Drives de 1° a 5° año | `CARRERAS` > `driveCarrera` | pegar el link entre las comillas |
 | Paradas y líneas | `PARADAS` | (el cartel del mapa está en `index.html`; si cambian líneas, avisar para actualizar el dibujo) |
@@ -58,6 +60,8 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 | Canales de difusión (WhatsApp e Instagram) | `LINKS` > `canalWhatsApp`, `canalInstagram` | pegar el link; el botón "¿Querés que te avisemos?" aparece solo |
 | Formulario "Sumate" | `LINKS` > `sumate` | pegar el link del formulario; si está vacío, el botón lleva a Instagram |
 | Conducción de la FUC | `AJUSTES` > `conduccionFUC` | poner `true` **solo cuando esté confirmado** |
+
+Las horas de cursado van siempre como `"9 a 11 h"` (o `"9:30 a 11 h"`): con eso se arma solo "Mi semana", el cronograma semanal que cada estudiante descarga en PNG. Si un aula está vacía aparece "Aula a confirmar".
 
 Códigos de carrera: `"cp"` Ciencia Política, `"so"` Sociología, `"ts"` Trabajo Social, `"todas"` común a las tres.
 

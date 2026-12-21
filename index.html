@@ -436,6 +436,46 @@ img{max-width:100%;height:auto;display:block}
 .star{margin-left:auto;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:700 13px var(--disp);cursor:pointer}
 .star[aria-pressed=true]{background:#fff3e6;border-color:var(--sol);color:#8a3d0b}
 .mat .card.fav{border-color:var(--sol);box-shadow:inset 0 0 0 1px var(--sol)}
+.com button{display:inline-flex;align-items:baseline;gap:4px;min-height:36px;font:inherit;font-size:13.5px;background:var(--bg2);color:inherit;border:1.5px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left}
+.com button small{color:var(--mute);font-size:12px}
+.com button[aria-pressed=true]{background:#fff3e6;border-color:var(--sol);color:#5a2606}
+.com button[aria-pressed=true] b{color:#8a3d0b}
+.aula{margin:0;font-size:14.5px;padding:9px 12px;border-radius:10px;background:var(--bg2)}
+.aula b{font-family:var(--disp)}.aula .ac{color:var(--mute);font-style:italic}
+.aula.falta{background:#fde7d6;color:#8a3d0b}
+.sem{--hp:46px;margin:0 0 22px;padding:clamp(16px,3vw,26px)}
+.sem-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.sem-h h3{font-size:clamp(26px,4vw,34px);font-weight:800;color:var(--vio);margin-right:auto}
+:root:not([data-theme=light]) .sem-h h3{color:light-dark(var(--vio),#e6c9f2)}
+.sem-h h3 em{font-family:var(--serif);font-weight:600;font-style:italic}
+.sem-sub{font:700 13px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.sem-per{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sem-per button{min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:700 13px var(--disp);cursor:pointer}
+.sem-per button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+.sem-g{padding-bottom:10px;display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));column-gap:4px;overflow:hidden}
+.sem-g .dh{font:700 14px var(--disp);color:var(--vio);text-align:center;padding-bottom:6px}
+:root:not([data-theme=light]) .sem-g .dh{color:light-dark(var(--vio),#e6c9f2)}
+.sem-g .hs{position:relative;height:calc(var(--h)*var(--hp))}
+.sem-g .hs span{position:absolute;right:4px;transform:translateY(-50%);font-size:11.5px;color:var(--mute)}
+.sem-g .col{container-type:inline-size;position:relative;height:calc(var(--h)*var(--hp));background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hp))}
+.blq{position:absolute;border-radius:10px;padding:6px 3px 4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;line-height:1.12;overflow:hidden;color:#fff;font-size:11px}
+.blq b{font:800 clamp(10px,21cqi,15px)/1.05 var(--disp);margin-bottom:2px}.blq>*{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.blq i{font-size:clamp(9px,16cqi,11px)}.blq span{font-size:clamp(9px,15cqi,10.5px);white-space:normal}.blq i{font-style:normal;font-weight:700;font-family:var(--disp)}
+.blq.teo{background:var(--vio)}.blq.pra{background:var(--verde)}.blq.mix{background:linear-gradient(135deg,var(--vio) 50%,var(--verde) 50%)}
+.blq.v{border:2px dashed;color:var(--ink)}
+.blq.v.teo,.blq.v.mix{background:light-dark(#ece0f2,#3a2148);border-color:var(--vio)}
+.blq.v.pra{background:light-dark(#d9efeb,#123a35);border-color:var(--verde)}
+:root:not([data-theme=light]) .blq.v.teo,:root:not([data-theme=light]) .blq.v.mix{border-color:light-dark(var(--vio),#a77bbb)}
+.blq.ch{box-shadow:0 0 0 3px var(--sol)}
+@media(min-width:700px){:root .sem{--hp:56px}.blq{font-size:12.5px}.blq b{font-size:clamp(11px,19cqi,18px)}.blq i{font-size:clamp(10px,13cqi,13px)}.blq span{font-size:clamp(10px,12cqi,12.5px)}.sem-g{grid-template-columns:44px repeat(var(--n),minmax(0,1fr));column-gap:8px}.sem-g .dh{font-size:16px}.sem-g .hs span{font-size:13px}}
+.sem-sin{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg2)}
+.sem-sin b.t{display:block;font:700 12.5px var(--disp);letter-spacing:.08em;color:var(--verdeT);text-transform:uppercase;margin-bottom:4px}
+.sem-sin p{margin:2px 0;font-size:15px}.sem-sin em{font-family:var(--serif);color:var(--vio)}
+:root:not([data-theme=light]) .sem-sin em{color:light-dark(var(--vio),#e6c9f2)}
+.sem-ley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}
+.sem-ley li{display:flex;align-items:center;gap:6px}.sem-ley i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.sem-ley .teo{background:var(--vio)}.sem-ley .pra{background:var(--verde)}.sem-ley .v{border:2px dashed var(--vio);background:light-dark(#ece0f2,#3a2148)}.sem-ley .ch{box-shadow:0 0 0 3px var(--sol);background:transparent}
+.sem-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sem-falta{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fde7d6;color:#8a3d0b;font-size:14.5px}
 .mat{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .mat .card{display:flex;flex-direction:column;gap:10px}
 .mat .k{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -454,7 +494,8 @@ img{max-width:100%;height:auto;display:block}
     <h2>Horarios <em>de cursado</em></h2>
     <p class="lead">Elegí tu carrera. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota">Tocá "Guardar" en las materias que cursás y después filtrá con este botón. Se guarda en tu celular, sin cuenta.</span></div>
+    <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota">En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
+    <div class="card sem" id="semana" hidden></div>
     <div class="mat" id="listaHorarios"></div>
     <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
     <p class="note">Las aulas aún no están asignadas. Fuente: cronograma del ingreso 2027 de la FCS.</p>
@@ -891,29 +932,200 @@ document.getElementById("carreras").innerHTML=CARRERAS.map(c=>c.driveCarrera?`<a
 if(CARRERAS.every(c=>c.driveCarrera))document.getElementById("carrSoon").remove();
 
 /* horarios */
-const tabs=document.getElementById("tabs");const lista=document.getElementById("listaHorarios");
+const tabs=document.getElementById("tabs");const lista=document.getElementById("listaHorarios");const semEl=document.getElementById("semana");
 let car=(()=>{try{return localStorage.getItem("liminar-carrera")||"cp"}catch(e){return "cp"}})();
 const drawTabs=()=>{tabs.innerHTML=CARRERAS.map(c=>`<button role="tab" id="tab-${c.id}" aria-selected="${c.id===car}" data-c="${c.id}">${esc(c.nombre)}</button>`).join("")};
-let mis=(()=>{try{return JSON.parse(localStorage.getItem("liminar-mis")||"[]")}catch(e){return []}})();
-let solo=false;
-const saveMis=()=>{try{localStorage.setItem("liminar-mis",JSON.stringify(mis))}catch(e){}};
+/* lo elegido: { "Materia": { t: turno del teórico, p: turno del práctico, c: letra de comisión } } */
+const opts=(m,tipo)=>HORARIOS.filter(h=>h.materia===m&&h.tipo===tipo);
+let cur=(()=>{
+  try{const v=JSON.parse(localStorage.getItem("liminar-cursada")||"null");if(v&&typeof v==="object"&&!Array.isArray(v))return v}catch(e){}
+  const o={};let viejo=[];try{viejo=JSON.parse(localStorage.getItem("liminar-mis")||"[]")||[]}catch(e){}
+  viejo.forEach(m=>{const T=opts(m,"Teórico"),Pr=opts(m,"Práctico");const s={t:T.length===1?T[0].turno:null,p:Pr.length===1?Pr[0].turno:null,c:null};
+    if(Pr.length===1&&Pr[0].comisiones&&Pr[0].comisiones.length===1)s.c=Pr[0].comisiones[0][0];o[m]=s});
+  return o})();
+const saveCur=()=>{try{localStorage.setItem("liminar-cursada",JSON.stringify(cur))}catch(e){}};
+const isMia=m=>!!cur[m];
+let solo=false,per=null;
+const aulaTxt=a=>a?esc(a):`<span class="ac">a confirmar</span>`;
+const elegida=h=>{const s=cur[h.materia];return !!s&&(h.tipo==="Teórico"?s.t===h.turno:s.p===h.turno)};
+const falta=m=>{const s=cur[m];if(!s)return [];const f=[];
+  if(opts(m,"Teórico").length&&!s.t)f.push("teórico");
+  const Pr=opts(m,"Práctico");if(Pr.length){if(!s.p)f.push("práctico");else{const h=Pr.find(x=>x.turno===s.p);if(h&&h.comisiones&&h.comisiones.length&&!s.c)f.push("comisión")}}
+  return f};
+const drawCard=h=>{
+  const s=cur[h.materia]||{};const f=elegida(h);const teo=h.tipo==="Teórico";const act=teo?"t":"p";
+  const com=!teo&&f&&s.c&&h.comisiones?h.comisiones.find(c=>c[0]===s.c):null;
+  const clases=com&&com[3]?com[3]:h.clases;
+  const k=`${h.materia}|${h.tipo}|${h.turno}`;
+  let aula="";
+  if(teo)aula=`<p class="aula"><b>Aula:</b> ${aulaTxt(h.aula)}</p>`;
+  else if(f&&h.comisiones&&h.comisiones.length)aula=com?`<p class="aula"><b>Tu comisión ${esc(com[0])}</b> · ${esc(com[1])} · Aula: ${aulaTxt(com[2])}</p>`:`<p class="aula falta">Elegí tu comisión tocando una de abajo.</p>`;
+  else if(f)aula=`<p class="aula"><b>Aula:</b> ${aulaTxt("")}</p>`;
+  return `<article class="card ${f?"fav":""}" data-m="${esc(h.materia)}" data-u="${esc(h.turno)}"><div class="k"><span class="sig">${esc(h.sigla)}</span><span class="tag ${teo?"on":""}">${esc(h.tipo)}</span><span class="tag">Turno ${esc(h.turno.toLowerCase())}</span><span class="tag">Desde el ${f1(P(h.inicia))}</span><button type="button" class="star" data-act="${act}" data-k="${esc(k)}" aria-pressed="${f}">${f?(teo?"★ Tu teórico":"★ Tu práctico"):(teo?"☆ Elegir este teórico":"☆ Elegir este práctico")}</button></div>
+  <h3>${esc(h.materia)}</h3>
+  <ul class="cls">${clases.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="h">${esc(c[2])}</span></li>`).join("")}</ul>
+  ${h.docentes?`<p class="note" style="margin:0">Docentes: ${esc(h.docentes)}</p>`:""}
+  ${aula}
+  ${h.comisiones?`<div class="com" role="group" aria-label="Comisiones del práctico, turno ${esc(h.turno.toLowerCase())}">${h.comisiones.map(c=>{const on=f&&s.c===c[0];return `<button type="button" data-act="c" data-l="${esc(c[0])}" data-k="${esc(k+"|"+c[0])}" aria-pressed="${on}"><b>${esc(c[0])}</b>${esc(c[1])}${c[2]?` <small>· ${esc(c[2])}</small>`:""}${c[3]?` <small>· ${esc(c[3].map(x=>x[0]+" "+x[2]).join(", "))}</small>`:""}</button>`}).join("")}</div>`:""}
+  </article>`};
 const drawH=()=>{
   let hs=HORARIOS.filter(h=>h.carrera===car||h.carrera==="todas");
-  const total=hs.length;
-  if(solo)hs=hs.filter(h=>mis.includes(h.materia));
-  const sb=document.getElementById("soloMis");sb.setAttribute("aria-pressed",solo);sb.textContent=solo?"Viendo solo mis materias":"Solo mis materias"+(mis.length?` (${mis.length})`:"");
-  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no guardaste materias de esta carrera.</b> Desactivá el filtro y tocá "Guardar" en las que cursás.</div>`;return}
-  lista.innerHTML=hs.map(h=>{const f=mis.includes(h.materia);return `<article class="card ${f?"fav":""}"><div class="k"><span class="sig">${esc(h.sigla)}</span><span class="tag ${h.tipo==="Teórico"?"on":""}">${esc(h.tipo)}</span><span class="tag">Turno ${esc(h.turno.toLowerCase())}</span><span class="tag">Desde el ${f1(P(h.inicia))}</span><button type="button" class="star" data-m="${esc(h.materia)}" aria-pressed="${f}">${f?"★ Guardada":"☆ Guardar"}</button></div>
-  <h3>${esc(h.materia)}</h3>
-  <ul class="cls">${h.clases.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="h">${esc(c[2])}</span></li>`).join("")}</ul>
-  ${h.docentes?`<p class="note" style="margin:0">Docentes: ${esc(h.docentes)}</p>`:""}
-  ${h.comisiones?`<div class="com">${h.comisiones.map(c=>`<span><b>${esc(c[0])}</b>${esc(c[1])}</span>`).join("")}</div>`:""}
-  </article>`}).join("");
+  const mats=[...new Set(hs.map(h=>h.materia))].filter(isMia);
+  if(solo)hs=hs.filter(h=>elegida(h)||(isMia(h.materia)&&!(h.tipo==="Teórico"?cur[h.materia].t:cur[h.materia].p)));
+  const sb=document.getElementById("soloMis");sb.setAttribute("aria-pressed",solo);sb.textContent=solo?"Viendo solo mis materias":"Solo mis materias"+(mats.length?` (${mats.length})`:"");
+  drawSem(mats);
+  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no elegiste materias de esta carrera.</b> Desactivá el filtro y tocá "Elegir" en el teórico y en tu comisión de práctico.</div>`;return}
+  lista.innerHTML=hs.map(drawCard).join("");
 };
-lista.addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const m=b.dataset.m;mis=mis.includes(m)?mis.filter(x=>x!==m):[...mis,m];saveMis();drawH()});
+lista.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.closest("article");const m=a.dataset.m,u=a.dataset.u;
+  const s=cur[m]||{t:null,p:null,c:null};const h=HORARIOS.find(x=>x.materia===m&&x.turno===u&&x.tipo===(b.dataset.act==="t"?"Teórico":"Práctico"));
+  if(b.dataset.act==="t")s.t=s.t===u?null:u;
+  else if(b.dataset.act==="p"){if(s.p===u){s.p=null;s.c=null}else{s.p=u;s.c=h&&h.comisiones&&h.comisiones.length===1?h.comisiones[0][0]:null}}
+  else{const l=b.dataset.l;if(s.p===u&&s.c===l)s.c=null;else{s.p=u;s.c=l}}
+  if(!s.t&&!s.p)delete cur[m];else cur[m]=s;
+  saveCur();const k=b.dataset.k;drawH();const n=[...lista.querySelectorAll("[data-k]")].find(x=>x.dataset.k===k);if(n)n.focus()});
 document.getElementById("soloMis").addEventListener("click",()=>{solo=!solo;drawH()});
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;car=b.dataset.c;try{localStorage.setItem("liminar-carrera",car)}catch(x){}drawTabs();drawH()});
-tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=CARRERAS.findIndex(c=>c.id===car);const n=(i+(e.key==="ArrowRight"?1:CARRERAS.length-1))%CARRERAS.length;car=CARRERAS[n].id;drawTabs();drawH();document.getElementById("tab-"+car).focus()});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;car=b.dataset.c;per=null;try{localStorage.setItem("liminar-carrera",car)}catch(x){}drawTabs();drawH()});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=CARRERAS.findIndex(c=>c.id===car);const n=(i+(e.key==="ArrowRight"?1:CARRERAS.length-1))%CARRERAS.length;car=CARRERAS[n].id;per=null;drawTabs();drawH();document.getElementById("tab-"+car).focus()});
+
+/* mi semana: grilla y PNG */
+const DSEM=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];const DCOR=["Lun","Mar","Mié","Jue","Vie","Sáb"];
+const sinT=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const diaN=d=>DSEM.findIndex(x=>sinT(x)===sinT(d));
+const horas=t=>{const r=/(\d{1,2})(?:[:.](\d{2}))?\s*a\s*(\d{1,2})(?:[:.](\d{2}))?/.exec(t||"");return r?[+r[1]+(+r[2]||0)/60,+r[3]+(+r[4]||0)/60]:null};
+const PER={ingreso:"Ingreso 2027","1c":"1° cuatrimestre 2027","2c":"2° cuatrimestre 2027",anual:"Anual 2027"};
+const hh=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return m?`${h}:${String(m).padStart(2,"0")}`:`${h}`};
+const armar=(mats,pe)=>{
+  const ent=[];
+  mats.forEach(m=>{const s=cur[m];
+    const T=s.t&&HORARIOS.find(h=>h.materia===m&&h.tipo==="Teórico"&&h.turno===s.t);
+    const Pr=s.p&&HORARIOS.find(h=>h.materia===m&&h.tipo==="Práctico"&&h.turno===s.p);
+    if(T)ent.push({h:T,tipo:"teo",clases:T.clases,aula:T.aula||"",com:""});
+    if(Pr){const c=s.c&&Pr.comisiones?Pr.comisiones.find(x=>x[0]===s.c):null;ent.push({h:Pr,tipo:"pra",clases:c&&c[3]?c[3]:Pr.clases,aula:c?c[2]||"":"",com:c?c[0]:""})}});
+  const pers=[...new Set(ent.map(e=>e.h.periodo))];
+  const usa=e=>e.h.periodo===pe||(e.h.periodo==="anual"&&(pe==="1c"||pe==="2c"));
+  const bl=[],sin=[];
+  ent.filter(usa).forEach(e=>e.clases.forEach(c=>{
+    const v=/virtual/i.test(c[1]),r=horas(c[2]),d=diaN(c[0]);
+    const o={sig:e.h.sigla,mat:e.h.materia,tipo:e.tipo,com:e.com,v,aula:v?"":e.aula,mod:c[1],dia:c[0]};
+    if(r&&d>=0&&r[1]>r[0]){o.d=d;o.a=r[0];o.b=r[1];
+      const ig=bl.find(x=>x.mat===o.mat&&x.d===d&&x.a===o.a&&x.b===o.b&&x.v===v&&x.tipo!==o.tipo);
+      if(ig){ig.tipo="mix";ig.com=ig.com||o.com;ig.aula=ig.aula||o.aula}else bl.push(o)}
+    else{const ig=sin.find(x=>x.mat===o.mat&&x.dia===o.dia&&x.mod===o.mod);if(ig)ig.tipo="mix";else sin.push(o)}}));
+  /* choques y carriles por día */
+  for(let d=0;d<6;d++){const del=bl.filter(x=>x.d===d).sort((x,y)=>x.a-y.a||x.b-y.b);let grupo=[],fin=-1;
+    const cerrar=()=>{const n=Math.max(...grupo.map(x=>x.lane))+1;grupo.forEach(x=>{x.n=n;if(n>1)x.ch=true})};
+    del.forEach(x=>{if(x.a>=fin&&grupo.length){cerrar();grupo=[]}
+      const ocup=grupo.filter(y=>y.b>x.a).map(y=>y.lane);let l=0;while(ocup.includes(l))l++;x.lane=l;grupo.push(x);fin=Math.max(fin,x.b)});
+    if(grupo.length)cerrar()}
+  const h0=bl.length?Math.floor(Math.min(...bl.map(x=>x.a))):0,h1=bl.length?Math.ceil(Math.max(...bl.map(x=>x.b))):0;
+  const nd=bl.some(x=>x.d===5)?6:5;
+  return {pers,bl,sin,h0,h1,nd,choque:bl.some(x=>x.ch),aulaPend:bl.some(x=>!x.v&&!x.aula)}};
+const TIPO={teo:"Teórico",pra:"Práctico",mix:"Teórico y práctico"};
+const lugar=x=>x.v?"Virtual":(x.aula||"Aula a confirmar");
+let ult=null;
+const drawSem=mats=>{
+  if(!solo||!mats.length){semEl.hidden=true;return}
+  const orden=["ingreso","1c","2c","anual"];
+  const todos=armar(mats,"ingreso").pers.sort((a,b)=>orden.indexOf(a)-orden.indexOf(b));
+  const vis=todos.includes("anual")&&todos.length>1?todos.filter(p=>p!=="anual"):todos;
+  if(!vis.includes(per))per=vis[0]||"ingreso";
+  const S=armar(mats,per);const carN=(CARRERAS.find(c=>c.id===car)||{}).nombre||"";
+  ult={S,sub:`${PER[per]||per} · ${carN}`};
+  const pend=mats.map(m=>[m,falta(m)]).filter(x=>x[1].length);
+  const hrs=S.h1-S.h0;
+  let g="";
+  if(S.bl.length){
+    g=`<div class="sem-g" style="--n:${S.nd};--h:${hrs}" role="img" aria-label="Grilla semanal: ${esc(S.bl.map(x=>`${DSEM[x.d]} de ${hh(x.a)} a ${hh(x.b)} h, ${x.sig} ${TIPO[x.tipo]}${x.com?", comisión "+x.com:""}, ${lugar(x)}${x.ch?", se superpone":""}`).join("; "))}">
+    <span></span>${DCOR.slice(0,S.nd).map(d=>`<span class="dh">${d}</span>`).join("")}
+    <div class="hs">${Array.from({length:hrs+1},(_,i)=>`<span style="top:calc(${i}*var(--hp))">${S.h0+i}</span>`).join("")}</div>
+    ${Array.from({length:S.nd},(_,d)=>`<div class="col">${S.bl.filter(x=>x.d===d).map(x=>`<div class="blq ${x.tipo}${x.v?" v":""}${x.ch?" ch":""}" style="top:calc(${x.a-S.h0}*var(--hp) + 2px);height:calc(${x.b-x.a}*var(--hp) - 4px);left:calc(${x.lane}/${x.n}*100%);width:calc(100%/${x.n} - 2px)" title="${esc(`${x.mat} · ${TIPO[x.tipo]}${x.com?" · Comisión "+x.com:""} · ${hh(x.a)} a ${hh(x.b)} h · ${lugar(x)}`)}"><b>${esc(x.sig)}</b><i>${x.tipo==="mix"?"Teór. y Práct.":TIPO[x.tipo]}</i>${x.com?`<span>Com. ${esc(x.com)}</span>`:""}<span>${esc(lugar(x))}</span></div>`).join("")}</div>`).join("")}
+    </div>`}
+  semEl.innerHTML=`<div class="sem-h"><h3>Mi <em>semana</em></h3></div>
+  <p class="sem-sub">${esc(ult.sub)}</p>
+  ${vis.length>1?`<div class="sem-per" role="group" aria-label="Período">${vis.map(p=>`<button type="button" data-per="${p}" aria-pressed="${p===per}">${esc(PER[p]||p)}</button>`).join("")}</div>`:""}
+  ${pend.length?`<p class="sem-falta">Te falta elegir: ${pend.map(([m,f])=>`${f.join(" y ")} de ${esc(HORARIOS.find(h=>h.materia===m).sigla)}`).join(" · ")}.</p>`:""}
+  ${g||`<p class="note">Todavía no hay clases con horario para mostrar.</p>`}
+  ${S.sin.length?`<div class="sem-sin"><b class="t">Sin horario fijo</b>${S.sin.map(x=>`<p><b>${esc(x.dia)} · ${esc(x.sig)}</b> · <em>${esc(x.mod.toLowerCase())}</em></p>`).join("")}</div>`:""}
+  <ul class="sem-ley"><li><i class="teo"></i>Teórico</li><li><i class="pra"></i>Práctico</li><li><i class="v"></i>Virtual</li>${S.choque?`<li><i class="ch"></i>Se superpone</li>`:""}</ul>
+  <div class="sem-act"><button type="button" class="btn" id="semPng">Descargar mi semana</button>${navigator.canShare?`<button type="button" class="btn ghost" id="semShare">Compartir</button>`:""}</div>
+  <p class="note" style="margin:10px 0 0">Horarios sujetos a cambios${S.aulaPend?" · Aulas a confirmar":""}.</p>`;
+  semEl.hidden=false;
+};
+semEl.addEventListener("click",async e=>{
+  const p=e.target.closest("[data-per]");if(p){per=p.dataset.per;drawH();return}
+  const b=e.target.closest("#semPng,#semShare");if(!b||!ult)return;
+  const txt=b.textContent;b.disabled=true;b.textContent="Preparando…";
+  try{const blob=await pngSemana(ult.S,ult.sub);const nom="mi-semana-liminar.png";
+    if(b.id==="semShare"){const f=new File([blob],nom,{type:"image/png"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mi semana"})}else throw 0}
+    else{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}}
+  catch(x){if(!(x&&x.name==="AbortError"))alert("No se pudo generar la imagen. Probá de nuevo o sacale captura a la grilla.")}
+  b.disabled=false;b.textContent=txt});
+const pngSemana=async(S,sub)=>{
+  const SP='"League Spartan","Helvetica Neue",Arial,sans-serif',PF='"Playfair Display",Georgia,serif',HV='"Helvetica Neue",Helvetica,Arial,sans-serif';
+  try{await Promise.all(['800 40px "League Spartan"','700 40px "League Spartan"','italic 600 40px "Playfair Display"','italic 500 40px "Playfair Display"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1920,V="#47145e",G="#008476",FON="#f6f0f8",TX="#2a1633",MU="#6a5873",SOL="#ee8f45";
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const esp=v=>{if("letterSpacing" in x)x.letterSpacing=v};
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+  x.fillStyle=FON;x.fillRect(0,0,W,H);
+  /* encabezado */
+  x.fillStyle=V;x.fillRect(0,0,W,420);x.fillStyle=G;x.fillRect(0,420,W,30);
+  x.fillStyle="#fff";x.textBaseline="alphabetic";x.font=`800 200px ${SP}`;x.fillText("Mi",66,286);const mw=x.measureText("Mi").width;
+  x.font=`italic 500 178px ${PF}`;x.fillText("semana",66+mw+18,286);
+  x.font=`700 36px ${SP}`;esp("4px");let st=sub.toUpperCase();while(x.measureText(st).width>W-132&&st.length>8)st=st.slice(0,-2)+"…";x.fillText(st,70,370);esp("0px");
+  /* zona inferior */
+  const sinH=S.sin.length?92+S.sin.length*50:0;
+  const pie=1920-70,leyY=pie-150,gB=leyY-50-(sinH?sinH+40:0);
+  const gx=150,gR=1030,gT=560,nd=S.nd,cw=(gR-gx)/nd;
+  /* días */
+  x.fillStyle=V;x.font=`700 36px ${SP}`;x.textAlign="center";DCOR.slice(0,nd).forEach((d,i)=>x.fillText(d,gx+cw*i+cw/2,520));
+  if(S.bl.length){
+    const hrs=S.h1-S.h0,hp=Math.min(150,(gB-gT)/hrs);
+    x.textAlign="right";x.font=`500 28px ${HV}`;
+    for(let i=0;i<=hrs;i++){const y=gT+i*hp;x.strokeStyle="#ddcde4";x.lineWidth=2;x.beginPath();x.moveTo(gx-6,y);x.lineTo(gR,y);x.stroke();x.fillStyle=MU;x.fillText(String(S.h0+i),gx-22,y+10)}
+    x.textAlign="center";
+    S.bl.forEach(b=>{const lw=(cw-14)/b.n,X=gx+cw*b.d+7+lw*b.lane,Y=gT+(b.a-S.h0)*hp+5,w=lw-(b.n>1?6:0),h=(b.b-b.a)*hp-10;
+      const col=b.tipo==="pra"?G:V;
+      if(b.v){x.fillStyle=b.tipo==="pra"?"#d9efeb":"#e9dcf0";rr(X,Y,w,h,22);x.fill();x.setLineDash([12,8]);x.lineWidth=3.5;x.strokeStyle=col;rr(X+2,Y+2,w-4,h-4,20);x.stroke();x.setLineDash([])}
+      else if(b.tipo==="mix"){const gr=x.createLinearGradient(X,Y,X+w,Y+h);gr.addColorStop(.5,V);gr.addColorStop(.5,G);x.fillStyle=gr;rr(X,Y,w,h,22);x.fill()}
+      else{x.fillStyle=col;rr(X,Y,w,h,22);x.fill()}
+      if(b.ch){x.lineWidth=7;x.strokeStyle=SOL;rr(X-3,Y-3,w+6,h+6,25);x.stroke()}
+      const ink=b.v?col:"#fff";const mx=w-18;
+      const ls=[[b.sig,`800 ${b.n>1?34:44}px ${SP}`,b.n>1?34:44],[b.tipo==="mix"?"Teórico y Práctico":TIPO[b.tipo],`700 25px ${SP}`,25]];
+      if(b.com)ls.push(["Com. "+b.com,`700 25px ${SP}`,25]);
+      if(b.n===1)ls.push([lugar(b),`400 22px ${HV}`,22]);
+      if(b.ch)ls.push(["Se superpone",`700 21px ${SP}`,21]);
+      /* ajustar: cada dato entero (nunca cortado a la mitad); si no entra, se achica todo y recién al final se sacan datos de abajo */
+      const armarL=k=>{const r=[];ls.forEach(([t,f,s0],g)=>{const s=Math.round(s0*k);const ff=f.replace(/\d+px/,s+"px");x.font=ff;
+          if(x.measureText(t).width<=mx){r.push([t,ff,s,g]);return}
+          const pal=t.split(" ");let l="";const tmp=[];pal.forEach(p=>{const n=l?l+" "+p:p;if(x.measureText(n).width>mx&&l){tmp.push(l);l=p}else l=n});if(l)tmp.push(l);
+          tmp.forEach(q=>{let z=s;x.font=ff;while(x.measureText(q).width>mx&&z>12){z--;x.font=ff.replace(/\d+px/,z+"px")}r.push([q,x.font,z,g])})});return r};
+      const alto=o=>o.reduce((a,[,,s],i)=>a+s*1.2+(i===0?6:0),0);
+      let k=1,out=armarL(k);while(alto(out)>h-20&&k>.62){k-=.06;out=armarL(k)}
+      while(alto(out)>h-20&&out.length>1){const g=out[out.length-1][3];if(g===0)break;out=out.filter(o=>o[3]!==g)}
+      let y=Y+h/2-alto(out)/2;
+      out.forEach(([t,f,s],i)=>{y+=s*1.2+(i===0?6:0);x.font=f;x.fillStyle=b.ch&&t==="Se superpone"?(b.v?"#a14a0f":"#ffd9bd"):ink;x.fillText(t,X+w/2,y-s*.25)})});
+  }else{x.fillStyle=MU;x.font=`italic 500 40px ${PF}`;x.textAlign="center";x.fillText("Sin clases con horario fijo",W/2,gT+200)}
+  x.textAlign="left";
+  /* sin horario fijo */
+  if(sinH){const Y=gB+40;x.fillStyle="#fff";rr(60,Y,W-120,sinH,28);x.fill();
+    x.fillStyle=G;x.font=`700 26px ${SP}`;esp("3px");x.fillText("SIN HORARIO FIJO",100,Y+58);esp("0px");
+    S.sin.forEach((s,i)=>{const y=Y+58+50*(i+1);const a=`${s.dia} · ${s.sig} · `;x.fillStyle=TX;x.font=`700 32px ${SP}`;x.fillText(a,100,y);const aw=x.measureText(a).width;
+      x.fillStyle=V;x.font=`italic 500 32px ${PF}`;let t=s.mod.toLowerCase();while(x.measureText(t).width>W-220-aw&&t.length>4)t=t.slice(0,-2)+"…";x.fillText(t,100+aw,y)})}
+  /* referencias */
+  const ley=[["Teórico",V,0],["Práctico",G,0],["Virtual",V,1]];if(S.choque)ley.push(["Se superpone",SOL,2]);
+  let lx=70;x.font=`400 28px ${HV}`;ley.forEach(([t,c,k])=>{
+    if(k===1){x.fillStyle="#e9dcf0";rr(lx,leyY-24,34,34,8);x.fill();x.setLineDash([6,4]);x.lineWidth=2.5;x.strokeStyle=c;rr(lx+1,leyY-23,32,32,8);x.stroke();x.setLineDash([])}
+    else if(k===2){x.lineWidth=5;x.strokeStyle=c;rr(lx+2,leyY-22,30,30,8);x.stroke()}
+    else{x.fillStyle=c;rr(lx,leyY-24,34,34,8);x.fill()}
+    x.fillStyle=TX;x.fillText(t,lx+48,leyY+3);lx+=48+x.measureText(t).width+44});
+  /* pie */
+  x.fillStyle=TX;x.font=`400 34px ${HV}`;x.fillText("Armado en ",70,pie-40);const aw=x.measureText("Armado en ").width;x.fillStyle=V;x.font=`italic 600 40px ${PF}`;x.fillText("Liminar",70+aw,pie-40);
+  const dom=/[a-z]\.[a-z]/i.test(location.hostname)&&!/localhost$/.test(location.hostname)?location.hostname.replace(/^www\./,""):"";
+  if(dom){x.textAlign="right";x.fillStyle=G;x.font=`700 28px ${SP}`;x.fillText(dom,W-70,pie-40);x.textAlign="left"}
+  x.fillStyle=MU;x.font=`400 24px ${HV}`;x.fillText("Horarios sujetos a cambios"+(S.aulaPend?" · Aulas a confirmar":""),70,pie+4);
+  return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error("png")),"image/png"))};
 drawTabs();drawH();
 
 /* año: línea de tiempo */
@@ -929,7 +1141,7 @@ if(HOY>=Y0&&HOY<=Y1)document.getElementById("yearLead").textContent+=" La línea
 const hoyPos=HOY>=Y0&&HOY<=Y1?`<span class="today" style="left:${dias(Y0,HOY)/TOT*100}%"></span>`:"";
 document.getElementById("lanes").innerHTML=lanes.map(([n,bs])=>`<div class="lane"><b>${n}</b><div class="track">${bs.map(x=>bar(...x)).join("")}${hoyPos}</div></div>`).join("");
 document.getElementById("turnos").innerHTML=TURNOS.map(t=>{const past=P(t.h)<HOY;return `<div class="turno ${past?"past":""}"><b>${esc(t.n)}</b>${t.especial?'<span class="tag">Turno especial</span>':""}<div class="r">Mesas: ${rango(P(t.d),P(t.h))}</div><div class="i">Inscripción desde el ${fL(P(t.insc))}</div></div>`}).join("");
-if(MESAS.length){const ms=[...MESAS].sort((x,y)=>(mis.includes(y.materia)-mis.includes(x.materia))||(P(x.fecha)-P(y.fecha)));document.getElementById("mesas").outerHTML=`<div class="card"><h3>Mesas por materia</h3><p class="note">Las de tus materias guardadas aparecen primero.</p><ul>${ms.map(m=>`<li><b>${esc(m.materia)}</b>: ${fL(P(m.fecha))}, ${esc(m.hora)} · ${esc(m.aula)}</li>`).join("")}</ul></div>`}
+if(MESAS.length){const ms=[...MESAS].sort((x,y)=>(isMia(y.materia)-isMia(x.materia))||(P(x.fecha)-P(y.fecha)));document.getElementById("mesas").outerHTML=`<div class="card"><h3>Mesas por materia</h3><p class="note">Las de tus materias guardadas aparecen primero.</p><ul>${ms.map(m=>`<li><b>${esc(m.materia)}</b>: ${fL(P(m.fecha))}, ${esc(m.hora)} · ${esc(m.aula)}</li>`).join("")}</ul></div>`}
 
 /* estado RET */
 const retF=FECHAS.filter(f=>f.link==="ret").map(f=>({...f,a:P(f.d),b:P(f.h)}));

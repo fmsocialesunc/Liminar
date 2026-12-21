@@ -108,40 +108,45 @@ const TURNOS = [
 const MESAS = [];
 
 /* Horarios de cursado.
-   periodo: "ingreso" ahora; cuando salgan los de 2027 se agregan con "1c", "2c" o "anual". */
+   periodo: "ingreso" ahora; cuando salgan los de 2027 se agregan con "1c", "2c" o "anual".
+   Horas siempre como "9 a 11 h" o "9:30 a 11 h": así se arma solo el cronograma semanal ("Mi semana").
+   aula (teóricos): entre las comillas. Vacío = "Aula a confirmar".
+   comisiones (prácticos): ["Letra", "Docente", "Aula"]. Aula vacía = "Aula a confirmar".
+   Si una comisión tiene un horario distinto al del práctico, se agrega como cuarto elemento:
+   ["B", "Docente", "Aula", [["Miércoles", "Presencial", "14 a 16 h"]]]  */
 const HORARIOS = [
   // Introducción a los Estudios Universitarios de las Ciencias Sociales: común a las 3 carreras
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Teórico", turno: "Mañana",
-    clases: [["Lunes", "Presencial", "9 a 11 h"], ["Viernes", "Virtual", "9 a 13 h"]], docentes: "Susana Andrada y Zenaida Garay Reina", inicia: "2027-02-05" },
+    clases: [["Lunes", "Presencial", "9 a 11 h"], ["Viernes", "Virtual", "9 a 13 h"]], docentes: "Susana Andrada y Zenaida Garay Reina", aula: "", inicia: "2027-02-05" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Teórico", turno: "Tarde",
-    clases: [["Lunes", "Presencial", "16 a 18 h"], ["Viernes", "Virtual", "16 a 20 h"]], docentes: "Rossana Crosetto y Luis Arévalo", inicia: "2027-02-05" },
+    clases: [["Lunes", "Presencial", "16 a 18 h"], ["Viernes", "Virtual", "16 a 20 h"]], docentes: "Rossana Crosetto y Luis Arévalo", aula: "", inicia: "2027-02-05" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Práctico", turno: "Mañana",
     clases: [["Lunes", "Presencial", "11 a 13 h"], ["Viernes", "Virtual", "9 a 13 h"]],
-    comisiones: [["A", "Mariano Schejter"], ["B", "Guido Montali"], ["C", "Mauricio Fernández Gioino"], ["D", "Daniela Coseani"]], inicia: "2027-02-05" },
+    comisiones: [["A", "Mariano Schejter", ""], ["B", "Guido Montali", ""], ["C", "Mauricio Fernández Gioino", ""], ["D", "Daniela Coseani", ""]], inicia: "2027-02-05" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Práctico", turno: "Tarde",
     clases: [["Lunes", "Presencial", "18 a 20 h"], ["Viernes", "Virtual", "16 a 20 h"]],
-    comisiones: [["E", "Ernesto Roland"], ["F", "Luana Massei del Papa"], ["G", "Javier Sueldo"], ["H", "Ana Lázzaro"]], inicia: "2027-02-05" },
+    comisiones: [["E", "Ernesto Roland", ""], ["F", "Luana Massei del Papa", ""], ["G", "Javier Sueldo", ""], ["H", "Ana Lázzaro", ""]], inicia: "2027-02-05" },
 
   // Ciencia Política
   { periodo: "ingreso", carrera: "cp", materia: "Introducción a la Ciencia Política", sigla: "ICP", tipo: "Teórico", turno: "Único",
-    clases: [["Martes", "Presencial", "16 a 18 h"], ["Jueves", "Aula virtual y consultas", ""]], docentes: "Zenaida Garay", inicia: "2027-02-02" },
+    clases: [["Martes", "Presencial", "16 a 18 h"], ["Jueves", "Aula virtual y consultas", ""]], docentes: "Zenaida Garay", aula: "", inicia: "2027-02-02" },
   { periodo: "ingreso", carrera: "cp", materia: "Introducción a la Ciencia Política", sigla: "ICP", tipo: "Práctico", turno: "Único",
     clases: [["Martes", "Presencial", "18 a 20 h"], ["Jueves", "Aula virtual y consultas", ""]],
-    comisiones: [["A", "Inés Ksiazenicki"], ["B", "Mauricio Fernández Gioino"], ["C", "Ernesto Roland"], ["D", "María Celeste Ghiano"]], inicia: "2027-02-02" },
+    comisiones: [["A", "Inés Ksiazenicki", ""], ["B", "Mauricio Fernández Gioino", ""], ["C", "Ernesto Roland", ""], ["D", "María Celeste Ghiano", ""]], inicia: "2027-02-02" },
 
   // Sociología
   { periodo: "ingreso", carrera: "so", materia: "Introducción a la Sociología", sigla: "IS", tipo: "Teórico", turno: "Único",
-    clases: [["Miércoles", "Presencial", "16 a 18 h"]], docentes: "Luis Arévalo y Martín Zanotti", inicia: "2027-02-03" },
+    clases: [["Miércoles", "Presencial", "16 a 18 h"]], docentes: "Luis Arévalo y Martín Zanotti", aula: "", inicia: "2027-02-03" },
   { periodo: "ingreso", carrera: "so", materia: "Introducción a la Sociología", sigla: "IS", tipo: "Práctico", turno: "Único",
     clases: [["Miércoles", "Presencial", "18 a 20 h"], ["Viernes", "Virtual", "14 a 16 h"]],
-    comisiones: [["A", "Guido Montali"], ["B", "Ana Inés Lazzaro"], ["C", "Mariano Schejter"]], inicia: "2027-02-03" },
+    comisiones: [["A", "Guido Montali", ""], ["B", "Ana Inés Lazzaro", ""], ["C", "Mariano Schejter", ""]], inicia: "2027-02-03" },
 
   // Trabajo Social
   { periodo: "ingreso", carrera: "ts", materia: "Introducción al Trabajo Social", sigla: "ITS", tipo: "Teórico", turno: "Único",
-    clases: [["Martes", "Virtual", "16 a 18 h"], ["Jueves", "Presencial", "16 a 18 h"]], docentes: "Rossana Crosetto", inicia: "2027-02-02" },
+    clases: [["Martes", "Virtual", "16 a 18 h"], ["Jueves", "Presencial", "16 a 18 h"]], docentes: "Rossana Crosetto", aula: "", inicia: "2027-02-02" },
   { periodo: "ingreso", carrera: "ts", materia: "Introducción al Trabajo Social", sigla: "ITS", tipo: "Práctico", turno: "Único",
     clases: [["Martes", "Virtual", "18 a 20 h"], ["Jueves", "Presencial", "18 a 20 h"]],
-    comisiones: [["A", "Susana Andrada"], ["B", "Natalia González"], ["C", "Javier Sueldo"], ["D", "Silvia Drovetta"], ["E", "Eliana López"]], inicia: "2027-02-02" }
+    comisiones: [["A", "Susana Andrada", ""], ["B", "Natalia González", ""], ["C", "Javier Sueldo", ""], ["D", "Silvia Drovetta", ""], ["E", "Eliana López", ""]], inicia: "2027-02-02" }
 ];
 
 /* Paradas de colectivo (las del mapa se dibujan en index.html; acá está la lista de abajo).
