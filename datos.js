@@ -119,36 +119,36 @@ const MESAS = [];
 const HORARIOS = [
   // Introducción a los Estudios Universitarios de las Ciencias Sociales: común a las 3 carreras
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Teórico", turno: "Mañana",
-    clases: [["Lunes", "Presencial", "9 a 11 h"], ["Viernes", "Virtual", "9 a 13 h"]], docentes: "Susana Andrada y Zenaida Garay Reina", aula: "", inicia: "2027-02-01" },
+    clases: [["Lunes", "Presencial", "9 a 11 h"], ["Viernes", "Virtual", "9 a 13 h"]], docentes: "Susana Andrada y Zenaida Garay Reina", aula: "Aula 5", inicia: "2027-02-01" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Teórico", turno: "Tarde",
-    clases: [["Lunes", "Presencial", "16 a 18 h"], ["Viernes", "Virtual", "16 a 20 h"]], docentes: "Rossana Crosetto y Luis Arévalo", aula: "", inicia: "2027-02-01" },
+    clases: [["Lunes", "Presencial", "16 a 18 h"], ["Viernes", "Virtual", "16 a 20 h"]], docentes: "Rossana Crosetto y Luis Arévalo", aula: "Aula 5", inicia: "2027-02-01" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Práctico", turno: "Mañana",
     clases: [["Lunes", "Presencial", "11 a 13 h"], ["Viernes", "Virtual", "9 a 13 h"]],
-    comisiones: [["A", "Mariano Schejter", ""], ["B", "Guido Montali", ""], ["C", "Mauricio Fernández Gioino", ""], ["D", "Daniela Coseani", ""]], inicia: "2027-02-01" },
+    comisiones: [["A", "Mariano Schejter", "Aula 7"], ["B", "Guido Montali", "Aula 8"], ["C", "Mauricio Fernández Gioino", "Aula 6"], ["D", "Daniela Coseani", "Aula 1"]], inicia: "2027-02-01" },
   { periodo: "ingreso", carrera: "todas", materia: "Introducción a los Estudios Universitarios de las Ciencias Sociales", sigla: "IEUCS", tipo: "Práctico", turno: "Tarde",
     clases: [["Lunes", "Presencial", "18 a 20 h"], ["Viernes", "Virtual", "16 a 20 h"]],
-    comisiones: [["E", "Ernesto Roland", ""], ["F", "Luana Massei del Papa", ""], ["G", "Javier Sueldo", ""], ["H", "Ana Lázzaro", ""]], inicia: "2027-02-01" },
+    comisiones: [["E", "Ernesto Roland", "Aula 1"], ["F", "Luana Massei del Papa", "Aula 6"], ["G", "Javier Sueldo", "Aula 8"], ["H", "Ana Lázzaro", "Aula 7"]], inicia: "2027-02-01" },
 
   // Ciencia Política
   { periodo: "ingreso", carrera: "cp", materia: "Introducción a la Ciencia Política", sigla: "ICP", tipo: "Teórico", turno: "Único",
-    clases: [["Martes", "Presencial", "16 a 18 h"], ["Jueves", "Aula virtual y consultas", ""]], docentes: "Zenaida Garay", aula: "", inicia: "2027-02-02" },
+    clases: [["Martes", "Presencial", "16 a 18 h"], ["Jueves", "Aula virtual y consultas", ""]], docentes: "Zenaida Garay", aula: "Aula 5", inicia: "2027-02-02" },
   { periodo: "ingreso", carrera: "cp", materia: "Introducción a la Ciencia Política", sigla: "ICP", tipo: "Práctico", turno: "Único",
     clases: [["Martes", "Presencial", "18 a 20 h"], ["Jueves", "Aula virtual y consultas", ""]],
-    comisiones: [["A", "Inés Ksiazenicki", ""], ["B", "Mauricio Fernández Gioino", ""], ["C", "Ernesto Roland", ""], ["D", "María Celeste Ghiano", ""]], inicia: "2027-02-02" },
+    comisiones: [["A", "Inés Ksiazenicki", "Aula 8"], ["B", "Mauricio Fernández Gioino", "Aula 7"], ["C", "Ernesto Roland", "Aula 1"], ["D", "María Celeste Ghiano", "Aula 6"]], inicia: "2027-02-02" },
 
   // Sociología
   { periodo: "ingreso", carrera: "so", materia: "Introducción a la Sociología", sigla: "IS", tipo: "Teórico", turno: "Único",
-    clases: [["Miércoles", "Presencial", "16 a 18 h"]], docentes: "Luis Arévalo y Martín Zanotti", aula: "", inicia: "2027-02-03" },
+    clases: [["Miércoles", "Presencial", "16 a 18 h"]], docentes: "Luis Arévalo y Martín Zanotti", aula: "Aula 5", inicia: "2027-02-03" },
   { periodo: "ingreso", carrera: "so", materia: "Introducción a la Sociología", sigla: "IS", tipo: "Práctico", turno: "Único",
     clases: [["Miércoles", "Presencial", "18 a 20 h"], ["Viernes", "Virtual", "14 a 16 h"]],
-    comisiones: [["A", "Guido Montali", ""], ["B", "Ana Inés Lazzaro", ""], ["C", "Mariano Schejter", ""]], inicia: "2027-02-03" },
+    comisiones: [["A", "Guido Montali", "Aula 7"], ["B", "Ana Inés Lazzaro", "Aula 8"], ["C", "Mariano Schejter", "Aula 6"]], inicia: "2027-02-03" },
 
   // Trabajo Social
   { periodo: "ingreso", carrera: "ts", materia: "Introducción al Trabajo Social", sigla: "ITS", tipo: "Teórico", turno: "Único",
-    clases: [["Martes", "Virtual", "16 a 18 h"], ["Jueves", "Presencial", "16 a 18 h"]], docentes: "Rossana Crosetto", aula: "", inicia: "2027-02-02" },
+    clases: [["Martes", "Virtual", "16 a 18 h"], ["Jueves", "Presencial", "16 a 18 h"]], docentes: "Rossana Crosetto", aula: "Aula 5", inicia: "2027-02-02" },
   { periodo: "ingreso", carrera: "ts", materia: "Introducción al Trabajo Social", sigla: "ITS", tipo: "Práctico", turno: "Único",
     clases: [["Martes", "Virtual", "18 a 20 h"], ["Jueves", "Presencial", "18 a 20 h"]],
-    comisiones: [["A", "Susana Andrada", ""], ["B", "Natalia González", ""], ["C", "Javier Sueldo", ""], ["D", "Silvia Drovetta", ""], ["E", "Eliana López", ""]], inicia: "2027-02-02" }
+    comisiones: [["A", "Susana Andrada", "Aula 6"], ["B", "Natalia González", "Aula 3"], ["C", "Javier Sueldo", "Aula 4"], ["D", "Silvia Drovetta", "Aula 8"], ["E", "Eliana López", "Aula 7"]], inicia: "2027-02-02" }
 ];
 
 /* Empresas de colectivo y su color (los mismos que usa Tu Bondi). */

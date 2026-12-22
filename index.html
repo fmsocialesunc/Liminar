@@ -332,7 +332,7 @@ body[data-vista=inicio] .top .nav{display:none}
     <div class="card sem" id="semana" hidden></div>
     <div class="mat" id="listaHorarios"></div>
     <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
-    <p class="note">Las aulas aún no están asignadas. Fuente: cronograma del ingreso 2027 de la FCS.</p>
+    <p class="note">Todas las clases presenciales del ingreso son en la <b>Facultad de Ciencias Sociales</b>. Fuente: cronograma del ingreso 2027 de la FCS.</p>
     <p class="note rep" hidden>¿Ves un horario o un aula mal? <a class="repL" href="#">Avisanos</a>.</p>
   </div>
 </section>
@@ -1197,7 +1197,7 @@ let cur=(()=>{
 const saveCur=()=>{try{localStorage.setItem("liminar-cursada",JSON.stringify(cur))}catch(e){}};
 const isMia=m=>!!cur[m];
 let solo=false,per=null;
-const aulaTxt=a=>a?esc(a):`<span class="ac">a confirmar</span>`;
+const aulaTxt=a=>a?esc(a.replace(/^Aula /,"")):`<span class="ac">a confirmar</span>`;
 const elegida=h=>{const s=cur[h.materia];return !!s&&(h.tipo==="Teórico"?s.t===h.turno:s.p===h.turno)};
 const falta=m=>{const s=cur[m];if(!s)return [];const f=[];
   if(opts(m,"Teórico").length&&!s.t)f.push("teórico");
