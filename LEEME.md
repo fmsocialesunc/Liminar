@@ -49,7 +49,8 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 |---|---|---|
 | Fechas del calendario (aparecen en "Próximas fechas") | `FECHAS` | `{ d: "2027-03-15", h: "2027-03-26", t: "Inscripción a materias", tipo: "tramite" },` |
 | Turnos de examen | `TURNOS` | `{ n: "Febrero", insc: "2027-02-10", d: "2027-02-15", h: "2027-02-24" },` |
-| Mesas por materia | `MESAS` | `{ materia: "Teoría Política I", carrera: "cp", turno: "Febrero", fecha: "2027-02-16", hora: "9 h", aula: "Baterías A, aula 3" },` |
+| Finales por materia (pestaña "Finales") | `FINALES` > `fechas` | sumar el turno a la materia: `"Julio-agosto": ["2027-07-28", "15 h", ""]` (fecha, hora, aula). El nombre del turno va igual que en `TURNOS` |
+| Feriados (para calcular el cierre de inscripción a finales) | `FERIADOS` | `"2027-05-25"` |
 | Horarios de cursado | `HORARIOS` | copiar uno de los del ingreso y cambiar `periodo` a `"1c"`, `"2c"` o `"anual"` |
 | Aulas de cursado | `HORARIOS` > `aula` (teóricos) y tercer dato de cada comisión | `aula: "Baterías A, aula 3",` · `["B", "Guido Montali", "Baterías A, aula 3"]` |
 | Comisión con horario propio | `HORARIOS` > cuarto dato de la comisión | `["B", "Guido Montali", "", [["Miércoles", "Presencial", "14 a 16 h"]]]` |
@@ -70,7 +71,7 @@ Las horas de cursado van siempre como `"9 a 11 h"` (o `"9:30 a 11 h"`): con eso 
 
 Códigos de carrera: `"cp"` Ciencia Política, `"so"` Sociología, `"ts"` Trabajo Social, `"todas"` común a las tres.
 
-Lo que está vacío (`MESAS`, `ACTIVIDADES`, `driveCarrera`) muestra un aviso de "muy pronto" hasta que se carga algo, y desaparece solo.
+Lo que está vacío (`ACTIVIDADES`, `driveCarrera`) muestra un aviso de "muy pronto" hasta que se carga algo, y desaparece solo.
 
 ---
 
@@ -79,9 +80,9 @@ Lo que está vacío (`MESAS`, `ACTIVIDADES`, `driveCarrera`) muestra un aviso de
 | Cuándo | Qué actualizar |
 |---|---|
 | Enero | Fechas de las clases de apoyo del ingreso (`ACTIVIDADES`) |
-| Febrero | Mesas del turno de febrero y marzo (`MESAS`) |
+| Febrero | Aulas de los finales de febrero y marzo (`FINALES`) |
 | Marzo | Horarios del 1° cuatrimestre (`HORARIOS`) · Drives de 1° a 5° año |
-| Mayo | Mesas del turno especial de mayo |
+| Mayo | Aulas de los finales de mayo (`FINALES`) |
 | Julio | Mesas de julio-agosto · Horarios del 2° cuatrimestre |
 | Septiembre | Mesas del turno especial |
 | Noviembre | Mesas de noviembre y diciembre · Fechas del ingreso 2028 |

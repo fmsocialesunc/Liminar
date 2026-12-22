@@ -66,10 +66,10 @@ img{max-width:100%;height:auto;display:block}
 .mas a{display:flex;align-items:center;min-height:46px;padding:8px 12px;border-radius:12px;color:#47145e;text-decoration:none;font:700 15px var(--disp)}
 .mas a:hover{background:#f3e9f7}
 .nav{display:flex;justify-content:center;gap:2px;padding:0 24px 8px;max-width:1340px;margin:0 auto}
-@media(min-width:821px) and (max-width:1239px){.nav{display:grid;grid-template-columns:repeat(6,auto);justify-content:center}.nav a{text-align:center}}
+@media(min-width:821px) and (max-width:1359px){.nav{display:grid;grid-template-columns:repeat(7,auto);justify-content:center}.nav a{text-align:center}}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;color:#f1e4f7;text-decoration:none;font:600 14px/1 var(--disp);padding:9px 7px;border-radius:999px;white-space:nowrap}
-@media(min-width:821px) and (max-width:1239px){html{scroll-padding-top:150px}}
+@media(min-width:821px) and (max-width:1359px){html{scroll-padding-top:150px}}
 .nav a:hover{background:#ffffff1f;color:#fff}
 .volver{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--verde);color:#fff;text-decoration:none;font:700 16px var(--disp)}
 .volver:hover{filter:brightness(1.08)}
@@ -85,7 +85,7 @@ body[data-vista=inicio] .top .nav{display:none}
   </div>
   <a class="volver" id="volver" href="#inicio" hidden>← Volver al inicio</a>
   <nav class="nav" aria-label="Secciones">
-    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario y finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#estudiar">Cómo estudiar</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
+    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario</a><a href="#finales">Finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#estudiar">Cómo estudiar</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
   </nav>
 </header>
 
@@ -180,7 +180,8 @@ body[data-vista=inicio] .top .nav{display:none}
     <nav class="botonera" aria-label="¿Qué necesitás?">
       <a class="qb top" href="#horarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mi semana y horarios</span></a>
       <a class="qb top" href="#ingreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/></svg><span>Kit del ingreso</span></a>
-      <a class="qb top" href="#examenes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario y finales</span></a>
+      <a class="qb top" href="#examenes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario</span></a>
+      <a class="qb top" href="#finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h3M9.5 16.5l1.5 1.5 3.5-3.5"/></svg><span>Fechas de finales</span></a>
       <a class="qb top" href="#tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Trámites</span></a>
       <a class="qb" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Cómo llegar</span></a>
       <a class="qb" href="#materias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></svg><span>Bibliografía</span></a>
@@ -426,7 +427,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 </style>
 <section class="cal band" id="examenes">
   <div class="wrap">
-    <h2>Calendario <em>y finales</em> 2027</h2>
+    <h2>Calendario <em>académico</em> 2027</h2>
     <p class="lead" id="yearLead">El año entero de un vistazo. Abajo, cada turno de finales con su inscripción.</p>
     <div class="year"><div class="yin">
       <div class="months"><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
@@ -442,9 +443,44 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
           <li><b>Receso invernal:</b> del 12 al 23 de julio.</li>
         </ul>
       </div>
-      <div class="soon" id="mesas"><b>Mesas por materia:</b> fecha, hora y aula de cada final. Las publicamos acá cuando la facultad arme cada turno.</div>
+      <div class="card" id="mesas"><h3>¿Cuándo se rinde tu materia?</h3><p>Buscá la fecha y la hora de cada final por carrera y por año.</p><a class="btn" href="#finales">Ver fechas de finales</a></div>
     </div>
     <p class="note">Fuente: calendario académico 2027 de la FCS-UNC.</p>
+  </div>
+</section>
+
+<style>
+.fin-p{font:800 20px/1.1 var(--disp);margin:26px 0 0}
+.fin-p+.tabs{margin:12px 0 0}
+#finLista{margin-top:26px}
+.fin-t{font-size:24px;color:var(--vio);margin:0 0 14px}
+:root:not([data-theme=light]) .fin-t{color:light-dark(var(--vio),#e6c9f2)}
+.fin-t small{font:600 14px var(--sans);color:var(--mute);margin-left:6px}
+.fin-g{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.fin-g .card{padding:18px}
+.fin-g h4{margin:0;font:700 19px/1.15 var(--disp)}
+.fin-g .note{margin:5px 0 10px}
+.fin-g ul{list-style:none;margin:0;padding:0}
+.fin-g li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fin-g li>b{font:800 15px/1.5 var(--disp);color:var(--verdeT)}
+.fin-g small{display:block;font-size:14px;line-height:1.4}
+.fin-g .au,.fin-g .sin span{color:var(--mute);font-size:14px}
+.fin-g .past{opacity:.55}
+</style>
+<section class="band" id="finales">
+  <div class="wrap">
+    <h2>Fechas de <em>finales</em> 2027</h2>
+    <p class="lead">Elegí tu carrera y el año de la materia. Vas a ver qué día se rinde, a qué hora y hasta cuándo te podés inscribir.</p>
+    <p class="fin-p">1. Tu carrera</p>
+    <div class="tabs" role="group" aria-label="Tu carrera" id="finCarr"></div>
+    <div id="finPaso2" hidden>
+      <p class="fin-p">2. ¿De qué año es la materia?</p>
+      <div class="tabs" role="group" aria-label="Año de la materia" id="finAnio"></div>
+    </div>
+    <div id="finLista" aria-live="polite"></div>
+    <div class="soon" style="margin-top:22px"><b>Ojo: verla acá no te inscribe.</b> La inscripción se hace por Guaraní y cierra a las 23:59 del último día. Por ahora la facultad publicó febrero, marzo y mayo; los demás turnos los sumamos cuando salgan.</div>
+    <p class="note">Fuente: planilla de exámenes 2027 de la FCS-UNC. El cierre de inscripción está calculado con la regla de esa planilla (2 días hábiles antes de la mesa). Ante cualquier diferencia, vale lo que diga Guaraní.</p>
+    <p class="note rep" hidden>¿Ves una fecha mal? <a class="repL" href="#">Avisanos</a>.</p>
   </div>
 </section>
 
@@ -1097,7 +1133,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       <b class="fbrand"><img src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</b>
       <p>Una herramienta de Franja Morada Sociales · AMO Sociales: Académica, Moderna, Organizada</p>
       <p id="avisosFoot" hidden></p>
-      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 21 de diciembre de 2026.</p>
+      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 22 de diciembre de 2026.</p>
       <div class="rep" hidden><a class="btn frep repL" href="#">¿Algo está mal? Avisanos</a></div>
     </div>
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales" width="800" height="198">
@@ -1461,7 +1497,34 @@ if(HOY>=Y0&&HOY<=Y1)document.getElementById("yearLead").textContent+=" La línea
 const hoyPos=HOY>=Y0&&HOY<=Y1?`<span class="today" style="left:${dias(Y0,HOY)/TOT*100}%"></span>`:"";
 document.getElementById("lanes").innerHTML=lanes.map(([n,bs])=>`<div class="lane"><b>${n}</b><div class="track">${bs.map(x=>bar(...x)).join("")}${hoyPos}</div></div>`).join("");
 document.getElementById("turnos").innerHTML=TURNOS.map(t=>{const past=P(t.h)<HOY;return `<div class="turno ${past?"past":""}"><b>${esc(t.n)}</b>${t.especial?'<span class="tag">Turno especial</span>':""}<div class="r">Mesas: ${rango(P(t.d),P(t.h))}</div><div class="i">Inscripción desde el ${fL(P(t.insc))}</div></div>`}).join("");
-if(MESAS.length){const ms=[...MESAS].sort((x,y)=>(isMia(y.materia)-isMia(x.materia))||(P(x.fecha)-P(y.fecha)));document.getElementById("mesas").outerHTML=`<div class="card"><h3>Mesas por materia</h3><p class="note">Las de tus materias guardadas aparecen primero.</p><ul>${ms.map(m=>`<li><b>${esc(m.materia)}</b>: ${fL(P(m.fecha))}, ${esc(m.hora)} · ${esc(m.aula)}</li>`).join("")}</ul></div>`}
+/* finales por materia */
+(()=>{
+const tc=document.getElementById("finCarr"),ta=document.getElementById("finAnio"),pa=document.getElementById("finPaso2"),L=document.getElementById("finLista");
+const AN=[["ing","Ingreso"],["1","1° año"],["2","2° año"],["3","3° año"],["4","4° año"],["5","5° año"],["opt","Optativas e idiomas"]];
+const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let c=lee("liminar-fin-carrera")||(cars.length===1?cars[0]:""),a=lee("liminar-fin-anio")||"";
+if(!CARRERAS.some(x=>x.id===c))c="";if(!AN.some(x=>x[0]===a))a="";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const habil=d=>d.getDay()%6!==0&&!FERIADOS.includes(iso(d));
+/* quedan dos días hábiles enteros entre el cierre y la mesa; nunca antes de que abra la inscripción */
+const cierre=(f,ab)=>{const d=new Date(f);let n=3;while(n){d.setDate(d.getDate()-1);if(habil(d))n--}return d<ab?ab:d};
+const turnos=TURNOS.filter(t=>FINALES.some(m=>m.fechas[t.n]));
+const fila=(m,t)=>{const x=m.fechas[t.n];
+  if(!x)return `<li class="sin"><b>${esc(t.n)}</b><span>Sin fecha publicada. Consultá en la facultad.</span></li>`;
+  const f=P(x[0]),ab=P(t.insc),ci=cierre(f,ab);
+  const est=f<HOY?"Ya pasó":ci<HOY?"Inscripción cerrada":+ab===+ci?`Inscripción: solo el ${DIA[ab.getDay()]} ${fL(ab)}`:`Inscripción: del ${rango(ab,ci)}`;
+  return `<li class="${f<HOY?"past":""}"><b>${esc(t.n)}</b><span><strong>${DIA[f.getDay()]} ${fL(f)}, ${esc(x[1])}</strong><small>${est}</small><small class="au">${x[2]?"Aula: "+esc(x[2].replace(/^Aula /,"")):"Aula a confirmar"}</small></span></li>`};
+const pinta=()=>{
+  tc.innerHTML=CARRERAS.map(x=>`<button type="button" data-v="${x.id}" aria-pressed="${x.id===c}">${esc(x.nombre)}</button>`).join("");
+  pa.hidden=!c;ta.innerHTML=AN.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===a}">${v==="opt"&&c==="ts"?"Optativas, idiomas y computación":n}</button>`).join("");
+  if(!c||!a){L.innerHTML=`<div class="soon"><b>${c?"Ahora tocá el año de la materia.":"Primero tocá tu carrera."}</b> ${c?"Es el año del plan de estudios en el que está la materia, no el año que estás cursando.":"Después elegís el año de la materia y ves todas sus fechas."}</div>`;return}
+  const ms=FINALES.filter(m=>m.anio===a&&m.carreras.includes(c)).sort((x,y)=>x.materia.localeCompare(y.materia,"es",{numeric:true})||(x.catedra||"").localeCompare(y.catedra||""));
+  L.innerHTML=`<h3 class="fin-t">${esc(carNom(c))} · ${esc(AN.find(x=>x[0]===a)[1])} <small>${ms.length} materias</small></h3>`+
+  (c==="so"&&a==="4"?`<p class="note">Los seminarios sobre Problemas Sociales están en "Optativas e idiomas".</p>`:"")+
+  `<div class="fin-g">${ms.map(m=>`<article class="card"><h4>${esc(m.materia)}</h4><p class="note">${m.catedra?`Cátedra ${esc(m.catedra)} · `:""}Código ${esc(m.codigo)}</p><ul>${turnos.map(t=>fila(m,t)).join("")}</ul></article>`).join("")}</div>`};
+tc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;c=b.dataset.v;guarda("liminar-fin-carrera",c);pinta();tc.querySelector(`[data-v="${c}"]`).focus()});
+ta.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;a=b.dataset.v;guarda("liminar-fin-anio",a);pinta();ta.querySelector(`[data-v="${a}"]`).focus()});
+pinta()})();
 
 /* estado RET */
 const retF=FECHAS.filter(f=>f.link==="ret").map(f=>({...f,a:P(f.d),b:P(f.h)}));
@@ -1516,7 +1579,7 @@ al.innerHTML=acts.length?acts.map(a=>`<div class="card"><div class="dt">${a.f.ge
 <script>
 /* pantallas: el inicio con botones y cada sección en su propia pantalla */
 {
-const VISTAS={inicio:["inicio"],horarios:["horarios"],ingreso:["ingreso"],examenes:["examenes"],tramites:["tramites"],llegar:["llegar"],materias:["materias"],contactos:["contactos"],carrera:["carrera"],estudiar:["estudiar"],unc:["unc","derechos"],actividades:["actividades","nosotros"]};
+const VISTAS={inicio:["inicio"],horarios:["horarios"],ingreso:["ingreso"],examenes:["examenes"],finales:["finales"],tramites:["tramites"],llegar:["llegar"],materias:["materias"],contactos:["contactos"],carrera:["carrera"],estudiar:["estudiar"],unc:["unc","derechos"],actividades:["actividades","nosotros"]};
 const secs=[...document.querySelectorAll("section.band[id]")];
 const volver=document.getElementById("volver");
 const bl=[...document.querySelectorAll(".bnav a[data-s]")];
