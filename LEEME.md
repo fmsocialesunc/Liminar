@@ -20,7 +20,7 @@ Todas las cuentas se crean con **fmsocialesunc@gmail.com**, nunca con un mail pe
 4. En Vercel: "Add New" > "Project", elegir el repositorio `liminar` y apretar "Deploy". No hay que configurar nada.
 5. Vercel les da una dirección del estilo `liminar.vercel.app`. Esa ya es la web publicada.
 
-**Dirección actual:** https://liminar-fmsociales.vercel.app (proyecto `liminar` en la cuenta de Vercel "Franja Morada"). La vieja, `liminar-eta.vercel.app`, también sigue andando. Las direcciones se manejan en Vercel > proyecto > Settings > Domains.
+**Dirección actual:** https://liminar-fmsociales.vercel.app (proyecto `liminar` en la cuenta de Vercel "Franja Morada"). Es la única: la vieja, `liminar-eta.vercel.app`, se eliminó el 22/12/2026 y ya no funciona. Las direcciones se manejan en Vercel > proyecto > Settings > Domains.
 
 **Camino más simple (sin GitHub): Netlify Drop**
 
