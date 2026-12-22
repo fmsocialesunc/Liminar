@@ -1437,7 +1437,7 @@ const pngSemana=async(S,sub)=>{
     else{x.fillStyle=c;rr(lx,leyY-24,34,34,8);x.fill()}
     x.fillStyle=TX;x.fillText(t,lx+48,leyY+3);lx+=48+x.measureText(t).width+44});
   /* nota */
-  const dom=/[a-z]\.[a-z]/i.test(location.hostname)&&!/localhost$/.test(location.hostname)?location.hostname.replace(/^www\./,""):"";
+  const dom="liminar-fmsociales.vercel.app"; /* fija: siempre la dirección oficial, se entre por donde se entre */
   x.fillStyle=MU;x.font=`400 24px ${HV}`;x.fillText("Horarios sujetos a cambios"+(S.aulaPend?" · Aulas a confirmar":""),70,nota);
   if(dom){x.textAlign="right";x.fillStyle=G;x.font=`700 26px ${SP}`;x.fillText(dom,W-70,nota);x.textAlign="left"}
   /* franja con logos: Liminar a la izquierda, Franja Morada Sociales a la derecha */
