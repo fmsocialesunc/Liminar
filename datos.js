@@ -111,6 +111,7 @@ const FERIADOS = ["2027-02-08", "2027-02-09", "2027-05-25", "2027-12-08"];
 /* Finales por materia (pestaña "Finales"). Fuente: planilla oficial de exámenes 2027 de la FCS.
    carreras: "cp", "so", "ts" (puede ser más de una). anio: "ing", "1" a "5", u "opt" (optativas, idiomas y computación).
    fechas: el nombre del turno tiene que ser igual al de TURNOS. Cada una es ["AAAA-MM-DD", "hora", "aula"].
+   En el ingreso, "(ingresantes hasta 2024)" o "(ingresantes desde 2025)" al final del nombre define en qué grupo aparece.
    Aula vacía = "Aula a confirmar". Para sumar un turno: , "Julio-agosto": ["2027-07-28", "15 h", ""]
    El cierre de inscripción (2 días hábiles antes) se calcula solo, teniendo en cuenta FERIADOS. */
 const FINALES = [

@@ -459,6 +459,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .fin-g{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .fin-g .card{padding:18px}
 .fin-g{align-items:start}
+.fin-gr{font:800 20px/1.15 var(--disp);margin:26px 0 12px;padding:10px 14px;border-left:5px solid var(--verde);background:var(--bg2);border-radius:0 12px 12px 0}
 .fin-g h4{margin:0 0 12px;font:700 19px/1.15 var(--disp)}
 .fin-g h4 small{display:block;font:400 14px var(--sans);color:var(--mute);margin-top:4px}
 .fin-f{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
@@ -1530,7 +1531,7 @@ const fila=(m,t)=>{const x=m.fechas[t.n];
   return `<div class="fin-f"><div class="fd"><b>${f.getDate()}</b>${MES[f.getMonth()]}</div><div><strong>${DIAL[f.getDay()]}, ${esc(x[1])}</strong><span>${anota(t,f)}</span>${x[2]?`<span>Aula ${esc(x[2].replace(/^Aula /,""))}</span>`:""}</div></div>`};
 const tarjeta=m=>{const q=turnos.filter(t=>P(t.h)>=HOY&&!(m.fechas[t.n]&&P(m.fechas[t.n][0])<HOY));const i=q.findIndex(t=>m.fechas[t.n]);
   const otros=q.slice(i+1),ns=otros.map(t=>t.n.toLowerCase());
-  return `<article class="card"><h4>${esc(m.materia)}${m.catedra?` <small>Cátedra ${esc(m.catedra)}</small>`:""}</h4>${i<0?`<p class="note">No quedan fechas publicadas.</p>`:fila(m,q[i])}${i>=0&&otros.length?`<details><summary>Ver ${ns.length>1?ns.slice(0,-1).join(", ")+" y "+ns[ns.length-1]:ns[0]}</summary>${otros.map(t=>fila(m,t)).join("")}</details>`:""}</article>`};
+  return `<article class="card"><h4>${esc(m.materia.replace(/ \(ingresantes (hasta 2024|desde 2025)\)$/,""))}${m.catedra?` <small>Cátedra ${esc(m.catedra)}</small>`:""}</h4>${i<0?`<p class="note">No quedan fechas publicadas.</p>`:fila(m,q[i])}${i>=0&&otros.length?`<details><summary>Ver ${ns.length>1?ns.slice(0,-1).join(", ")+" y "+ns[ns.length-1]:ns[0]}</summary>${otros.map(t=>fila(m,t)).join("")}</details>`:""}</article>`};
 const pinta=()=>{
   tc.innerHTML=CARRERAS.map(x=>`<button type="button" data-v="${x.id}" aria-pressed="${x.id===c}">${esc(x.nombre)}</button>`).join("");
   pa.hidden=!c;ta.innerHTML=AN.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===a}">${v==="opt"&&c==="ts"?"Optativas, idiomas y computación":n}</button>`).join("");
@@ -1539,7 +1540,7 @@ const pinta=()=>{
   L.innerHTML=`<h3 class="fin-t">${esc(carNom(c))} · ${esc(AN.find(x=>x[0]===a)[1])}</h3>`+
   (c==="so"&&a==="4"?`<p class="note">Los seminarios sobre Problemas Sociales están en "Optativas e idiomas".</p>`:"")+
   (ms.some(m=>Object.values(m.fechas).some(x=>x[2]))?"":`<p class="note">Las aulas todavía no salieron. Las sumamos cuando la facultad las publique.</p>`)+
-  `<div class="fin-g">${ms.map(tarjeta).join("")}</div>`};
+  (a==="ing"?[["Si entraste en 2025 o después",ms.filter(m=>!/hasta 2024/.test(m.materia))],["Si entraste en 2024 o antes",ms.filter(m=>/hasta 2024/.test(m.materia))]]:[["",ms]]).filter(g=>g[1].length).map(([t,g])=>(t?`<h4 class="fin-gr">${t}</h4>`:"")+`<div class="fin-g">${g.map(tarjeta).join("")}</div>`).join("")};
 tc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;c=b.dataset.v;guarda("liminar-fin-carrera",c);pinta();tc.querySelector(`[data-v="${c}"]`).focus()});
 ta.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;a=b.dataset.v;guarda("liminar-fin-anio",a);pinta();ta.querySelector(`[data-v="${a}"]`).focus()});
 pinta()})();
