@@ -475,12 +475,14 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .fin-g details .fin-f{margin:4px 0 14px}
 .fin-g details .fd{background:var(--bg2);color:inherit}
 .fin-que{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--bg2);max-width:720px}
+.fin-que+.fin-que{margin-top:10px}
 </style>
 <section class="band" id="finales">
   <div class="wrap">
     <h2>Fechas de <em>finales</em> 2027</h2>
     <p class="lead">Elegí tu carrera y el año de la materia, y mirá qué día se rinde.</p>
     <p class="fin-que"><b>¿Qué es un final?</b> Es el examen que rendís para aprobar una materia. Para rendirlo, primero te tenés que anotar en Guaraní.</p>
+    <p class="fin-que"><b>¿Hasta cuándo me puedo anotar?</b> Hasta 48 horas hábiles antes del final. Es decir, entre el cierre y el final tienen que quedar dos días hábiles completos. Los días hábiles van de lunes a viernes: el sábado y el domingo no cuentan.<br><b>Ejemplo:</b> si rendís un lunes, te podés anotar hasta el miércoles anterior a las 23:59, porque quedan en el medio el jueves y el viernes.</p>
     <p class="fin-p">1. Tu carrera</p>
     <div class="tabs" role="group" aria-label="Tu carrera" id="finCarr"></div>
     <div id="finPaso2" hidden>
@@ -488,8 +490,8 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       <div class="tabs" role="group" aria-label="Año de la materia" id="finAnio"></div>
     </div>
     <div id="finLista" aria-live="polite"></div>
-    <div class="soon" style="margin-top:22px"><b>Ojo: mirar la fecha acá no te anota.</b> Eso se hace en Guaraní, y la inscripción cierra a las 23:59 del último día. Por ahora la facultad publicó febrero, marzo y mayo; los demás turnos los sumamos cuando salgan.</div>
-    <p class="note">Fuente: planilla de exámenes 2027 de la FCS-UNC. El cierre de inscripción está calculado con la regla de esa planilla (2 días hábiles antes de la mesa). Ante cualquier diferencia, vale lo que diga Guaraní.</p>
+    <div class="soon" style="margin-top:22px"><b>Ojo: mirar la fecha acá no te anota.</b> Eso se hace en Guaraní. Por ahora la facultad publicó febrero, marzo y mayo; los demás turnos los sumamos cuando salgan.</div>
+    <p class="note">Fuente: planilla de exámenes 2027 de la FCS-UNC. El cierre de inscripción está calculado con la regla de esa planilla (48 horas hábiles antes de la mesa). Ante cualquier diferencia, vale lo que diga Guaraní.</p>
     <p class="note rep" hidden>¿Ves una fecha mal? <a class="repL" href="#">Avisanos</a>.</p>
   </div>
 </section>
