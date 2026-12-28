@@ -251,7 +251,7 @@ body[data-vista=inicio] .top .nav{display:none}
       </div>
       <p>Se hace todo por internet. <b>Las clases empiezan el 1 de febrero.</b> Podés venir a los teóricos aunque todavía te falte anotarte. A los prácticos venís cuando ya estés en las materias.</p>
       <a class="btn" href="https://sociales.unc.edu.ar/sites/default/files/ingreso-2027.pdf" target="_blank" rel="noopener">Ver cómo anotarme</a>
-      <p class="note">¿Dudas? Escribí a <a href="mailto:ingreso@fcs.unc.edu.ar">ingreso@fcs.unc.edu.ar</a>.</p>
+      <p style="margin:14px 0 0"><b>¿Dudas?</b> Escribinos por Instagram: <a href="https://www.instagram.com/fmsocialesunc/" target="_blank" rel="noopener">@fmsocialesunc</a>. Te ayudamos.</p>
     </div>
     <ol class="steps" id="pasosIngreso"></ol>
     <div class="kitgrid">
@@ -591,7 +591,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
           <a class="btn" id="rPlat" href="#">Ir a la plataforma del RET</a>
           <a class="btn ghost" id="rInst" href="#">Instructivo oficial</a>
         </p>
-        <p class="note">El RET depende de la Secretaría de Asuntos Estudiantiles (SAE) de la facultad, que es la oficina responsable de responderte: sae@fcs.unc.edu.ar. Si no tenés respuesta, escribinos y te ayudamos con el trámite.</p>
+        <p class="note"><b>¿Dudas con el RET?</b> Escribinos por Instagram: <a href="https://www.instagram.com/fmsocialesunc/" target="_blank" rel="noopener">@fmsocialesunc</a>. Te ayudamos con el trámite. Quien lo aprueba es la Secretaría de Asuntos Estudiantiles (SAE) de la facultad: sae@fcs.unc.edu.ar.</p>
       </div>
       <div class="sit">
         <h3 style="font-size:22px">¿Qué tener a mano?</h3>
@@ -658,6 +658,13 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 <section class="ctc band" id="contactos">
   <div class="wrap">
     <h2>¿A quién <em>le escribo?</em></h2>
+    <div class="insc" style="margin:22px 0 34px">
+      <h3>Primero, escribinos a la Franja</h3>
+      <p>No importa cuál sea tu duda: te ayudamos o te decimos a quién escribirle.</p>
+      <a class="btn" href="https://www.instagram.com/fmsocialesunc/" target="_blank" rel="noopener">Escribinos por Instagram</a>
+      <p class="note">Nos encontrás como @fmsocialesunc. También por mail: <a href="mailto:fmsocialesunc@gmail.com">fmsocialesunc@gmail.com</a>.</p>
+    </div>
+    <h3>Oficinas de la facultad</h3>
     <p class="lead">Los correos de la facultad según lo que necesites. Teléfono general: 5353900 o 4473900, más el interno. Av. Enrique Barros s/n, Ciudad Universitaria.</p>
     <p class="tip"><b>Escribí siempre desde tu mail @mi.unc.</b> Despacho y Mesa de Entradas no reciben pedidos desde otras cuentas. Poné en el asunto qué necesitás, y en el mensaje tu nombre completo, DNI y carrera.</p>
     <div class="clist" id="contactosLista"></div>
@@ -1175,6 +1182,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
     <div>
       <b class="fbrand"><img src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</b>
       <p>Una herramienta de Franja Morada Sociales · AMO Sociales: Académica, Moderna, Organizada</p>
+      <p style="margin:8px 0"><strong>¿Dudas? Escribinos por Instagram:</strong> <a style="color:inherit" href="https://www.instagram.com/fmsocialesunc/" target="_blank" rel="noopener">@fmsocialesunc</a></p>
       <p id="avisosFoot" hidden></p>
       <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 28 de diciembre de 2026.</p>
       <div class="rep" hidden><a class="btn frep repL" href="#">¿Algo está mal? Avisanos</a></div>
@@ -1561,7 +1569,7 @@ const anota=(t,f)=>{const ab=P(t.insc),ci=cierre(f,ab);
   return ci<HOY?"La inscripción ya cerró":+ab===+ci?`Anotate solo el ${DIAL[ab.getDay()]} ${fL(ab)}`:`Anotate del ${rango(ab,ci)}`};
 const DIAL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const fila=(m,t)=>{const x=m.fechas[t.n];
-  if(!x)return `<div class="fin-f sin"><span>${esc(t.n)}: sin fecha publicada. Consultá en la facultad.</span></div>`;
+  if(!x)return `<div class="fin-f sin"><span>${esc(t.n)}: sin fecha publicada. Escribinos y lo averiguamos.</span></div>`;
   const f=P(x[0]);
   return `<div class="fin-f"><div class="fd"><b>${f.getDate()}</b>${MES[f.getMonth()]}</div><div><strong>${DIAL[f.getDay()]}, ${esc(x[1])}</strong><span>${anota(t,f)}</span>${x[2]?`<span>Aula ${esc(x[2].replace(/^Aula /,""))}</span>`:""}</div></div>`};
 const tarjeta=m=>{const q=turnos.filter(t=>P(t.h)>=HOY&&!(m.fechas[t.n]&&P(m.fechas[t.n][0])<HOY));const i=q.findIndex(t=>m.fechas[t.n]);
