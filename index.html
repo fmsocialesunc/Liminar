@@ -85,7 +85,7 @@ body[data-vista=inicio] .top .nav{display:none}
   </div>
   <a class="volver" id="volver" href="#inicio" hidden>← Volver al inicio</a>
   <nav class="nav" aria-label="Secciones">
-    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#examenes">Calendario</a><a href="#finales">Finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#estudiar">Cómo estudiar</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
+    <a href="#ingreso">Ingreso 2027</a><a href="#horarios">Horarios</a><a href="#carrera">Tu carrera</a><a href="#calendario">Calendario</a><a href="#finales">Finales</a><a href="#materias">Bibliografía</a><a href="#tramites">Trámites</a><a href="#estudiar">Cómo estudiar</a><a href="#contactos">Contactos</a><a href="#unc">Lo que la UNC te da</a><a href="#derechos">Tus derechos</a><a href="#actividades">Actividades</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a>
   </nav>
 </header>
 
@@ -180,7 +180,7 @@ body[data-vista=inicio] .top .nav{display:none}
     <nav class="botonera" aria-label="¿Qué necesitás?">
       <a class="qb top" href="#horarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mi semana y horarios</span></a>
       <a class="qb top" href="#ingreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/></svg><span>Kit del ingreso</span></a>
-      <a class="qb top" href="#examenes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario</span></a>
+      <a class="qb top" href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario</span></a>
       <a class="qb top" href="#finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h3M9.5 16.5l1.5 1.5 3.5-3.5"/></svg><span>Fechas de finales</span></a>
       <a class="qb top" href="#tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Trámites</span></a>
       <a class="qb" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Cómo llegar</span></a>
@@ -192,7 +192,7 @@ body[data-vista=inicio] .top .nav{display:none}
       <a class="qb" href="#actividades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Actividades y quiénes somos</span></a>
     </nav>
     <div class="next" aria-live="polite">
-      <h3>Próximas fechas <a href="#examenes">Ver calendario</a></h3>
+      <h3>Próximas fechas <a href="#calendario">Ver calendario</a></h3>
       <ol id="proximas"></ol>
       <div class="avisos" id="avisos" hidden><span>¿Querés que te avisemos cuando abre una inscripción o salen las mesas?</span><div id="avisosBtns"></div></div>
     </div>
@@ -453,17 +453,39 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .turno b{font:800 20px var(--disp);display:block}
 .turno .r{font-size:15px;margin-top:6px}.turno .i{font-size:14px;color:var(--verdeT);font-weight:700}
 .turno.past{opacity:.55}
+.calnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.calnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--vio);color:#fff;font:700 16px var(--disp);text-decoration:none}
+.calh{font-size:clamp(24px,3.4vw,32px);color:var(--vio);margin:40px 0 14px}
+:root:not([data-theme=light]) .calh{color:light-dark(var(--vio),#e6c9f2)}
+.calh+.turnos{margin-top:0}
+.cgs{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.cg h4{font:800 20px/1.2 var(--disp);margin:0 0 4px}
+.cg ul{list-style:none;margin:0;padding:0}
+.cg li{padding:12px 0;border-top:1px solid var(--line)}.cg li:first-child{border-top:0}
+.cg li>span,.cg li>b{display:block}.cg li>span{font-size:15px}
+.cg li>b{font:800 18px/1.25 var(--disp);color:var(--verdeT)}
+.cg li small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.cg li.fin{opacity:.6}.cg li.fin>b{color:inherit}
+.cg em{font:700 13px var(--disp);font-style:normal;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--bg2);color:inherit;white-space:nowrap}
+.cg li.ya em{background:var(--verde);color:#fff}
 .calgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
 </style>
-<section class="cal band" id="examenes">
+<section class="cal band" id="calendario">
   <div class="wrap">
     <h2>Calendario <em>académico</em> 2027</h2>
-    <p class="lead" id="yearLead">El año entero de un vistazo. Abajo, cada turno de finales con su inscripción.</p>
+    <p class="lead" id="yearLead">Cuándo te anotás, cuándo hay clases y cuándo se rinde. Tocá lo que buscás:</p>
+    <nav class="calnav" aria-label="Partes del calendario"><a href="#cal-insc">Inscripciones</a><a href="#cal-clases">Clases</a><a href="#cal-finales">Finales y coloquios</a><a href="#cal-otras">Otras fechas</a></nav>
     <div class="year"><div class="yin">
       <div class="months"><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
       <div id="lanes"></div>
     </div></div>
+    <h3 class="calh" id="cal-insc">Inscripciones</h3>
+    <div class="cgs" id="calInsc"></div>
+    <h3 class="calh" id="cal-clases">Clases</h3>
+    <div class="cgs" id="calClases"></div>
+    <h3 class="calh" id="cal-finales">Finales y coloquios</h3>
     <div class="turnos" id="turnos"></div>
+    <div class="cgs" id="calEva" style="margin-top:18px"></div>
     <div class="calgrid">
       <div class="card"><h3>Para tener en cuenta</h3>
         <ul>
@@ -475,7 +497,9 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       </div>
       <div class="card" id="mesas"><h3>¿Cuándo se rinde tu materia?</h3><p>Buscá la fecha y la hora de cada final por carrera y por año.</p><a class="btn" href="#finales">Ver fechas de finales</a></div>
     </div>
-    <p class="note">Fuente: calendario académico 2027 de la FCS-UNC.</p>
+    <h3 class="calh" id="cal-otras">Otras fechas</h3>
+    <div class="cgs" id="calOtras"></div>
+    <p class="note" style="margin-top:18px">Fuente: <a href="https://sociales.unc.edu.ar/sites/default/files/calendario_academico_2027.pdf" target="_blank" rel="noopener">calendario académico 2027 de la FCS-UNC</a> y anuncio de la facultad sobre las inscripciones de febrero.</p>
   </div>
 </section>
 
@@ -1172,7 +1196,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 <nav class="bnav" aria-label="Accesos rápidos">
   <a href="#inicio" data-s="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
   <a href="#horarios" data-s="horarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mi semana</a>
-  <a href="#examenes" data-s="examenes"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
+  <a href="#calendario" data-s="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
   <a href="#tramites" data-s="tramites"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Trámites</a>
   <a href="#llegar" data-s="llegar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Llegar</a>
 </nav>
@@ -1216,7 +1240,7 @@ const setL=(id,url)=>{const e=document.getElementById(id);if(e){e.href=url;e.tar
 
 /* próximas fechas: primero los trámites que ya están abiertos, después lo que viene */
 const ya=f=>f.b&&f.a<=HOY&&(f.tipo==="tramite"||f.tipo==="ingreso")?1:0;
-const prox=FECHAS.map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>ya(y)-ya(x)||x.v-y.v).slice(0,4);
+const prox=FECHAS.filter(f=>!f.soloCal).map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>ya(y)-ya(x)||x.v-y.v).slice(0,4);
 document.getElementById("proximas").innerHTML=prox.map(f=>{
   const enCurso=f.a<=HOY;const fin=f.b||f.a;
   let estado=enCurso?(f.b?"Abierto: faltan "+dias(HOY,fin)+" días para el cierre ("+f1(fin)+")":"Hoy"):(dias(HOY,f.a)===1?"Mañana":"Faltan "+dias(HOY,f.a)+" días");
@@ -1548,12 +1572,23 @@ const bar=(a,b,c,t)=>{const w=(dias(P(a),P(b))+1)/TOT*100;return `<i class="${c}
 const lanes=[
   ["Clases",[["2027-02-01","2027-03-19","c-ingreso","Ingreso"],["2027-03-29","2027-07-09","c-clases","1° cuatrimestre"],["2027-07-12","2027-07-23","c-receso","Receso"],["2027-08-09","2027-11-19","c-clases","2° cuatrimestre"]]],
   ["Finales",TURNOS.map(t=>[t.d,t.h,t.especial?"c-esp":"c-examen",t.n])],
-  ["Inscripción",[["2027-03-15","2027-03-26","c-insc","Materias"],["2027-08-09","2027-08-13","c-insc","Materias"],["2027-11-01","2027-12-10","c-insc","Ingreso 2028"]]]
+  ["Inscripción a carreras",[["2027-02-01","2027-02-05","c-insc","Ingreso 2027, segunda oportunidad"],["2027-11-01","2027-12-10","c-insc","Ingreso 2028"]]],
+  ["Inscripción a materias",[["2027-02-01","2027-02-11","c-insc","Ingreso 2027, segunda oportunidad"],["2027-03-15","2027-03-26","c-insc","1° cuatrimestre"],["2027-08-09","2027-08-13","c-insc","2° cuatrimestre"],["2027-12-13","2027-12-17","c-insc","Ingreso 2028"]]]
 ];
-if(HOY>=Y0&&HOY<=Y1)document.getElementById("yearLead").textContent+=" La línea roja marca hoy.";
+if(HOY>=Y0&&HOY<=Y1)document.getElementById("yearLead").insertAdjacentHTML("afterend",'<p class="note">En el gráfico, la línea roja marca hoy.</p>');
 const hoyPos=HOY>=Y0&&HOY<=Y1?`<span class="today" style="left:${dias(Y0,HOY)/TOT*100}%"></span>`:"";
 document.getElementById("lanes").innerHTML=lanes.map(([n,bs])=>`<div class="lane"><b>${n}</b><div class="track">${bs.map(x=>bar(...x)).join("")}${hoyPos}</div></div>`).join("");
 document.getElementById("turnos").innerHTML=TURNOS.map(t=>{const past=P(t.h)<HOY;return `<div class="turno ${past?"past":""}"><b>${esc(t.n)}</b>${t.especial?'<span class="tag">Turno especial</span>':""}<div class="r">Mesas: ${rango(P(t.d),P(t.h))}</div><div class="i">Inscripción desde el ${fL(P(t.insc))}</div></div>`}).join("");
+/* fechas del calendario, agrupadas */
+const grupo=(g,t)=>{const L=FECHAS.filter(f=>f.cal&&f.cal[0]===g).map(f=>({...f,a:P(f.d),b:P(f.h||f.d)})).sort((x,y)=>g==="tfg"?0:x.a-y.a||x.b-y.b);
+  return `<div class="card cg"><h4>${t}</h4><ul>${L.map(f=>{const fin=f.b<HOY,ya=!f.hasta&&!fin&&f.a<=HOY;
+    const cuando=f.hasta?"Hasta el "+fL(f.a):f.h?(f.a.getFullYear()!==f.b.getFullYear()?`Del ${fL(f.a)} de ${f.a.getFullYear()} al ${fL(f.b)} de ${f.b.getFullYear()}`:"Del "+rango(f.a,f.b)+(f.a.getFullYear()!==2027?" de "+f.a.getFullYear():"")):fL(f.a);
+    return `<li class="${fin?"fin":ya?"ya":""}"><span>${esc(f.cal[1])}</span><b>${cuando}${fin?"<em>Terminó</em>":ya?"<em>Ahora</em>":""}</b>${f.cal[2]?`<small>${esc(f.cal[2])}</small>`:""}${f.aConfirmar?"<small>Fecha a confirmar: el calendario oficial dice 2026.</small>":""}</li>`}).join("")}</ul></div>`};
+const pon=(id,gs)=>document.getElementById(id).innerHTML=gs.map(x=>grupo(...x)).join("");
+pon("calInsc",[["ing27","Ingreso 2027"],["mat","Materias de 1° a 5° año"],["ret","RET (si trabajás o tenés personas a cargo)"],["ing28","Ingreso 2028"]]);
+pon("calClases",[["cla","Cuándo hay clases"]]);
+pon("calEva",[["eva","Evaluaciones del ingreso y coloquios"]]);
+pon("calOtras",[["ayu","Inscripción a ayudantías y adscripciones"],["tfg","Trabajo final de grado (TFG)"],["col","Colaciones"]]);
 /* finales por materia */
 (()=>{
 const tc=document.getElementById("finCarr"),ta=document.getElementById("finAnio"),pa=document.getElementById("finPaso2"),L=document.getElementById("finLista");
@@ -1642,7 +1677,7 @@ al.innerHTML=acts.length?acts.map(a=>`<div class="card"><div class="dt">${a.f.ge
 <script>
 /* pantallas: el inicio con botones y cada sección en su propia pantalla */
 {
-const VISTAS={inicio:["inicio"],horarios:["horarios"],ingreso:["ingreso"],examenes:["examenes"],finales:["finales"],tramites:["tramites"],llegar:["llegar"],materias:["materias"],contactos:["contactos"],carrera:["carrera"],estudiar:["estudiar"],unc:["unc","derechos"],actividades:["actividades","nosotros"]};
+const VISTAS={inicio:["inicio"],horarios:["horarios"],ingreso:["ingreso"],calendario:["calendario"],finales:["finales"],tramites:["tramites"],llegar:["llegar"],materias:["materias"],contactos:["contactos"],carrera:["carrera"],estudiar:["estudiar"],unc:["unc","derechos"],actividades:["actividades","nosotros"]};
 const secs=[...document.querySelectorAll("section.band[id]")];
 const volver=document.getElementById("volver");
 const bl=[...document.querySelectorAll(".bnav a[data-s]")];
@@ -1652,6 +1687,7 @@ const vistaDe=id=>{if(VISTAS[id])return id;for(const k in VISTAS)if(VISTAS[k].in
 let mapaListo=false;
 const mostrar=()=>{
   let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(id==="examenes"){id="calendario";history.replaceState(null,"","#calendario")} /* dirección vieja */
   const v=vistaDe(id||"inicio");
   secs.forEach(x=>x.hidden=!VISTAS[v].includes(x.id));
   document.body.dataset.vista=v;volver.hidden=v==="inicio";

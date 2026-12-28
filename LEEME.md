@@ -47,7 +47,7 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 
 | Qué | Dónde | Ejemplo |
 |---|---|---|
-| Fechas del calendario (aparecen en "Próximas fechas") | `FECHAS` | `{ d: "2027-03-15", h: "2027-03-26", t: "Inscripción a materias", tipo: "tramite" },` |
+| Fechas de "Próximas fechas" y de la pantalla Calendario (`cal` dice en qué grupo va) | `FECHAS` | `{ d: "2027-03-15", h: "2027-03-26", t: "Inscripción a materias", tipo: "tramite" },` |
 | Turnos de examen | `TURNOS` | `{ n: "Febrero", insc: "2027-02-10", d: "2027-02-15", h: "2027-02-24" },` |
 | Finales por materia (pestaña "Finales") | `FINALES` > `fechas` | sumar el turno a la materia: `"Julio-agosto": ["2027-07-28", "15 h", ""]` (fecha, hora, aula). El nombre del turno va igual que en `TURNOS` |
 | Feriados (para calcular el cierre de inscripción a finales) | `FERIADOS` | `"2027-05-25"` |
