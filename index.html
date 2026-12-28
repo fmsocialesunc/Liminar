@@ -1206,8 +1206,9 @@ const setL=(id,url)=>{const e=document.getElementById(id);if(e){e.href=url;e.tar
 /* links */
 [["qApuntes","apuntes"],["qGuarani","guarani"],["kApuntes","apuntes"],["kAula","aula"],["kTuto","aulaTutorial"],["rPlat","ret"],["rInst","retInstructivo"],["bInst","bec"],["gLink","guarani"],["mLink","miunc"],["aLink","aula"],["uCom","comedor"],["uPas","pasos"],["uRes","becasUnc"],["uBec","becasUnc"],["dFac","facuDerechos"],["nIg","instagram"],["nBe","beacons"]].forEach(([i,k])=>setL(i,LINKS[k]));
 
-/* próximas fechas */
-const prox=FECHAS.map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>x.v-y.v).slice(0,4);
+/* próximas fechas: primero los trámites que ya están abiertos, después lo que viene */
+const ya=f=>f.b&&f.a<=HOY&&(f.tipo==="tramite"||f.tipo==="ingreso")?1:0;
+const prox=FECHAS.map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>ya(y)-ya(x)||x.v-y.v).slice(0,4);
 document.getElementById("proximas").innerHTML=prox.map(f=>{
   const enCurso=f.a<=HOY;const fin=f.b||f.a;
   let estado=enCurso?(f.b?"Abierto: faltan "+dias(HOY,fin)+" días para el cierre ("+f1(fin)+")":"Hoy"):(dias(HOY,f.a)===1?"Mañana":"Faltan "+dias(HOY,f.a)+" días");
@@ -1246,8 +1247,8 @@ document.querySelectorAll("[data-hasta]").forEach(e=>{if(P(e.dataset.hasta)<HOY)
 const PI=[
   {t:"Inscripción a la carrera",d:"2026-11-02",h:"2026-12-11",x:"Del 2 de noviembre al 11 de diciembre"},
   {t:"Inscripción a materias",d:"2026-12-14",h:"2026-12-18",x:"Del 14 al 18 de diciembre"},
+  {t:"RET para ingresantes",d:"2026-12-14",h:"2027-02-08",x:"Si trabajás o tenés personas a cargo. Cierra el 8 de febrero",l:"#ret"},
   {t:"Nueva inscripción",d:"2027-02-01",h:"2027-02-11",x:"Vuelve a abrir del 1 al 11 de febrero",l:"#inscFeb"},
-  {t:"RET para ingresantes",d:"2026-12-14",h:"2027-02-08",x:"Si trabajás o tenés personas a cargo",l:"#ret"},
   {t:"Acto de apertura",d:"2027-02-01",x:"1 de febrero, 18 h, Pabellón Argentina"},
   {t:"Evaluaciones",d:"2027-03-08",h:"2027-03-12",x:"Del 8 al 12 de marzo"},
   {t:"Recuperatorios",d:"2027-03-15",h:"2027-03-19",x:"Del 15 al 19 de marzo"}
