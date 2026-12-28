@@ -209,6 +209,13 @@ body[data-vista=inicio] .top .nav{display:none}
 .steps li.now{border-color:var(--verde)}.steps li.now::before{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 6px #00847633}
 .steps b{display:block;font:800 17px/1.1 var(--disp)}.steps span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .steps em{font-style:normal;font:700 13px var(--disp);color:var(--verdeT)}
+.insc{margin:0 0 34px;padding:clamp(18px,3vw,28px);border-radius:20px;background:var(--card);border:3px solid var(--sol)}
+.insc h3{font-size:clamp(22px,3vw,30px)}
+.insc-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:16px 0}
+.insc-g>div{padding:16px;border-radius:14px;background:var(--bg2)}
+.insc .q{display:block;font:800 18px/1.2 var(--disp);margin-bottom:8px}
+.insc ol{margin:0;padding-left:22px}.insc li{margin:4px 0}.insc-g p{margin:0}
+.insc .btn{margin-top:4px}.insc .note{margin:12px 0 0}
 .kitgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:900px){.kitgrid{grid-template-columns:minmax(0,1fr)}}
 .apuntes{background:var(--verde);color:#fff;border:0}
@@ -228,6 +235,23 @@ body[data-vista=inicio] .top .nav{display:none}
         <p class="lead">Ingreso 2027. Del acto de apertura a los recuperatorios: dónde estás parado y qué viene.</p>
       </div>
       <span class="tag on">Ciclo introductorio: 1 de febrero al 19 de marzo</span>
+    </div>
+    <!-- Avisos con data-hasta: desaparecen solos al día siguiente de esa fecha -->
+    <div class="insc" id="inscFeb" data-hasta="2027-02-11">
+      <h3>¿Te falta anotarte? La inscripción vuelve a abrir en febrero</h3>
+      <div class="insc-g">
+        <div>
+          <b class="q">No me anoté a nada</b>
+          <ol><li>Anotate a la <b>carrera</b>: del 1 al 5 de febrero.</li><li>Después anotate a las <b>materias</b>: del 5 al 11 de febrero.</li></ol>
+        </div>
+        <div>
+          <b class="q">Me anoté a la carrera, pero no a las materias</b>
+          <p>Anotate a las <b>materias</b>: del 1 al 11 de febrero.</p>
+        </div>
+      </div>
+      <p>Se hace todo por internet. <b>Las clases empiezan el 1 de febrero.</b> Podés venir a los teóricos aunque todavía te falte anotarte. A los prácticos venís cuando ya estés en las materias.</p>
+      <a class="btn" href="https://sociales.unc.edu.ar/sites/default/files/ingreso-2027.pdf" target="_blank" rel="noopener">Ver cómo anotarme</a>
+      <p class="note">¿Dudas? Escribí a <a href="mailto:ingreso@fcs.unc.edu.ar">ingreso@fcs.unc.edu.ar</a>.</p>
     </div>
     <ol class="steps" id="pasosIngreso"></ol>
     <div class="kitgrid">
@@ -330,6 +354,12 @@ body[data-vista=inicio] .top .nav{display:none}
     <p class="note" style="margin:8px 0 0">¿No sabés qué es un teórico o una comisión? Mirá <a href="#palabras">Palabras de la facu</a>.</p>
     <div class="tabs" role="group" aria-label="Tus carreras (podés elegir más de una)" id="tabs"></div>
     <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota"><b>Ojo: esto no te inscribe.</b> La inscripción se hace en Guaraní; acá solo armás tu horario. En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
+    <div class="insc" id="primerDia" data-hasta="2027-02-15">
+      <h3>Tu primera clase: lunes 1 de febrero, 18 h</h3>
+      <p><b>Es en el Pabellón Argentina, no en la facultad.</b> Es la misma para todas las carreras y todos los turnos. <a href="https://www.google.com/maps/search/?api=1&amp;query=Pabell%C3%B3n+Argentina+UNC+Ciudad+Universitaria+C%C3%B3rdoba" target="_blank" rel="noopener">Ver el Pabellón Argentina en el mapa</a>.</p>
+      <p>Después, Introducción a los Estudios Universitarios sigue así:</p>
+      <ul><li><b>Viernes 5:</b> clase virtual, en el horario de tu turno.</li><li><b>Lunes 8:</b> feriado, no hay clase.</li><li><b>Lunes 15:</b> primera clase en el aula de tu turno.</li></ul>
+    </div>
     <div class="card sem" id="semana" hidden></div>
     <div class="mat" id="listaHorarios"></div>
     <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
@@ -1146,7 +1176,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       <b class="fbrand"><img src="img/liminar-marca-blanca.svg" alt="" width="48" height="50">Liminar</b>
       <p>Una herramienta de Franja Morada Sociales · AMO Sociales: Académica, Moderna, Organizada</p>
       <p id="avisosFoot" hidden></p>
-      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 22 de diciembre de 2026.</p>
+      <p>La información sale de fuentes oficiales de la FCS y la UNC. Ante cualquier diferencia, vale lo oficial. Última actualización: 28 de diciembre de 2026.</p>
       <div class="rep" hidden><a class="btn frep repL" href="#">¿Algo está mal? Avisanos</a></div>
     </div>
     <img src="img/fm-blanco.png" alt="Franja Morada Sociales" width="800" height="198">
@@ -1209,12 +1239,16 @@ document.getElementById("proximas").innerHTML=prox.map(f=>{
   re.addEventListener("click",()=>{parar();fase="estudio";rest=1500;arr=false;pinta()});
   pinta()})();
 
+/* avisos con fecha de vencimiento */
+document.querySelectorAll("[data-hasta]").forEach(e=>{if(P(e.dataset.hasta)<HOY)e.remove()});
+
 /* pasos del ingreso */
 const PI=[
   {t:"Inscripción a la carrera",d:"2026-11-02",h:"2026-12-11",x:"Del 2 de noviembre al 11 de diciembre"},
-  {t:"Inscripción a materias",d:"2026-12-14",h:"2026-12-18",x:"Teórico y comisión, por Guaraní"},
+  {t:"Inscripción a materias",d:"2026-12-14",h:"2026-12-18",x:"Del 14 al 18 de diciembre"},
+  {t:"Nueva inscripción",d:"2027-02-01",h:"2027-02-11",x:"Vuelve a abrir del 1 al 11 de febrero",l:"#inscFeb"},
   {t:"RET para ingresantes",d:"2026-12-14",h:"2027-02-08",x:"Si trabajás o tenés personas a cargo",l:"#ret"},
-  {t:"Acto de apertura",d:"2027-02-01",x:"1 de febrero, 17:30 h, Pabellón Argentina"},
+  {t:"Acto de apertura",d:"2027-02-01",x:"1 de febrero, 18 h, Pabellón Argentina"},
   {t:"Evaluaciones",d:"2027-03-08",h:"2027-03-12",x:"Del 8 al 12 de marzo"},
   {t:"Recuperatorios",d:"2027-03-15",h:"2027-03-19",x:"Del 15 al 19 de marzo"}
 ];

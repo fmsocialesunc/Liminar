@@ -73,6 +73,8 @@ Códigos de carrera: `"cp"` Ciencia Política, `"so"` Sociología, `"ts"` Trabaj
 
 Lo que está vacío (`ACTIVIDADES`, `driveCarrera`) muestra un aviso de "muy pronto" hasta que se carga algo, y desaparece solo.
 
+Los avisos naranjas (inscripción de febrero y primera clase) están en `index.html`. Cada uno tiene `data-hasta="AAAA-MM-DD"`: pasada esa fecha, desaparece solo.
+
 ---
 
 ## 3. Calendario de mantenimiento 2027
