@@ -52,6 +52,7 @@ Con GitHub + Vercel: entrar al repositorio, abrir `datos.js`, tocar el lápiz ("
 | Finales por materia (pestaña "Finales") | `FINALES` > `fechas` | sumar el turno a la materia: `"Julio-agosto": ["2027-07-28", "15 h", ""]` (fecha, hora, aula). El nombre del turno va igual que en `TURNOS` |
 | Feriados (para calcular el cierre de inscripción a finales) | `FERIADOS` | `"2027-05-25"` |
 | Horarios de cursado | `HORARIOS` | copiar uno de los del ingreso y cambiar `periodo` a `"1c"`, `"2c"` o `"anual"` |
+| Primeros días de clase del ingreso (recuadro naranja de "Mi semana") | `PRIMEROS_DIAS` | `{ d: "2027-02-03", carrera: "so", t: "Introducción a la Sociología..." },` |
 | Aulas de cursado | `HORARIOS` > `aula` (teóricos) y tercer dato de cada comisión | `aula: "Baterías A, aula 3",` · `["B", "Guido Montali", "Baterías A, aula 3"]` |
 | Comisión con horario propio | `HORARIOS` > cuarto dato de la comisión | `["B", "Guido Montali", "", [["Miércoles", "Presencial", "14 a 16 h"]]]` |
 | Planes, correlativas, salidas laborales y requisitos ("Tu carrera") | `PLANES` (y `CICLO_COMUN` para lo común de Ciencia Política y Sociología) | `["est2", "Estadística II", ["est1"]]` = Estadística II tiene de correlativa a Estadística I |

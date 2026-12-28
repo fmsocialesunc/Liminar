@@ -127,6 +127,8 @@ body[data-vista=inicio] .top .nav{display:none}
 .qb.top{background:#fff;color:var(--vio);box-shadow:none;min-height:84px;font-size:18px}
 .qb.top svg{color:var(--verde);width:30px;height:30px}
 .qb.top:hover{background:#f3e9f7}
+.qb.kitb{grid-column:1/-1;background:var(--sol);color:#2b0c3a;font-size:22px}.qb.kitb svg{color:#2b0c3a}.qb.kitb:hover{background:#f5a566}
+.qb small{display:block;font:400 15px/1.3 var(--sans);margin-top:4px}
 @media(max-width:820px){.hero .art{display:none}.hero h1{font-size:64px}.hero .facu{margin-bottom:0}.hero.band{padding-top:28px}.hero .wrap.qn{margin-top:22px}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:560px;width:100%;margin:0 auto}}
 </style>
@@ -178,8 +180,8 @@ body[data-vista=inicio] .top .nav{display:none}
   <div class="wrap qn">
     <h2 class="qt">¿Qué necesitás?</h2>
     <nav class="botonera" aria-label="¿Qué necesitás?">
+      <a class="qb top kitb" href="#ingreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/></svg><span>Kit del ingreso<small>Si entrás en 2027, empezá por acá</small></span></a>
       <a class="qb top" href="#horarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mi semana y horarios</span></a>
-      <a class="qb top" href="#ingreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0v12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6"/></svg><span>Kit del ingreso</span></a>
       <a class="qb top" href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario</span></a>
       <a class="qb top" href="#finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h3M9.5 16.5l1.5 1.5 3.5-3.5"/></svg><span>Fechas de finales</span></a>
       <a class="qb top" href="#tramites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Trámites</span></a>
@@ -265,11 +267,12 @@ body[data-vista=inicio] .top .nav{display:none}
         <p class="note">Los links a los grupos del ingreso, la bibliografía y las correlativas están en la carpeta de tu carrera.</p>
         <div id="driveIngreso"></div>
       </div>
-      <div class="card cond">
-        <h3>¿Cómo se aprueba?</h3>
+      <div class="card cond" id="aprobar">
+        <h3>¿Cómo se aprueba el ingreso?</h3>
+        <p class="note">Estas reglas son solo para las materias del ingreso. En 1° año cambian: mirá <a href="#palabras">Palabras de la facu</a>.</p>
         <dl>
-          <dt>Promoción directa</dt><dd>Sacar 8 o más en una instancia evaluativa.</dd>
-          <dt>Promoción indirecta</dt><dd>Sacar 7 y rendir un coloquio en alguna de las dos mesas siguientes. Si no aprobás el coloquio, quedás regular.</dd>
+          <dt>Promoción directa</dt><dd>Sacar 8 o más en una evaluación. No rendís final.</dd>
+          <dt>Promoción indirecta</dt><dd>Sacar 7 en una evaluación y después rendir un coloquio, en alguna de las dos mesas siguientes. Si no lo aprobás, quedás regular.</dd>
           <dt>Regular</dt><dd>Aprobar con 4 o más una de las dos evaluaciones (la segunda es el recuperatorio) y después rendir el final.</dd>
           <dt>Libre</dt><dd>Si no llegás a regular, podés rendir el final como libre.</dd>
         </dl>
@@ -286,17 +289,25 @@ body[data-vista=inicio] .top .nav{display:none}
 .tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--vio);background:transparent;color:inherit;font:700 16px var(--disp);cursor:pointer}
 :root:not([data-theme=light]) .tabs button{border-color:light-dark(var(--vio),#a77bbb)}
 .tabs button[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
-.mis{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:-8px 0 20px}
-.mis button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--verde);background:transparent;color:var(--verdeT);font:700 15px var(--disp);cursor:pointer}
-.mis button[aria-pressed=true]{background:var(--verde);color:#fff}
-.mis .note{flex:1 1 260px}
-.star{margin-left:auto;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:700 13px var(--disp);cursor:pointer}
-.star[aria-pressed=true]{background:#fff3e6;border-color:var(--sol);color:#8a3d0b}
-.mat .card.fav{border-color:var(--sol);box-shadow:inset 0 0 0 1px var(--sol)}
-.com button{display:inline-flex;align-items:baseline;gap:4px;min-height:36px;font:inherit;font-size:13.5px;background:var(--bg2);color:inherit;border:1.5px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left}
-.com button small{color:var(--mute);font-size:12px}
-.com button[aria-pressed=true]{background:#fff3e6;border-color:var(--sol);color:#5a2606}
-.com button[aria-pressed=true] b{color:#8a3d0b}
+.ojo{display:inline-block;margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#fde7d6;color:#8a3d0b}
+#horarios .tabs{margin:12px 0 24px}
+#horarios #primerDia{margin-top:26px}
+#paso2T,#semana{scroll-margin-top:16px}
+#paso2T:focus,#semana:focus{outline:none}
+.mt{padding:18px}.mt.ok{border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.mt-e{display:inline-block;margin:0;font:700 14px/1.2 var(--disp);padding:7px 11px 6px;border-radius:999px;background:#fde7d6;color:#8a3d0b;align-self:flex-start}
+.mt-e.ok{background:var(--verde);color:#fff}
+.mt h4{margin:8px 0 0;font:800 18px/1.15 var(--disp)}
+.mt h4 small{display:block;font:400 14.5px/1.35 var(--sans);color:var(--mute);margin-top:3px}
+.ops{display:grid;gap:8px}
+.op{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;min-height:48px;padding:12px;border-radius:14px;border:2px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:15px;line-height:1.4;cursor:pointer}
+.op::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);margin-top:1px;box-sizing:border-box}
+.op[aria-pressed=true]{border-color:var(--verde);background:light-dark(#e8f5f3,#123a35)}
+.op[aria-pressed=true]::before{content:"✓";border-color:var(--verde);background:var(--verde);color:#fff;font:700 14px/18px var(--sans);text-align:center}
+.op b{font:700 16.5px/1.25 var(--disp);display:block}.op span span{display:block}.op small{display:block;font-size:14px;color:var(--mute)}
+.verSem{margin-top:20px}.verSem .btn,.sem-act .btn{font-size:18px;min-height:52px;padding:12px 24px}
+.sem-sig{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.btn.lin{background:transparent;color:var(--verdeT);box-shadow:inset 0 0 0 2px var(--verde)}
 .aula{margin:0;font-size:14.5px;padding:9px 12px;border-radius:10px;background:var(--bg2)}
 .aula b{font-family:var(--disp)}.aula .ac{color:var(--mute);font-style:italic}
 .aula.falta{background:#fde7d6;color:#8a3d0b}
@@ -335,34 +346,30 @@ body[data-vista=inicio] .top .nav{display:none}
 .sem-falta{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fde7d6;color:#8a3d0b;font-size:14.5px}
 .mat{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .mat .card{display:flex;flex-direction:column;gap:10px}
-.mat .k{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mat .card h3{order:-1;margin:0}
-.mat h3{font-size:19px}
-.mat .sig{font:800 14px var(--disp);color:#fff;background:var(--vio);padding:6px 9px 4px;border-radius:8px}
-.cls{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.cls li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
-.cls b{font-family:var(--disp)}.cls .h{font-weight:700;color:var(--verdeT);text-align:right}
-.com{display:flex;flex-wrap:wrap;gap:6px}
-.com span{font-size:13.5px;background:var(--bg2);border-radius:8px;padding:5px 9px}
-.com b{font-family:var(--disp);color:var(--vio);margin-right:4px}
-:root:not([data-theme=light]) .com b{color:light-dark(var(--vio),#e6c9f2)}
+.mat h3{font-size:21px;margin:0}
 </style>
 <section class="band" id="horarios">
   <div class="wrap">
-    <h2>Horarios <em>de cursado</em></h2>
-    <p class="lead">Elegí tu carrera; si cursás más de una, marcalas todas. Introducción a los Estudios Universitarios es común a las tres. En Guaraní te inscribís al teórico y a una comisión de prácticos.</p>
-    <p class="note" style="margin:8px 0 0">¿No sabés qué es un teórico o una comisión? Mirá <a href="#palabras">Palabras de la facu</a>.</p>
+    <h2>Mi <em>semana</em></h2>
+    <p class="lead">Armá tu horario de clases y descargalo. Son dos pasos.</p>
+    <p class="ojo"><b>Ojo: esto no te inscribe.</b> Eso se hace en Guaraní.</p>
+    <p class="fin-p">1. Tocá tu carrera</p>
+    <p class="note" style="margin:4px 0 0">¿Cursás más de una? Tocalas todas.</p>
     <div class="tabs" role="group" aria-label="Tus carreras (podés elegir más de una)" id="tabs"></div>
-    <div class="mis"><button type="button" id="soloMis" aria-pressed="false">Solo mis materias</button><span class="note" id="misNota"><b>Ojo: esto no te inscribe.</b> La inscripción se hace en Guaraní; acá solo armás tu horario. En cada materia elegí tu teórico y tu comisión de práctico. Con este botón ves solo esas y tu semana armada, lista para descargar. Se guarda en tu celular, sin cuenta.</span></div>
-    <div class="insc" id="primerDia" data-hasta="2027-02-15">
-      <h3>Tu primera clase: lunes 1 de febrero, 18 h</h3>
-      <p><b>Es en el Pabellón Argentina, no en la facultad.</b> Es la misma para todas las carreras y todos los turnos. <a href="https://www.google.com/maps/search/?api=1&amp;query=Pabell%C3%B3n+Argentina+UNC+Ciudad+Universitaria+C%C3%B3rdoba" target="_blank" rel="noopener">Ver el Pabellón Argentina en el mapa</a>.</p>
-      <p>Después, Introducción a los Estudios Universitarios sigue así:</p>
-      <ul><li><b>Viernes 5:</b> clase virtual, en el horario de tu turno.</li><li><b>Lunes 8:</b> feriado, no hay clase.</li><li><b>Lunes 15:</b> primera clase en el aula de tu turno.</li></ul>
+    <div id="paso2" hidden>
+      <p class="fin-p" id="paso2T" tabindex="-1">2. Elegí tus clases</p>
+      <p class="note" style="margin:4px 0 14px">Elegí las mismas en las que te anotaste en Guaraní.</p>
+      <div class="mat" id="listaHorarios"></div>
+      <div class="verSem" id="verSemBox" hidden><p id="verSemFalta" class="sem-falta" hidden></p><button type="button" class="btn" id="verSem">Ver mi semana</button></div>
     </div>
-    <div class="card sem" id="semana" hidden></div>
-    <div class="mat" id="listaHorarios"></div>
-    <div class="soon" style="margin-top:18px"><b>Materias de 1° a 5° año 2027:</b> todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
+    <div class="card sem" id="semana" tabindex="-1" hidden></div>
+    <div class="insc" id="primerDia" data-hasta="2027-02-15">
+      <h3>Tu primera clase: lunes 1 de febrero, 17:30 h</h3>
+      <p><b>Es en el Pabellón Argentina, no en la facultad.</b> Es la misma para todas las carreras y todos los turnos. <a href="https://www.google.com/maps/search/?api=1&amp;query=Pabell%C3%B3n+Argentina+UNC+Ciudad+Universitaria+C%C3%B3rdoba" target="_blank" rel="noopener">Ver el Pabellón Argentina en el mapa</a>.</p>
+      <p><b>Los días que siguen:</b></p>
+      <ul id="primerosDias"></ul>
+    </div>
+    <div class="soon" style="margin-top:18px"><b>¿Buscás materias de 1° a 5° año?</b> Los horarios de 2027 todavía no se publicaron. Las cargamos acá apenas salgan; la inscripción del primer cuatrimestre es del 15 al 26 de marzo.</div>
     <p class="note">Todas las clases presenciales del ingreso son en la <b>Facultad de Ciencias Sociales</b>. Fuente: cronograma del ingreso 2027 de la FCS.</p>
     <p class="note rep" hidden>¿Ves un horario o un aula mal? <a class="repL" href="#">Avisanos</a>.</p>
   </div>
@@ -455,6 +462,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
 .turno.past{opacity:.55}
 .calnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .calnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--vio);color:#fff;font:700 16px var(--disp);text-decoration:none}
+.calnav a.ing{background:var(--sol);color:#2b0c3a}
 .calh{font-size:clamp(24px,3.4vw,32px);color:var(--vio);margin:40px 0 14px}
 :root:not([data-theme=light]) .calh{color:light-dark(var(--vio),#e6c9f2)}
 .calh+.turnos{margin-top:0}
@@ -474,14 +482,18 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
   <div class="wrap">
     <h2>Calendario <em>académico</em> 2027</h2>
     <p class="lead" id="yearLead">Cuándo te anotás, cuándo hay clases y cuándo se rinde. Tocá lo que buscás:</p>
-    <nav class="calnav" aria-label="Partes del calendario"><a href="#cal-insc">Inscripciones</a><a href="#cal-clases">Clases</a><a href="#cal-finales">Finales y coloquios</a><a href="#cal-otras">Otras fechas</a></nav>
+    <nav class="calnav" aria-label="Partes del calendario"><a class="ing" href="#cal-ing">Si entrás en 2027</a><a href="#cal-insc">Inscripciones</a><a href="#cal-clases">Clases</a><a href="#cal-finales">Finales y coloquios</a><a href="#cal-otras">Otras fechas</a></nav>
+    <h3 class="calh" id="cal-ing">Si entrás en 2027</h3>
+    <p class="note" style="margin:-6px 0 14px">Si estás por empezar, con esto te alcanza. Lo que sigue más abajo es para quienes ya cursan la carrera.</p>
+    <div class="cgs" id="calIng"></div>
+    <h3 class="calh">El año completo</h3>
     <div class="year"><div class="yin">
       <div class="months"><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
       <div id="lanes"></div>
     </div></div>
-    <h3 class="calh" id="cal-insc">Inscripciones</h3>
+    <h3 class="calh" id="cal-insc">Inscripciones de 1° a 5° año</h3>
     <div class="cgs" id="calInsc"></div>
-    <h3 class="calh" id="cal-clases">Clases</h3>
+    <h3 class="calh" id="cal-clases">Clases de 1° a 5° año</h3>
     <div class="cgs" id="calClases"></div>
     <h3 class="calh" id="cal-finales">Finales y coloquios</h3>
     <div class="turnos" id="turnos"></div>
@@ -536,8 +548,6 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
   <div class="wrap">
     <h2>Fechas de <em>finales</em> 2027</h2>
     <p class="lead">Elegí tu carrera y el año de la materia, y mirá qué día se rinde.</p>
-    <p class="fin-que"><b>¿Qué es un final?</b> Es el examen que rendís para aprobar una materia. Para rendirlo, primero te tenés que anotar en Guaraní.</p>
-    <p class="fin-que"><b>¿Hasta cuándo me puedo anotar?</b> Hasta 48 horas hábiles antes del final. Es decir, entre el cierre y el final tienen que quedar dos días hábiles completos. Los días hábiles van de lunes a viernes: el sábado y el domingo no cuentan.<br><b>Ejemplo:</b> si rendís un lunes, te podés anotar hasta el miércoles anterior a las 23:59, porque quedan en el medio el jueves y el viernes.</p>
     <p class="fin-p">1. Tu carrera</p>
     <div class="tabs" role="group" aria-label="Tu carrera" id="finCarr"></div>
     <div id="finPaso2" hidden>
@@ -545,6 +555,8 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
       <div class="tabs" role="group" aria-label="Año de la materia" id="finAnio"></div>
     </div>
     <div id="finLista" aria-live="polite"></div>
+    <p class="fin-que"><b>¿Qué es un final?</b> Es el examen que rendís para aprobar una materia. Para rendirlo, primero te tenés que anotar en Guaraní.</p>
+    <p class="fin-que"><b>¿Hasta cuándo me puedo anotar?</b> Hasta 48 horas hábiles antes del final. Es decir, entre el cierre y el final tienen que quedar dos días hábiles completos. Los días hábiles van de lunes a viernes: el sábado y el domingo no cuentan.<br><b>Ejemplo:</b> si rendís un lunes, te podés anotar hasta el miércoles anterior a las 23:59, porque quedan en el medio el jueves y el viernes.</p>
     <div class="soon" style="margin-top:22px"><b>Ojo: mirar la fecha acá no te anota.</b> Eso se hace en Guaraní. Por ahora la facultad publicó febrero, marzo y mayo; los demás turnos los sumamos cuando salgan.</div>
     <p class="note">Fuente: planilla de exámenes 2027 de la FCS-UNC. El cierre de inscripción está calculado con la regla de esa planilla (48 horas hábiles antes de la mesa). Ante cualquier diferencia, vale lo que diga Guaraní.</p>
     <p class="note rep" hidden>¿Ves una fecha mal? <a class="repL" href="#">Avisanos</a>.</p>
@@ -608,7 +620,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
         <ol class="pasos">
           <li><span>Entrá a la plataforma y registrate con tu mail institucional (@mi.unc.edu.ar o @unc.edu.ar).</span></li>
           <li><span>Completá tus datos, tu carrera, las materias y el tipo de régimen que pedís.</span></li>
-          <li><span>Subí la documentación según tu situación (mirá la lista al lado).</span></li>
+          <li><span>Subí la documentación según tu situación (está en <a href="#retDocs">¿Qué tener a mano?</a>).</span></li>
           <li><span>Revisá tu espacio personal: que estén tus materias, que tu documentación figure como recibida y descargá tu comprobante.</span></li>
         </ol>
         <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
@@ -618,7 +630,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
         <p class="note"><b>¿Dudas con el RET?</b> Escribinos por Instagram: <a href="https://www.instagram.com/fmsocialesunc/" target="_blank" rel="noopener">@fmsocialesunc</a>. Te ayudamos con el trámite. Quien lo aprueba es la Secretaría de Asuntos Estudiantiles (SAE) de la facultad: sae@fcs.unc.edu.ar.</p>
       </div>
       <div class="sit">
-        <h3 style="font-size:22px">¿Qué tener a mano?</h3>
+        <h3 id="retDocs" style="font-size:22px">¿Qué tener a mano?</h3>
         <details open>
           <summary>Trabajo registrado</summary>
           <p>Un comprobante en PDF, JPG o PNG (hasta 5 MB). Puede ser cualquiera de estos:</p>
@@ -899,7 +911,7 @@ li.is-req .pm{border-color:var(--sol)}li.is-hab .pm{border-color:var(--verde)}
     <div class="pal" id="palabras">
       <h3>Palabras de la facu</h3>
       <p class="note" style="margin:4px 0 14px">Las vas a escuchar todo el tiempo. Acá está qué significa cada una.</p>
-      <dl><div><dt>Teórico</dt><dd>La clase donde el o la docente explica los temas y los autores. Suele ser con mucha gente.</dd></div><div><dt>Práctico</dt><dd>Una clase más chica donde trabajás los textos con actividades. Vas siempre a la misma comisión.</dd></div><div><dt>Comisión</dt><dd>Tu grupo de prácticos: un horario, un aula y un docente fijo. Tiene una letra (A, B, C…).</dd></div><div><dt>Cátedra</dt><dd>El equipo docente de una materia. Cada cátedra pone sus reglas: qué se lee, cómo son los parciales y cómo se aprueba.</dd></div><div><dt>Correlativa</dt><dd>Una materia que tenés que tener antes de cursar o rendir otra.</dd></div><div><dt>Parcial</dt><dd>Un examen durante la cursada.</dd></div><div><dt>Recuperatorio</dt><dd>La segunda oportunidad si te fue mal en un parcial.</dd></div><div><dt>Promoción</dt><dd>Aprobás la materia sin final común. Directa: 8 o más en parciales y prácticos, y solo firmás el acta. Indirecta: promedio de 7 en los parciales (ninguno debajo de 6) y 7 en los prácticos; después hacés un coloquio.</dd></div><div><dt>Coloquio</dt><dd>La instancia final de la promoción indirecta: oral o un trabajo escrito. Necesitás 7. Si no vas o no llegás, quedás regular.</dd></div><div><dt>Regular</dt><dd>Aprobaste 2 parciales con 4 o más (uno puede ser el recuperatorio) y los prácticos que pide la materia. Te queda rendir un final. La regularidad dura 3 años.</dd></div><div><dt>Libre</dt><dd>No llegaste a regular. Igual podés rendir el final: primero escrito y, si sacás 4, oral, sobre todo el programa. Los seminarios y talleres no se pueden rendir libres.</dd></div><div><dt>Final y mesa</dt><dd>El final es el examen para aprobar la materia. La mesa es el día en que se toma. Te inscribís por Guaraní hasta 48 horas hábiles antes, y vas con tu DNI.</dd></div><div><dt>Seminario y taller</dt><dd>Materias más chicas y prácticas. Piden 80% de asistencia y un trabajo práctico, y se aprueban con 7 o más. No se pueden rendir libres.</dd></div><div><dt>Guaraní</dt><dd>La página para inscribirte a materias y finales, y ver tus notas.</dd></div><div><dt>mi.unc</dt><dd>Tu cuenta de la UNC: el mail @mi.unc, trámites y el comedor.</dd></div><div><dt>Aula virtual</dt><dd>Donde está el material, los avisos y las clases virtuales de cada materia.</dd></div></dl>
+      <dl><div><dt>Teórico</dt><dd>La clase donde el o la docente explica los temas y los autores. Suele ser con mucha gente.</dd></div><div><dt>Práctico</dt><dd>Una clase más chica donde trabajás los textos con actividades. Vas siempre a la misma comisión.</dd></div><div><dt>Comisión</dt><dd>Tu grupo de prácticos: un horario, un aula y un docente fijo. Tiene una letra (A, B, C…).</dd></div><div><dt>Cátedra</dt><dd>El equipo docente de una materia. Cada cátedra pone sus reglas: qué se lee, cómo son los parciales y cómo se aprueba.</dd></div><div><dt>Correlativa</dt><dd>Una materia que tenés que tener antes de cursar o rendir otra.</dd></div><div><dt>Parcial</dt><dd>Un examen durante la cursada.</dd></div><div><dt>Recuperatorio</dt><dd>La segunda oportunidad si te fue mal en un parcial.</dd></div><div><dt>Promoción</dt><dd>Aprobás la materia sin final común. De 1° a 5° año es así. Directa: 8 o más en parciales y prácticos, y solo firmás el acta. Indirecta: promedio de 7 en los parciales (ninguno debajo de 6) y 7 en los prácticos; después hacés un coloquio. <b>En el ingreso las notas son otras:</b> <a href="#aprobar">mirá cómo se aprueba el ingreso</a>.</dd></div><div><dt>Coloquio</dt><dd>La instancia final de la promoción indirecta: oral o un trabajo escrito. Necesitás 7. Si no vas o no llegás, quedás regular.</dd></div><div><dt>Regular</dt><dd>De 1° a 5° año: aprobaste 2 parciales con 4 o más (uno puede ser el recuperatorio) y los prácticos que pide la materia. En el ingreso alcanza con aprobar una evaluación. Te queda rendir un final. La regularidad dura 3 años.</dd></div><div><dt>Libre</dt><dd>No llegaste a regular. Igual podés rendir el final: primero escrito y, si sacás 4, oral, sobre todo el programa. Los seminarios y talleres no se pueden rendir libres.</dd></div><div><dt>Final y mesa</dt><dd>El final es el examen para aprobar la materia. La mesa es el día en que se toma. Te inscribís por Guaraní hasta 48 horas hábiles antes, y vas con tu DNI.</dd></div><div><dt>Seminario y taller</dt><dd>Materias más chicas y prácticas. Piden 80% de asistencia y un trabajo práctico, y se aprueban con 7 o más. No se pueden rendir libres.</dd></div><div><dt>Guaraní</dt><dd>La página para inscribirte a materias y finales, y ver tus notas.</dd></div><div><dt>mi.unc</dt><dd>Tu cuenta de la UNC: el mail @mi.unc, trámites y el comedor.</dd></div><div><dt>Aula virtual</dt><dd>Donde está el material, los avisos y las clases virtuales de cada materia.</dd></div></dl>
     </div>
   </div>
 </section>
@@ -1238,9 +1250,9 @@ const setL=(id,url)=>{const e=document.getElementById(id);if(e){e.href=url;e.tar
 /* links */
 [["qApuntes","apuntes"],["qGuarani","guarani"],["kApuntes","apuntes"],["kAula","aula"],["kTuto","aulaTutorial"],["rPlat","ret"],["rInst","retInstructivo"],["bInst","bec"],["gLink","guarani"],["mLink","miunc"],["aLink","aula"],["uCom","comedor"],["uPas","pasos"],["uRes","becasUnc"],["uBec","becasUnc"],["dFac","facuDerechos"],["nIg","instagram"],["nBe","beacons"]].forEach(([i,k])=>setL(i,LINKS[k]));
 
-/* próximas fechas: primero los trámites que ya están abiertos, después lo que viene */
+/* próximas fechas: entran seguro los trámites que ya están abiertos; se muestran por fecha */
 const ya=f=>f.b&&f.a<=HOY&&(f.tipo==="tramite"||f.tipo==="ingreso")?1:0;
-const prox=FECHAS.filter(f=>!f.soloCal).map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>ya(y)-ya(x)||x.v-y.v).slice(0,4);
+const prox=FECHAS.filter(f=>!f.soloCal).map(f=>({...f,a:P(f.d),b:f.h?P(f.h):null})).filter(f=>(f.b||f.a)>=HOY).map(f=>({...f,v:f.a<=HOY&&f.b?f.b:f.a})).sort((x,y)=>ya(y)-ya(x)||x.v-y.v).slice(0,4).sort((x,y)=>x.v-y.v);
 document.getElementById("proximas").innerHTML=prox.map(f=>{
   const enCurso=f.a<=HOY;const fin=f.b||f.a;
   let estado=enCurso?(f.b?"Abierto: faltan "+dias(HOY,fin)+" días para el cierre ("+f1(fin)+")":"Hoy"):(dias(HOY,f.a)===1?"Mañana":"Faltan "+dias(HOY,f.a)+" días");
@@ -1282,7 +1294,7 @@ const PI=[
   {t:"RET para ingresantes",d:"2026-12-14",h:"2027-02-08",x:"Si trabajás o tenés personas a cargo. Cierra el 8 de febrero",l:"#ret"},
   {t:"Nueva inscripción a la carrera",d:"2027-02-01",h:"2027-02-05",x:"Del 1 al 5 de febrero",l:"#inscFeb"},
   {t:"Nueva inscripción a materias",d:"2027-02-01",h:"2027-02-11",x:"Del 5 al 11 de febrero. Si ya estabas en la carrera, desde el 1",l:"#inscFeb"},
-  {t:"Acto de apertura",d:"2027-02-01",x:"1 de febrero, 18 h, Pabellón Argentina"},
+  {t:"Acto de apertura",d:"2027-02-01",x:"1 de febrero, 17:30 h, Pabellón Argentina"},
   {t:"Evaluaciones",d:"2027-03-08",h:"2027-03-12",x:"Del 8 al 12 de marzo"},
   {t:"Recuperatorios",d:"2027-03-15",h:"2027-03-19",x:"Del 15 al 19 de marzo"}
 ];
@@ -1313,50 +1325,58 @@ let cur=(()=>{
   return o})();
 const saveCur=()=>{try{localStorage.setItem("liminar-cursada",JSON.stringify(cur))}catch(e){}};
 const isMia=m=>!!cur[m];
-let solo=false,per=null;
-const aulaTxt=a=>a?esc(a.replace(/^Aula /,"")):`<span class="ac">a confirmar</span>`;
-const elegida=h=>{const s=cur[h.materia];return !!s&&(h.tipo==="Teórico"?s.t===h.turno:s.p===h.turno)};
+let viendo=false,per=null; /* viendo: true = se ve la semana armada; false = se están eligiendo las clases */
+const aulaTxt=a=>a?esc(a):"Aula a confirmar";
 const falta=m=>{const s=cur[m];if(!s)return [];const f=[];
   if(opts(m,"Teórico").length&&!s.t)f.push("teórico");
   const Pr=opts(m,"Práctico");if(Pr.length){if(!s.p)f.push("práctico");else{const h=Pr.find(x=>x.turno===s.p);if(h&&h.comisiones&&h.comisiones.length&&!s.c)f.push("comisión")}}
   return f};
-const drawCard=h=>{
-  const s=cur[h.materia]||{};const f=elegida(h);const teo=h.tipo==="Teórico";const act=teo?"t":"p";
-  const com=!teo&&f&&s.c&&h.comisiones?h.comisiones.find(c=>c[0]===s.c):null;
-  const clases=com&&com[3]?com[3]:h.clases;
-  const k=`${h.materia}|${h.tipo}|${h.turno}`;
-  let aula="";
-  if(teo)aula=`<p class="aula"><b>Aula:</b> ${aulaTxt(h.aula)}</p>`;
-  else if(f&&h.comisiones&&h.comisiones.length)aula=com?`<p class="aula"><b>Tu comisión ${esc(com[0])}</b> · ${esc(com[1])} · Aula: ${aulaTxt(com[2])}</p>`:`<p class="aula falta">Elegí tu comisión tocando una de abajo.</p>`;
-  else if(f)aula=`<p class="aula"><b>Aula:</b> ${aulaTxt("")}</p>`;
-  return `<article class="card ${f?"fav":""}" data-m="${esc(h.materia)}" data-u="${esc(h.turno)}"><div class="k"><span class="sig">${esc(h.sigla)}</span><span class="tag ${teo?"on":""}">${esc(h.tipo)}</span>${cars.length>1&&h.carrera!=="todas"?`<span class="tag">${esc(carNom(h.carrera))}</span>`:""}<span class="tag">Turno ${esc(h.turno.toLowerCase())}</span><span class="tag">Desde el ${f1(P(h.inicia))}</span><button type="button" class="star" data-act="${act}" data-k="${esc(k)}" aria-pressed="${f}">${f?(teo?"★ Tu teórico":"★ Tu práctico"):(teo?"☆ Elegir este teórico":"☆ Elegir este práctico")}</button></div>
-  <h3>${esc(h.materia)}</h3>
-  <ul class="cls">${clases.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="h">${esc(c[2])}</span></li>`).join("")}</ul>
-  ${h.docentes?`<p class="note" style="margin:0">Docentes: ${esc(h.docentes)}</p>`:""}
-  ${aula}
-  ${h.comisiones?`<div class="com" role="group" aria-label="Comisiones del práctico, turno ${esc(h.turno.toLowerCase())}">${h.comisiones.map(c=>{const on=f&&s.c===c[0];return `<button type="button" data-act="c" data-l="${esc(c[0])}" data-k="${esc(k+"|"+c[0])}" aria-pressed="${on}"><b>${esc(c[0])}</b>${esc(c[1])}${c[2]?` <small>· ${esc(c[2])}</small>`:""}${c[3]?` <small>· ${esc(c[3].map(x=>x[0]+" "+x[2]).join(", "))}</small>`:""}</button>`}).join("")}</div>`:""}
+const drawMat=m=>{
+  const s=cur[m]||{};const T=opts(m,"Teórico"),Pr=opts(m,"Práctico");const h0=T[0]||Pr[0];const f=cur[m]?falta(m):["teórico","práctico"].filter((x,i)=>(i?Pr:T).length);
+  const cuando=cl=>cl.map(c=>`<span>${esc(c[0])}${c[2]?`, ${esc(c[2])}`:""} · ${esc(c[1].toLowerCase())}</span>`).join("");
+  const op=(h,act,on,extra)=>`<button type="button" class="op" data-act="${act}" data-u="${esc(h.turno)}" data-k="${esc(m+"|"+act+"|"+h.turno)}" aria-pressed="${on}"><span><b>${h.turno==="Único"?"Horario único":"Turno "+esc(h.turno.toLowerCase())}</b>${cuando(h.clases)}${extra}</span></button>`;
+  const hp=Pr.find(x=>x.turno===s.p);
+  return `<article class="card mt ${f.length?"":"ok"}" data-m="${esc(m)}"><h3>${esc(m)}</h3>
+  <p class="mt-e ${f.length?"":"ok"}">${f.length?"Te falta elegir: "+esc(f.join(" y ")):"✓ Listo"}</p>
+  ${cars.length>1&&h0.carrera!=="todas"?`<p class="note" style="margin:0">Es de ${esc(carNom(h0.carrera))}.</p>`:""}
+  ${T.length?`<h4>Teórico<small>La clase grande, donde se explican los temas.</small></h4><div class="ops" role="group" aria-label="Teórico">${T.map(h=>op(h,"t",s.t===h.turno,`<small>${aulaTxt(h.aula)}${h.docentes?" · "+esc(h.docentes):""}</small>`)).join("")}</div>`:""}
+  ${Pr.length?`<h4>Práctico<small>La clase más chica, para trabajar los textos.</small></h4><div class="ops" role="group" aria-label="Práctico">${Pr.map(h=>op(h,"p",s.p===h.turno,"")).join("")}</div>`:""}
+  ${hp&&hp.comisiones&&hp.comisiones.length?`<h4>Tu comisión<small>Es tu grupo del práctico. Tocá la tuya.</small></h4><div class="ops" role="group" aria-label="Comisión">${hp.comisiones.map(c=>`<button type="button" class="op" data-act="c" data-u="${esc(hp.turno)}" data-l="${esc(c[0])}" data-k="${esc(m+"|c|"+c[0])}" aria-pressed="${s.c===c[0]}"><span><b>Comisión ${esc(c[0])}</b><small>${esc(c[1])} · ${aulaTxt(c[2])}${c[3]?" · "+esc(c[3].map(x=>x[0]+" "+x[2]).join(", ")):""}</small></span></button>`).join("")}</div>`:""}
   </article>`};
+const p2=document.getElementById("paso2"),vsB=document.getElementById("verSemBox"),vsF=document.getElementById("verSemFalta");
+const matsCar=()=>[...new Set(HORARIOS.filter(enCars).map(h=>h.materia))];
+const drawDias=()=>{const u=document.getElementById("primerosDias");if(!u)return;
+  if(!cars.length){u.innerHTML="<li>Tocá tu carrera, acá arriba, y te mostramos tus primeros días.</li>";return}
+  const L=PRIMEROS_DIAS.filter(x=>x.carrera==="todas"||cars.includes(x.carrera));
+  u.innerHTML=L.map(x=>{const a=P(x.d),b=x.h?P(x.h):null;const n=DIAC[a.getDay()];
+    return `<li><b>${n[0].toUpperCase()+n.slice(1)} ${a.getDate()}${b?` y ${DIAC[b.getDay()]} ${b.getDate()}`:""}:</b> ${esc(x.t)}</li>`}).join("")};
+const DIAC=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const drawH=()=>{
-  const sb0=document.getElementById("soloMis");
-  if(!cars.length){sb0.hidden=true;semEl.hidden=true;lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Primero tocá tu carrera</b> en los botones de arriba (Ciencia Política, Sociología o Trabajo Social). Si cursás más de una, tocalas todas.</div>`;return}
-  sb0.hidden=false;
-  let hs=HORARIOS.filter(enCars);
-  const mats=[...new Set(hs.map(h=>h.materia))].filter(isMia);
-  if(solo)hs=hs.filter(h=>elegida(h)||(isMia(h.materia)&&!(h.tipo==="Teórico"?cur[h.materia].t:cur[h.materia].p)));
-  const sb=document.getElementById("soloMis");sb.setAttribute("aria-pressed",solo);sb.textContent=solo?"Viendo solo mis materias":"Solo mis materias"+(mats.length?` (${mats.length})`:"");
+  drawDias();
+  const todas=matsCar(),mats=todas.filter(isMia);
+  if(!cars.length||!mats.length)viendo=false;
+  p2.hidden=!cars.length||viendo;
+  if(!cars.length){semEl.hidden=true;return}
+  lista.innerHTML=todas.map(drawMat).join("");
+  const pend=todas.some(m=>!isMia(m)||falta(m).length);
+  vsB.hidden=!mats.length;vsF.hidden=!pend;vsF.textContent=pend?"Todavía te falta elegir algo. Fijate en los carteles naranjas de arriba.":"";
   drawSem(mats);
-  if(solo&&!hs.length){lista.innerHTML=`<div class="soon" style="grid-column:1/-1"><b>Todavía no elegiste materias de ${cars.length>1?"estas carreras":"esta carrera"}.</b> Tocá el botón "Viendo solo mis materias" para volver a ver todas, y ahí tocá "Elegir" en tu teórico y en tu práctico.</div>`;return}
-  lista.innerHTML=hs.map(drawCard).join("");
 };
-lista.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.closest("article");const m=a.dataset.m,u=a.dataset.u;
-  const s=cur[m]||{t:null,p:null,c:null};const h=HORARIOS.find(x=>x.materia===m&&x.turno===u&&x.tipo===(b.dataset.act==="t"?"Teórico":"Práctico"));
+const irA=id=>{const e=document.getElementById(id);requestAnimationFrame(()=>{e.focus({preventScroll:true});e.scrollIntoView({block:"start"})})};
+lista.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const m=b.closest("article").dataset.m,u=b.dataset.u;
+  const s=cur[m]||{t:null,p:null,c:null};const h=opts(m,"Práctico").find(x=>x.turno===u);
   if(b.dataset.act==="t")s.t=s.t===u?null:u;
   else if(b.dataset.act==="p"){if(s.p===u){s.p=null;s.c=null}else{s.p=u;s.c=h&&h.comisiones&&h.comisiones.length===1?h.comisiones[0][0]:null}}
-  else{const l=b.dataset.l;if(s.p===u&&s.c===l)s.c=null;else{s.p=u;s.c=l}}
+  else s.c=s.c===b.dataset.l?null:b.dataset.l;
   if(!s.t&&!s.p)delete cur[m];else cur[m]=s;
-  saveCur();const k=b.dataset.k;drawH();const n=[...lista.querySelectorAll("[data-k]")].find(x=>x.dataset.k===k);if(n)n.focus()});
-document.getElementById("soloMis").addEventListener("click",()=>{solo=!solo;drawH()});
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.c;if(cars.includes(id)){if(cars.length===1)return;cars=cars.filter(x=>x!==id)}else cars=CARRERAS.map(c=>c.id).filter(x=>x===id||cars.includes(x));per=null;saveCars();drawTabs();drawH();document.getElementById("tab-"+id).focus()});
+  saveCur();const k=b.dataset.k;drawH();const n=[...lista.querySelectorAll("[data-k]")].find(x=>x.dataset.k===k);if(n)n.focus({preventScroll:true})});
+document.getElementById("verSem").addEventListener("click",()=>{viendo=true;drawH();irA("semana")});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.c;const suma=!cars.includes(id);
+  cars=suma?CARRERAS.map(c=>c.id).filter(x=>x===id||cars.includes(x)):cars.filter(x=>x!==id);
+  /* si una materia tiene un solo horario, ya queda marcado: falta elegir solo la comisión */
+  if(suma)matsCar().filter(m=>!isMia(m)).forEach(m=>{const T=opts(m,"Teórico"),Pr=opts(m,"Práctico");if(T.length===1||Pr.length===1)cur[m]={t:T.length===1?T[0].turno:null,p:Pr.length===1?Pr[0].turno:null,c:null}});
+  per=null;viendo=false;saveCur();saveCars();drawTabs();drawH();
+  if(suma)irA("paso2T");else document.getElementById("tab-"+id).focus({preventScroll:true})});
 
 /* mi semana: grilla y PNG */
 const DSEM=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];const DCOR=["Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -1395,7 +1415,7 @@ const TIPO={teo:"Teórico",pra:"Práctico",mix:"Teórico y práctico"};
 const lugar=x=>x.v?"Virtual":(x.aula||"Aula a confirmar");
 let ult=null;
 const drawSem=mats=>{
-  if(!solo||!mats.length){semEl.hidden=true;return}
+  if(!viendo||!mats.length){semEl.hidden=true;return}
   const orden=["ingreso","1c","2c","anual"];
   const todos=armar(mats,"ingreso").pers.sort((a,b)=>orden.indexOf(a)-orden.indexOf(b));
   const vis=todos.includes("anual")&&todos.length>1?todos.filter(p=>p!=="anual"):todos;
@@ -1414,19 +1434,21 @@ const drawSem=mats=>{
     <div class="hs">${Array.from({length:hrs+1},(_,i)=>`<span style="top:calc(${i}*var(--hp))">${S.h0+i}</span>`).join("")}</div>
     ${Array.from({length:S.nd},(_,d)=>`<div class="col">${S.bl.filter(x=>x.d===d).map(x=>`<div class="blq ${x.tipo}${x.v?" v":""}${x.ch?" ch":""}" style="top:calc(${x.a-S.h0}*var(--hp) + 2px);height:calc(${x.b-x.a}*var(--hp) - 4px);left:calc(${x.lane}/${x.n}*100%);width:calc(100%/${x.n} - 2px)" title="${esc(`${x.mat} · ${TIPO[x.tipo]}${x.com?" · Comisión "+x.com:""} · ${hh(x.a)} a ${hh(x.b)} h · ${lugar(x)}`)}"><b>${esc(x.sig)}</b><i>${x.tipo==="mix"?"Teór. y Práct.":TIPO[x.tipo]}</i>${x.com?`<span>Com. ${esc(x.com)}</span>`:""}<span>${esc(lugar(x))}</span></div>`).join("")}</div>`).join("")}
     </div>`}
-  semEl.innerHTML=`<div class="sem-h"><h3>Mi <em>semana</em></h3></div>
+  semEl.innerHTML=`<div class="sem-h"><h3>Tu <em>semana</em></h3></div>
   <p class="sem-sub">${esc(ult.sub)}</p>
   ${vis.length>1?`<div class="sem-per" role="group" aria-label="Período">${vis.map(p=>`<button type="button" data-per="${p}" aria-pressed="${p===per}">${esc(PER[p]||p)}</button>`).join("")}</div>`:""}
-  ${faltas.length?`<p class="sem-falta"><b>Te falta elegir:</b> ${faltas.join(" · ")}.</p>`:""}
+  ${faltas.length?`<p class="sem-falta"><b>Te falta elegir:</b> ${faltas.join(" · ")}. Tocá "Cambiar mis clases".</p>`:""}
   ${g||`<p class="note">Todavía no hay clases con horario para mostrar.</p>`}
   ${S.sin.length?`<div class="sem-sin"><b class="t">Sin horario fijo</b>${S.sin.map(x=>`<p><b>${esc(x.dia)} · ${esc(x.sig)}</b> · <em>${esc(x.mod.toLowerCase())}</em></p>`).join("")}</div>`:""}
   <ul class="sem-ley"><li><i class="teo"></i>Teórico</li><li><i class="pra"></i>Práctico</li><li><i class="v"></i>Virtual</li>${S.choque?`<li><i class="ch"></i>Se superpone</li>`:""}</ul>
-  <div class="sem-act"><button type="button" class="btn" id="semPng">Descargar mi semana</button>${navigator.canShare?`<button type="button" class="btn ghost" id="semShare">Compartir</button>`:""}</div>
+  <div class="sem-act"><button type="button" class="btn" id="semPng">Descargar mi semana</button>${navigator.canShare?`<button type="button" class="btn lin" id="semShare">Compartir</button>`:""}<button type="button" class="btn lin" id="semEdit">Cambiar mis clases</button></div>
+  <p class="sem-sig">${[...new Set([...S.bl,...S.sin].map(x=>`<b>${esc(x.sig)}:</b> ${esc(x.mat)}`))].join("<br>")}</p>
   ${S.bl.some(x=>x.tipo==="mix")?`<p class="note" style="margin:10px 0 0">"Teór. y Práct.": el teórico y el práctico tienen el mismo horario, por eso aparecen en un solo bloque.</p>`:""}
   <p class="note" style="margin:10px 0 0">Esto es solo tu horario: la inscripción se hace en Guaraní. Horarios sujetos a cambios${S.aulaPend?" · Aulas a confirmar":""}.</p>`;
   semEl.hidden=false;
 };
 semEl.addEventListener("click",async e=>{
+  if(e.target.closest("#semEdit")){viendo=false;drawH();irA("paso2T");return}
   const p=e.target.closest("[data-per]");if(p){per=p.dataset.per;drawH();return}
   const b=e.target.closest("#semPng,#semShare");if(!b||!ult)return;
   const txt=b.textContent;b.disabled=true;b.textContent="Preparando…";
@@ -1517,6 +1539,7 @@ const pngSemana=async(S,sub)=>{
   x.fillStyle="#fff";x.font=`italic 700 70px ${PF}`;x.textBaseline="alphabetic";x.fillText("Liminar",bx,cy+30);
   if(fm){const h=74,w=h*fm.naturalWidth/fm.naturalHeight;x.drawImage(fm,W-70-w,cy-h/2,w,h)}
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error("png")),"image/png"))};
+viendo=cars.length>0&&matsCar().every(m=>isMia(m)&&!falta(m).length); /* si ya la armó, entra directo a verla */
 drawTabs();drawH();
 
 /* tu carrera: plan y correlativas */
@@ -1585,10 +1608,11 @@ const grupo=(g,t)=>{const L=FECHAS.filter(f=>f.cal&&f.cal[0]===g).map(f=>({...f,
     const cuando=f.hasta?"Hasta el "+fL(f.a):f.h?(f.a.getFullYear()!==f.b.getFullYear()?`Del ${fL(f.a)} de ${f.a.getFullYear()} al ${fL(f.b)} de ${f.b.getFullYear()}`:"Del "+rango(f.a,f.b)+(f.a.getFullYear()!==2027?" de "+f.a.getFullYear():"")):fL(f.a);
     return `<li class="${fin?"fin":ya?"ya":""}"><span>${esc(f.cal[1])}</span><b>${cuando}${fin?"<em>Terminó</em>":ya?"<em>Ahora</em>":""}</b>${f.cal[2]?`<small>${esc(f.cal[2])}</small>`:""}${f.aConfirmar?"<small>Fecha a confirmar: el calendario oficial dice 2026.</small>":""}</li>`}).join("")}</ul></div>`};
 const pon=(id,gs)=>document.getElementById(id).innerHTML=gs.map(x=>grupo(...x)).join("");
-pon("calInsc",[["ing27","Ingreso 2027"],["mat","Materias de 1° a 5° año"],["ret","RET (si trabajás o tenés personas a cargo)"],["ing28","Ingreso 2028"]]);
+pon("calIng",[["ing27","Inscripciones del ingreso"],["ingc","Clases y evaluaciones del ingreso"]]);
+pon("calInsc",[["mat","Materias"],["ret","RET (si trabajás o tenés personas a cargo)"]]);
 pon("calClases",[["cla","Cuándo hay clases"]]);
-pon("calEva",[["eva","Evaluaciones del ingreso y coloquios"]]);
-pon("calOtras",[["ayu","Inscripción a ayudantías y adscripciones"],["tfg","Trabajo final de grado (TFG)"],["col","Colaciones"]]);
+pon("calEva",[["eva","Coloquios"]]);
+pon("calOtras",[["ayu","Inscripción a ayudantías y adscripciones"],["tfg","Trabajo final de grado (TFG)"],["col","Colaciones"],["ing28","Ingreso 2028"]]);
 /* finales por materia */
 (()=>{
 const tc=document.getElementById("finCarr"),ta=document.getElementById("finAnio"),pa=document.getElementById("finPaso2"),L=document.getElementById("finLista");
@@ -1682,7 +1706,7 @@ const secs=[...document.querySelectorAll("section.band[id]")];
 const volver=document.getElementById("volver");
 const bl=[...document.querySelectorAll(".bnav a[data-s]")];
 const t0=document.title;
-const nombres={};document.querySelectorAll(".qb").forEach(a=>nombres[a.getAttribute("href").slice(1)]=a.textContent.trim());
+const nombres={};document.querySelectorAll(".qb").forEach(a=>nombres[a.getAttribute("href").slice(1)]=a.querySelector("span").firstChild.textContent.trim());
 const vistaDe=id=>{if(VISTAS[id])return id;for(const k in VISTAS)if(VISTAS[k].includes(id))return k;const el=id&&document.getElementById(id);const sc=el&&el.closest("section.band[id]");return sc?vistaDe(sc.id):"inicio"};
 let mapaListo=false;
 const mostrar=()=>{

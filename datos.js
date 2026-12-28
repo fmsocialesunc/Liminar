@@ -53,14 +53,14 @@ const CARRERAS = [
 
 /* Estas fechas arman "Próximas fechas" (inicio) y la pantalla Calendario.
    cal: ["grupo", "nombre en el Calendario", "aclaración opcional"]. Sin cal, no sale en el Calendario.
-   Grupos: ing27, ing28, mat (materias de 1° a 5°), ret, cla (clases), eva (evaluaciones y coloquios), ayu, tfg, col.
+   Grupos: ing27 (inscripciones del ingreso), ingc (clases y evaluaciones del ingreso), ing28, mat (materias de 1° a 5°), ret, cla (clases), eva (coloquios), ayu, tfg, col.
    hasta: true = se muestra como "Hasta el...". */
 /* Calendario académico 2027 (FCS-UNC). "aConfirmar": el PDF oficial dice 2026. */
 const FECHAS = [
   { d: "2026-11-02", h: "2026-12-11", t: "Inscripción a carreras · Ingreso 2027", tipo: "ingreso", cal: ["ing27", "A la carrera"] },
   { d: "2026-12-14", h: "2026-12-18", t: "Inscripción a materias · Ingreso 2027", tipo: "ingreso", cal: ["ing27", "A las materias del ingreso"] },
-  { d: "2026-12-14", h: "2027-02-08", t: "Inscripción al RET para ingresantes", tipo: "tramite", link: "ret", cal: ["ret", "Ingreso 2027"] },
-  { d: "2027-02-01", t: "Arranca el ingreso: acto de apertura, 18 h, Pabellón Argentina", tipo: "ingreso" },
+  { d: "2026-12-14", h: "2027-02-08", t: "Inscripción al RET para ingresantes", tipo: "tramite", link: "ret", cal: ["ing27", "RET", "Si trabajás o tenés personas a cargo."] },
+  { d: "2027-02-01", t: "Arranca el ingreso: acto de apertura, 17:30 h, Pabellón Argentina", tipo: "ingreso", cal: ["ingc", "Acto de apertura y primera clase", "17:30 h, Pabellón Argentina."] },
   { d: "2027-02-01", h: "2027-02-05", t: "Nueva inscripción a las carreras · Ingreso 2027", tipo: "ingreso", cal: ["ing27", "A la carrera, segunda oportunidad"] },
   { d: "2027-02-01", h: "2027-02-11", t: "Nueva inscripción a las materias del ingreso (si recién te anotás a la carrera, desde el 5)", tipo: "ingreso", cal: ["ing27", "A las materias del ingreso, segunda oportunidad", "Si recién te anotás a la carrera, es desde el 5 de febrero."] },
   { d: "2027-02-08", h: "2027-02-09", t: "Feriado de Carnaval: no hay clases", tipo: "feriado" },
@@ -70,8 +70,8 @@ const FECHAS = [
   { d: "2027-02-25", t: "Abre la inscripción a finales: turno de marzo", tipo: "examen" },
   { d: "2027-03-01", h: "2027-03-11", t: "Turno de exámenes de marzo", tipo: "examen" },
   { d: "2027-03-01", h: "2027-03-31", t: "Anteproyectos de TFG (Sociología y Ciencia Política), 1° fecha", tipo: "tramite", cal: ["tfg", "Sociología y Ciencia Política: anteproyecto, 1° fecha"] },
-  { d: "2027-03-08", h: "2027-03-12", t: "Semana de evaluaciones del ingreso", tipo: "ingreso", cal: ["eva", "Evaluaciones del ingreso"] },
-  { d: "2027-03-15", h: "2027-03-19", t: "Recuperatorios del ingreso", tipo: "ingreso", cal: ["eva", "Recuperatorios del ingreso"] },
+  { d: "2027-03-08", h: "2027-03-12", t: "Semana de evaluaciones del ingreso", tipo: "ingreso", cal: ["ingc", "Evaluaciones"] },
+  { d: "2027-03-15", h: "2027-03-19", t: "Recuperatorios del ingreso", tipo: "ingreso", cal: ["ingc", "Recuperatorios"] },
   { d: "2027-03-15", h: "2027-03-26", t: "Inscripción a materias del 1° cuatrimestre", tipo: "tramite", link: "guarani", cal: ["mat", "1° cuatrimestre"] },
   { d: "2027-03-15", h: "2027-03-26", t: "Inscripción al RET, 1° cuatrimestre", tipo: "tramite", link: "ret", aConfirmar: true, cal: ["ret", "1° cuatrimestre"] },
   { d: "2027-03-29", h: "2027-07-09", t: "Primer cuatrimestre", tipo: "clases", cal: ["cla", "1° cuatrimestre"] },
@@ -105,7 +105,7 @@ const FECHAS = [
   { d: "2027-07-02", t: "Último día para presentar el TFG de Trabajo Social (turno de septiembre)", tipo: "tramite", cal: ["tfg", "Trabajo Social: trabajo final, turno de septiembre"], hasta: true },
   { d: "2027-10-29", t: "Último día para presentar el TFG de Trabajo Social (turno de noviembre-diciembre)", tipo: "tramite", cal: ["tfg", "Trabajo Social: trabajo final, turno de noviembre-diciembre"], hasta: true },
   // soloCal: aparece en el Calendario, pero no en "Próximas fechas"
-  { d: "2027-02-01", h: "2027-03-19", t: "Clases del ingreso", tipo: "clases", cal: ["cla", "Ingreso (ciclo introductorio)"], soloCal: true },
+  { d: "2027-02-01", h: "2027-03-19", t: "Clases del ingreso", tipo: "clases", cal: ["ingc", "Clases"], soloCal: true },
   { d: "2027-03-29", h: "2027-11-19", t: "Materias anuales", tipo: "clases", cal: ["cla", "Materias anuales"], soloCal: true },
   { d: "2027-04-05", h: "2027-07-09", t: "Seminarios y cursos libres, 1° cuatrimestre", tipo: "clases", cal: ["cla", "Seminarios y cursos libres, 1° cuatrimestre", "Cada uno tiene sus propias fechas dentro de este período."], soloCal: true },
   { d: "2027-08-17", h: "2027-11-19", t: "Seminarios y cursos libres, 2° cuatrimestre", tipo: "clases", cal: ["cla", "Seminarios y cursos libres, 2° cuatrimestre", "Cada uno tiene sus propias fechas dentro de este período."], soloCal: true }
@@ -319,6 +319,20 @@ const HORARIOS = [
     comisiones: [["A", "Susana Andrada", "Aula 6"], ["B", "Natalia González", "Aula 3"], ["C", "Javier Sueldo", "Aula 4"], ["D", "Silvia Drovetta", "Aula 8"], ["E", "Eliana López", "Aula 7"]], inicia: "2027-02-02" }
 ];
 
+/* Primeros días del ingreso, después del acto de apertura (fuente: cronograma del ingreso 2027 de la FCS).
+   carrera: "todas", "cp", "so" o "ts". Salen en el recuadro naranja de "Mi semana". */
+const PRIMEROS_DIAS = [
+  { d: "2027-02-02", carrera: "cp", t: "Introducción a la Ciencia Política, en la facultad. Teórico de 16 a 18 h y práctico de 18 a 20 h." },
+  { d: "2027-02-02", carrera: "ts", t: "Introducción al Trabajo Social, virtual. De 16 a 20 h." },
+  { d: "2027-02-03", carrera: "so", t: "Introducción a la Sociología, en la facultad. Teórico de 16 a 18 h y práctico de 18 a 20 h." },
+  { d: "2027-02-04", carrera: "ts", t: "Introducción al Trabajo Social, en la facultad. Teórico de 16 a 18 h y práctico de 18 a 20 h." },
+  { d: "2027-02-04", carrera: "cp", t: "Introducción a la Ciencia Política, en el aula virtual. Sin horario fijo." },
+  { d: "2027-02-05", carrera: "so", t: "Introducción a la Sociología, virtual. De 14 a 16 h." },
+  { d: "2027-02-05", carrera: "todas", t: "Introducción a los Estudios Universitarios, virtual. De 9 a 13 h (turno mañana) o de 16 a 20 h (turno tarde)." },
+  { d: "2027-02-08", h: "2027-02-09", carrera: "todas", t: "Feriado de Carnaval, no hay clase." },
+  { d: "2027-02-15", carrera: "todas", t: "Introducción a los Estudios Universitarios: primera clase en tu aula de la facultad." }
+];
+
 /* Empresas de colectivo y su color (los mismos que usa Tu Bondi). */
 const EMPRESAS = {
   "CONIFERAL": "#ff9500",
@@ -377,8 +391,6 @@ const CONTACTOS = [
     para: "Temas académicos que no se resuelven en la cátedra: cursado, programas, problemas con una materia." },
   { area: "Secretaría de Asuntos Estudiantiles (SAE)", mail: "sae@fcs.unc.edu.ar", int: "26004",
     para: "RET, boleto educativo, becas y bienestar estudiantil." },
-  { area: "Ingreso", mail: "ingreso@fcs.unc.edu.ar", int: "",
-    para: "Consultas sobre la inscripción y el ciclo introductorio." },
   { area: "Cuenta @mi.unc", mail: "usuarios.unc@fcs.unc.edu.ar", int: "",
     para: "Si no podés crear o activar tu mail institucional." },
   { area: "Dirección de Ciencia Política", mail: "cienciapolitica@fcs.unc.edu.ar", int: "26006",
